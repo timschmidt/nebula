@@ -23,6 +23,7 @@
  */
 
 #include <linux/completion.h>
+#include <linux/arm-smccc.h>
 #include <linux/delay.h>
 #include <linux/input.h>
 #include <linux/kernel.h>
@@ -762,7 +763,75 @@ static ssize_t manual_focus_ui_store(struct device *dev,
 }
 static DEVICE_ATTR_WO(manual_focus_ui);
 
+/* ---- reboot reason ---------------------------------------------------- */
+
+/*
+ * Reboot reasons for the vendor U-Boot.  Amlogic's BL31 takes the reason as
+ * the first argument of PSCI SYSTEM_RESET and keeps it in AO_SEC_SD_CFG15
+ * (writable only from the secure world), where the vendor U-Boot's
+ * get_rebootmode finds it.  "update" lands in USB burning mode (1b8e:c003):
+ * the way back to tools/tether-boot.sh, and to restoring the stock firmware
+ * once Android is gone.
+ *
+ * The reason comes from reboot(2)'s command ("reboot update" with systemd)
+ * or, because busybox/OpenRC reboot drops the argument, from the reboot_mode
+ * attribute: echo update > reboot_mode; reboot.
+ */
+#define PSCI_SYSTEM_RESET	0x84000009
+
+static const struct {
+	const char *cmd;
+	unsigned long reason;
+} nebula_reboot_modes[] = {
+	{ "normal",   0 },	/* plain PSCI reset */
+	{ "update",   3 },	/* USB burning mode */
+	{ "recovery", 2 },
+};
+static int nebula_reboot_mode;	/* index into nebula_reboot_modes */
+
+static int nebula_reboot_mode_find(const char *cmd)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(nebula_reboot_modes); i++)
+		if (sysfs_streq(cmd, nebula_reboot_modes[i].cmd))
+			return i;
+	return -EINVAL;
+}
+
+static ssize_t reboot_mode_show(struct device *dev, struct device_attribute *a,
+				char *buf)
+{
+	return sysfs_emit(buf, "%s\n", nebula_reboot_modes[nebula_reboot_mode].cmd);
+}
+
+static ssize_t reboot_mode_store(struct device *dev, struct device_attribute *a,
+				 const char *buf, size_t len)
+{
+	int i = nebula_reboot_mode_find(buf);
+
+	if (i < 0)
+		return i;
+	nebula_reboot_mode = i;
+	return len;
+}
+static DEVICE_ATTR_RW(reboot_mode);
+
+static int nebula_restart(struct sys_off_data *data)
+{
+	struct arm_smccc_res res;
+	int i = data->cmd ? nebula_reboot_mode_find(data->cmd) : -EINVAL;
+
+	if (i < 0)
+		i = nebula_reboot_mode;
+	if (nebula_reboot_modes[i].reason)
+		arm_smccc_smc(PSCI_SYSTEM_RESET, nebula_reboot_modes[i].reason,
+			      0, 0, 0, 0, 0, 0, &res);
+	return NOTIFY_DONE;	/* PSCI's handler resets */
+}
+
 static struct attribute *nebula_attrs[] = {
+	&dev_attr_reboot_mode.attr,
 	&dev_attr_version.attr,
 	&dev_attr_keystone.attr,
 	&dev_attr_focus_position.attr,
@@ -864,6 +933,11 @@ static int nebula_probe(struct serdev_device *serdev)
 	ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF_PREPARE,
 					    SYS_OFF_PRIO_DEFAULT,
 					    nebula_power_off_prepare, mcu);
+	if (ret)
+		return ret;
+	/* Before PSCI's own reset handler (priority 129). */
+	ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_RESTART,
+					    SYS_OFF_PRIO_HIGH, nebula_restart, NULL);
 	if (ret)
 		return ret;
 

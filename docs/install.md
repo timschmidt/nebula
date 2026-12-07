@@ -1,0 +1,90 @@
+# Installing Nura on the eMMC
+
+## Constraints
+
+- **The bootloader can't be replaced.** The SoC's secure-boot fuses are
+  blown and the stock bootloader is encrypted and signed; the boot ROM runs
+  nothing else. It stays at offset 512 of the user area (and in both boot
+  hardware partitions), and the vendor U-Boot keeps running on every boot.
+- **No partition table.** Sector 0 belongs to the bootloader (the boot ROM
+  reads it from offset 512), so there is no room for a GPT, and an MBR would
+  sit inside the signed image. Amlogic's own partition table (MPT) lives in
+  `reserved`, which the vendor U-Boot reads and nothing else understands.
+  Linux gets its partitions on the command line (`blkdevparts=`,
+  `CONFIG_CMDLINE_PARTITION`) and mainline U-Boot maps pmOS_boot with
+  `blkmap`.
+- **Never written:** `bootloader` (0-4 MiB), `reserved` (36-100 MiB, the MPT
+  and the device keys), `env` (1236-1244 MiB, the vendor U-Boot's
+  environment, changed only through `setenv`/`saveenv`).
+
+## Boot chain
+
+```
+boot ROM → signed vendor BL2/BL31/U-Boot (unchanged)
+         → env bootcmd: amlmmc read cache 0x1000000 0 0x100000; go 0x1000000
+         → mainline U-Boot (u-boot-emmc.bin, at 108 MiB)
+             power key held → fastboot (tools/tether-boot.sh)
+             else blkmap pmOS_boot → sysboot extlinux.conf
+         → Linux + postmarketOS initramfs → pmOS_root
+```
+
+## Layout
+
+Offsets in MiB, inside the regions of the stock MPT so the vendor U-Boot's
+view of `env` and `reserved` stays valid.
+
+| Region | Stock | Nura |
+| --- | --- | --- |
+| 0-4 | bootloader | unchanged |
+| 36-100 | reserved | unchanged |
+| 108-116 | cache | `nura-uboot` (mainline U-Boot, read-only in Linux) |
+| 116-372 | cache | `pmOS_boot`, 256 MiB |
+| 372-1228 | cache | `cache` layout: `pmOS_root` (856 MiB). `full` layout: unused |
+| 1236-1244 | env | unchanged |
+| 1252-7456 | logo ... data | `full` layout: `pmOS_root` (6204 MiB) |
+
+`tools/install-emmc.sh LAYOUT --cmdline` prints the `blkdevparts=` for a
+layout. The device package's deviceinfo carries the `full` one.
+
+## Procedure
+
+Stage 1, the `cache` layout, writes only inside Android's old cache
+partition. Android keeps booting until the environment is changed in step 3.
+
+1. Netboot Nura with the layout's partitions:
+
+       tools/netboot.sh work/rootfs-new/root.ext4 "$(tools/install-emmc.sh cache --cmdline)"
+
+2. Write and verify U-Boot, pmOS_boot and pmOS_root (from a separate,
+   never-booted image):
+
+       tools/install-emmc.sh cache work/rootfs-emmc
+
+3. Test the chain without saving anything: enter burning mode
+   (`reboot_mode=update`), then
+
+       work/venv/bin/python -I tools/amlburn.py cmd "amlmmc read cache 0x1000000 0 0x100000"
+       work/venv/bin/python -I tools/amlburn.py cmd "go 0x1000000"
+
+4. Make it permanent, from burning mode:
+
+       amlburn.py cmd 'setenv bootcmd "amlmmc read cache 0x1000000 0 0x100000; go 0x1000000; run storeboot"'
+       amlburn.py cmd saveenv
+
+   If the read or the jump fails, `run storeboot` still boots Android.
+
+Stage 2, the `full` layout, repeats steps 1, 2 and 4 with `full`, and
+replaces the vendor `preboot` with only the parts that don't read the old
+Android partitions (see below).
+
+## Getting back in
+
+| Way | When |
+| --- | --- |
+| `echo update > /sys/bus/serial/devices/serial1-0/reboot_mode; reboot` | From a running Nura: USB burning mode; `tools/tether-boot.sh` does it over SSH |
+| Hold the power button while powering on | Mainline U-Boot stays in fastboot |
+| Hold HOME on the remote while powering on | The vendor U-Boot's `irremote_update` enters burning mode (NEC 0xf708, key 0x0c) |
+| `adb reboot update` | While Android is still installed |
+
+From burning mode, [backup.md](backup.md) restores every stock partition,
+and `setenv bootcmd "run storeboot"; saveenv` restores the stock boot.

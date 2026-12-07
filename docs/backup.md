@@ -25,9 +25,15 @@ taken over ADB, and `backup/logcat-boot.txt` a log of a stock boot.
 
 The 64 MiB `reserved` partition at 36 MiB holds Amlogic's partition table
 (MPT) and the device keys (`unifykey`: serial, MAC, HDCP, ...). It is
-read-protected: `upload store reserved` is refused and `mmc read` returns
-zeros there. It is never written by anything in this port, and must never be
-erased or overwritten: there is no copy.
+read-protected from the vendor U-Boot: `upload store reserved` is refused and
+`mmc read` returns zeros there. Mainline Linux reads it normally, so
+`reserved.img.zst` was taken later from the netbooted Nura system:
+
+    ssh root@172.16.42.1 'dd if=/dev/mmcblk1 bs=1M skip=36 count=64' > reserved.img
+
+Only MiB 0 (the MPT), 3, 4, 6 and 7 hold data. It is never written by
+anything in this port and must never be erased or overwritten. Writing the
+copy back would only be a last resort; the keys are tied to this unit.
 
 ## Verifying
 

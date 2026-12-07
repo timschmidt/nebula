@@ -140,3 +140,20 @@ after that.
   of every power-key event.
 - The bring-up initramfs's reboot-on-any-key handler explains the reboot when
   the top touch keys were first tested: it watched every input device.
+
+## Boot and reboot
+
+- **The reboot reason register is secure-only.** AO_SEC_SD_CFG15 (0xc810023c)
+  reads back from the non-secure world, but writes are ignored. Amlogic's
+  BL31 takes the reason as the first argument of PSCI SYSTEM_RESET
+  (`smc 0x84000009, 3` = update, i.e. USB burning mode). Mainline PSCI passes
+  none, so `nebula-mcu` has a restart handler and a `reboot_mode` attribute.
+  busybox's `reboot update` drops the argument.
+- **Burning mode waits about one second for a host**, then runs the rest of
+  the vendor `update` script (SD card, USB stick, recovery). Untended, it
+  ended at a frozen boot logo, needing a long press of the power button.
+- **The USB-A port has no ID pin**, so the mainline OTG glue picked host mode
+  and the device controller (dwc2) failed to probe. Patched to honour
+  `role-switch-default-mode` (kernel/patches/0002).
+- **`reserved` can't be read from the vendor U-Boot** (zeros or refusal) but
+  reads normally from mainline Linux.

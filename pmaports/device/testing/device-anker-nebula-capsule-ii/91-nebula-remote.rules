@@ -1,0 +1,2 @@
+# The Nebula IR remote (NEC, address 0x08): load its keymap on the receiver.
+ACTION=="add", SUBSYSTEM=="rc", DRIVERS=="meson-ir", RUN+="/usr/bin/ir-keytable -c -w /etc/rc_keymaps/nebula.toml -s $name"

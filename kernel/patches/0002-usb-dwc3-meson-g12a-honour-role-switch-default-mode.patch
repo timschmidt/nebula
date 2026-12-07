@@ -1,0 +1,46 @@
+From: Nebula port
+Subject: [PATCH] usb: dwc3: meson-g12a: honour role-switch-default-mode
+
+The Nebula Capsule II has its OTG controller on a USB-A socket with no ID
+pin, so the glue always started in host mode and dwc2 failed to probe.
+With role-switch-default-mode = "peripheral" start as a device instead;
+the role switch can still select host.
+
+---
+--- a/drivers/usb/dwc3/dwc3-meson-g12a.c
++++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
+@@ -255,6 +255,7 @@
+ 	struct phy		*phys[PHY_COUNT];
+ 	enum usb_dr_mode	otg_mode;
+ 	enum phy_mode		otg_phy_mode;
++	bool			default_device;
+ 	unsigned int		usb2_ports;
+ 	unsigned int		usb3_ports;
+ 	struct regulator	*vbus;
+@@ -599,7 +600,7 @@
+ 	}
+ 
+ 	/* Setup OTG mode corresponding to the ID pin */
+-	if (priv->otg_mode == USB_DR_MODE_OTG) {
++	if (priv->otg_mode == USB_DR_MODE_OTG && !priv->default_device) {
+ 		otg_id = dwc3_meson_g12a_get_id(priv);
+ 		if (otg_id != priv->otg_phy_mode) {
+ 			if (dwc3_meson_g12a_otg_mode_set(priv, otg_id))
+@@ -761,7 +762,16 @@
+ 	/* Get dr_mode */
+ 	priv->otg_mode = usb_get_dr_mode(dev);
+ 
+-	if (priv->otg_mode == USB_DR_MODE_PERIPHERAL)
++	/*
++	 * role-switch-default-mode = "peripheral": start as a device, whatever
++	 * the ID pin says (a USB-A socket has none), so the device controller
++	 * (dwc2 on GXL) can probe.  The role switch can still select host.
++	 */
++	priv->default_device = priv->otg_mode == USB_DR_MODE_OTG &&
++		device_property_match_string(dev, "role-switch-default-mode",
++					     "peripheral") >= 0;
++
++	if (priv->otg_mode == USB_DR_MODE_PERIPHERAL || priv->default_device)
+ 		priv->otg_phy_mode = PHY_MODE_USB_DEVICE;
+ 	else
+ 		priv->otg_phy_mode = PHY_MODE_USB_HOST;

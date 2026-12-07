@@ -3,7 +3,7 @@
 pkgname=device-anker-nebula-capsule-ii
 pkgdesc="Anker Nebula Capsule II"
 pkgver=1
-pkgrel=3
+pkgrel=5
 url="https://github.com/timschmidt/nebula"
 license="MIT"
 arch="aarch64"
@@ -22,7 +22,7 @@ source="
 	deviceinfo
 	modules-initfs
 	nebula.toml
-	rc_maps.cfg
+	91-nebula-remote.rules
 	nm-usb0.conf
 	asound.state
 	"
@@ -34,7 +34,8 @@ build() {
 package() {
 	devicepkg_package $startdir $pkgname
 	install -Dm644 "$srcdir"/nebula.toml "$pkgdir"/etc/rc_keymaps/nebula.toml
-	install -Dm644 "$srcdir"/rc_maps.cfg "$pkgdir"/etc/rc_maps.cfg
+	install -Dm644 "$srcdir"/91-nebula-remote.rules \
+		"$pkgdir"/usr/lib/udev/rules.d/91-nebula-remote.rules
 	install -Dm644 "$srcdir"/nm-usb0.conf \
 		"$pkgdir"/etc/NetworkManager/conf.d/50-nebula-usb0.conf
 	# Audio to the speaker goes over HDMI to the light engine; the internal
@@ -43,10 +44,10 @@ package() {
 }
 
 sha512sums="
-f6457249d6a56e75542d22c962aa9c37961708fa4394f98be96acb28c5a48dd2e688811dde04f827e9265e87a0073e72f6e6dc53b7d08e930cc5de3acb991016  deviceinfo
+294cca9a67ff3613d344602f965b640f0a1c6c959b84ea92913456b36343e88ee44aa84c461542c2b1b16d89df47dc40a06099ab865531b70274b76eab7ce675  deviceinfo
 5794a703fd87ad881f5a8a4cbeb99d49c41944420f37f2449e4b9e43db3c708837e9f59f642f72ea43d2ce4e54af5740aa9c829b81bef342a7211bdce6b91f97  modules-initfs
 664d557b514f78d0277d58ef877ed2e7d337f83b90b236ebcecd1a8a3ad5fb52ae461213445d00188d47bd96457a1f020410edb022198216a07f6a25833b51ac  nebula.toml
-ac5b4023a23042110412f6759cf42de9c20f9b6a9d7391c59f5e5af05731a6a5b677803ebbe39018d623a1a98525bdd9d710fcc19f18357adc25bf560bb7f2df  rc_maps.cfg
+ab5bd140bc62f18d24c329d79191562485b772c82eafbfd46603fecf4a8bbb0d5bf0025f81a85e95ce087ea68e98e661aad000cb36470ade4d37d2b4339400a2  91-nebula-remote.rules
 2b7fd1562e945675c1211134e548c074252f53630d5cd21a39c81fec96b8ff7420e3be937feadf23102a057ef68055d02b73c4729c3cf640067bdeb53594cd18  nm-usb0.conf
 f4ce1504fa3444ce197d913e0f174711a874ebb965fe6cd4a79bf077ed0523f894a70b14c8ed33de493c6364e1a79a3c68d6face5542af1fdd118747d6cb339a  asound.state
 "

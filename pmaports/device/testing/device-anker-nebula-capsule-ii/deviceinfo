@@ -17,7 +17,11 @@ deviceinfo_screen_height="720"
 # extlinux.conf from pmOS_boot (docs/install.md).
 deviceinfo_generate_extlinux_config="true"
 deviceinfo_partition_type="msdos"
-deviceinfo_kernel_cmdline="console=ttyAML0,115200 console=tty0"
+# The eMMC can't carry a partition table (sector 0 belongs to the signed
+# bootloader), so the kernel gets the partitions on its command line, inside
+# the regions of Android's MPT layout (docs/install.md).  mmcblk1 is the eMMC
+# (DT alias mmc1).
+deviceinfo_kernel_cmdline="console=ttyAML0,115200 console=tty0 blkdevparts=mmcblk1:8M@108M(nura-uboot)ro,256M@116M(pmOS_boot),6204M@1252M(pmOS_root)"
 
 # USB networking for the initramfs debug shell, on the USB-A (OTG) port.
 deviceinfo_usb_network_function="ncm.usb0"
