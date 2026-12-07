@@ -37,6 +37,16 @@ copy back would only be a last resort; the keys are tied to this unit.
 
 ## Verifying
 
+Checked 2026-12-07, after the stage-2 install: every `.img.zst` passes
+`sha256sum -c SHA256SUMS.zst` (`reserved` added to it). On the device, the
+first 4 MiB of the user area and of `mmcblk1boot0`/`boot1` still match
+`raw-head`, `boot0` and `boot1`, and MiB 36-100 still match `reserved`: the
+bootloader and the keys were never touched. (`bootloader.img`, from
+`upload store bootloader`, is the vendor U-Boot's own view of that partition
+and doesn't compare byte for byte with the raw sectors; use `raw-head` to
+check.) `env` changed on purpose ([install.md](install.md)).
+
+
     cd backup/emmc
     for f in *.img.zst; do zstd -dc "$f" | sha256sum | sed "s/-$/${f%.zst}/"; done | diff - SHA256SUMS
 
