@@ -63,6 +63,21 @@ debugfs -w -R 'rm /extlinux/extlinux.conf' "$out/boot.ext4" >/dev/null 2>&1
 debugfs -w -R "write $out/extlinux.conf /extlinux/extlinux.conf" "$out/boot.ext4" >/dev/null 2>&1
 debugfs -R 'cat /extlinux/extlinux.conf' "$out/boot.ext4" 2>/dev/null | grep append
 e2fsck -fy "$out/root.ext4" >/dev/null || true
+# boot-deploy rebuilds extlinux.conf from deviceinfo on every kernel upgrade.
+# The device package carries the full layout; any other layout is pinned in
+# /etc/deviceinfo, read after it.
+debugfs -R 'cat /etc/deviceinfo' "$out/root.ext4" 2>/dev/null |
+    sed '/eMMC layout (docs\/install.md)/d;/^deviceinfo_kernel_cmdline=/d' > "$out/deviceinfo"
+if [ "$1" != full ]; then
+    cmdline=$(debugfs -R 'cat /usr/share/deviceinfo/deviceinfo' "$out/root.ext4" 2>/dev/null |
+        sed -n 's/^deviceinfo_kernel_cmdline="\(.*\)"$/\1/p' | sed "s|blkdevparts=[^ ]*|blkdevparts=$parts|")
+    [ -n "$cmdline" ] || { echo "no deviceinfo_kernel_cmdline in root.ext4"; exit 1; }
+    printf '# eMMC layout (docs/install.md); tools/install-emmc.sh sets this\ndeviceinfo_kernel_cmdline="%s"\n' "$cmdline" >> "$out/deviceinfo"
+fi
+debugfs -w -R 'rm /etc/deviceinfo' "$out/root.ext4" >/dev/null 2>&1
+debugfs -w -R "write $out/deviceinfo /etc/deviceinfo" "$out/root.ext4" >/dev/null 2>&1
+debugfs -w -R 'sif /etc/deviceinfo mode 0100644' "$out/root.ext4" >/dev/null 2>&1
+debugfs -R 'cat /etc/deviceinfo' "$out/root.ext4" 2>/dev/null | grep -c blkdevparts || true
 # -f: resize2fs's minimum estimate is conservative; e2fsck checks the result
 resize2fs -f "$out/root.ext4" "$root_size" >/dev/null 2>&1 || { echo "root.ext4 does not fit $root_size"; exit 1; }
 e2fsck -fn "$out/root.ext4" >/dev/null

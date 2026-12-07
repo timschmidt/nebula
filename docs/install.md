@@ -44,7 +44,12 @@ view of `env` and `reserved` stays valid.
 | 1252-7456 | logo ... data | `full` layout: `pmOS_root` (6204 MiB) |
 
 `tools/install-emmc.sh LAYOUT --cmdline` prints the `blkdevparts=` for a
-layout. The device package's deviceinfo carries the `full` one.
+layout. The device package's deviceinfo carries the `full` one. Every kernel
+or device package upgrade rebuilds `extlinux.conf` from deviceinfo
+(boot-deploy), so `install-emmc.sh` pins any other layout in the installed
+`/etc/deviceinfo`, which boot-deploy reads last; for `full` it removes the
+pin. Without it, the first kernel upgrade on a `cache` install would point
+the root at Android's old partitions.
 
 ## Procedure
 
