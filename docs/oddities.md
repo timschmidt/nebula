@@ -157,3 +157,10 @@ after that.
   `role-switch-default-mode` (kernel/patches/0002).
 - **`reserved` can't be read from the vendor U-Boot** (zeros or refusal) but
   reads normally from mainline Linux.
+- **Android hangs without its cache partition.** Overwriting `cache` (the
+  first Nura stage) left stock Android at the boot animation, before ADB, so
+  `adb reboot update` was gone too. The remaining ways into burning mode
+  without opening the case: HOME on the IR remote at power-on, or a running
+  Linux that sets the reboot reason.
+- **Burning mode won't run `amlmmc read` before `mmcinfo`**, and then stops
+  answering USB altogether.

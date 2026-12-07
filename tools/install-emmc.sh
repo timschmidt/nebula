@@ -63,20 +63,21 @@ debugfs -w -R 'rm /extlinux/extlinux.conf' "$out/boot.ext4" >/dev/null 2>&1
 debugfs -w -R "write $out/extlinux.conf /extlinux/extlinux.conf" "$out/boot.ext4" >/dev/null 2>&1
 debugfs -R 'cat /extlinux/extlinux.conf' "$out/boot.ext4" 2>/dev/null | grep append
 e2fsck -fy "$out/root.ext4" >/dev/null || true
-resize2fs "$out/root.ext4" "$root_size" >/dev/null 2>&1 || { echo "root.ext4 does not fit $root_size"; exit 1; }
+# -f: resize2fs's minimum estimate is conservative; e2fsck checks the result
+resize2fs -f "$out/root.ext4" "$root_size" >/dev/null 2>&1 || { echo "root.ext4 does not fit $root_size"; exit 1; }
 e2fsck -fn "$out/root.ext4" >/dev/null
 
 write() {   # FILE PARTITION
     size=$(stat -c %s "$1")
     echo "== $(basename "$1") ($((size >> 20)) MiB) -> /dev/$2"
     nsh "blockdev --setrw /dev/$2"
-    zstd -q -1 -c "$1" | nsh "zstd -dc | dd of=/dev/$2 bs=4M iflag=fullblock conv=fsync 2>&1 | tail -1"
+    gzip -1 -c "$1" | nsh "gunzip -c | dd of=/dev/$2 bs=4M iflag=fullblock conv=fsync 2>&1 | tail -1"
     want=$(sha256sum < "$1" | cut -d' ' -f1)
     got=$(nsh "head -c $size /dev/$2 | sha256sum" | cut -d' ' -f1)
     [ "$want" = "$got" ] || { echo "verify FAILED on /dev/$2"; exit 1; }
     echo "   verified"
 }
-nsh 'command -v zstd >/dev/null || apk add -q zstd'
+
 write "$out/u-boot-emmc.bin" mmcblk1p1
 write "$out/boot.ext4" mmcblk1p2
 write "$out/root.ext4" mmcblk1p3

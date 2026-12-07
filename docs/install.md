@@ -49,7 +49,12 @@ layout. The device package's deviceinfo carries the `full` one.
 ## Procedure
 
 Stage 1, the `cache` layout, writes only inside Android's old cache
-partition. Android keeps booting until the environment is changed in step 3.
+partition. **Android stops booting after that** (it hangs at the boot
+animation, before ADB starts): `/cache` is no longer a filesystem. Before
+stage 1, make sure the way back in works without Android: `reboot_mode` from
+a netbooted Nura, or HOME on the remote at power-on. To make Android boot
+again, restore `cache.img` from [backup.md](backup.md) (or reformat it from
+Android recovery).
 
 1. Netboot Nura with the layout's partitions:
 
@@ -63,8 +68,15 @@ partition. Android keeps booting until the environment is changed in step 3.
 3. Test the chain without saving anything: enter burning mode
    (`reboot_mode=update`), then
 
-       work/venv/bin/python -I tools/amlburn.py cmd "amlmmc read cache 0x1000000 0 0x100000"
-       work/venv/bin/python -I tools/amlburn.py cmd "go 0x1000000"
+       mmcinfo
+       amlmmc read cache 0x1000000 0 0x100000
+       go 0x1000000
+
+   all in one burning session (`amlburn.Burn`, then `bulkcmd` each; a second
+   process can't reopen the device). In burning mode the eMMC isn't
+   initialised until `mmcinfo`; without it `amlmmc read` answers `failed:`
+   and the device stops responding. A normal vendor boot has already
+   initialised it when bootcmd runs.
 
 4. Make it permanent, from burning mode:
 
