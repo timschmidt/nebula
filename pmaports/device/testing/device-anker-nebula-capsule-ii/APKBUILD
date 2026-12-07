@@ -1,0 +1,51 @@
+# Reference: <https://postmarketos.org/devicepkg>
+# Port notes: https://github.com/timschmidt/nebula
+pkgname=device-anker-nebula-capsule-ii
+pkgdesc="Anker Nebula Capsule II"
+pkgver=1
+pkgrel=2
+url="https://github.com/timschmidt/nebula"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	postmarketos-base
+	linux-anker-nebula-capsule-ii
+	firmware-anker-nebula-capsule-ii
+	v4l-utils
+	alsa-utils
+	nebula-utils
+	"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	modules-initfs
+	nebula.toml
+	rc_maps.cfg
+	nm-usb0.conf
+	asound.state
+	"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+	install -Dm644 "$srcdir"/nebula.toml "$pkgdir"/etc/rc_keymaps/nebula.toml
+	install -Dm644 "$srcdir"/rc_maps.cfg "$pkgdir"/etc/rc_maps.cfg
+	install -Dm644 "$srcdir"/nm-usb0.conf \
+		"$pkgdir"/etc/NetworkManager/conf.d/50-nebula-usb0.conf
+	# Audio to the speaker goes over HDMI to the light engine; the internal
+	# DAC (headphone jack) is enabled too.  Restored by the alsa service.
+	install -Dm644 "$srcdir"/asound.state "$pkgdir"/var/lib/alsa/asound.state
+}
+
+sha512sums="
+f6457249d6a56e75542d22c962aa9c37961708fa4394f98be96acb28c5a48dd2e688811dde04f827e9265e87a0073e72f6e6dc53b7d08e930cc5de3acb991016  deviceinfo
+5794a703fd87ad881f5a8a4cbeb99d49c41944420f37f2449e4b9e43db3c708837e9f59f642f72ea43d2ce4e54af5740aa9c829b81bef342a7211bdce6b91f97  modules-initfs
+664d557b514f78d0277d58ef877ed2e7d337f83b90b236ebcecd1a8a3ad5fb52ae461213445d00188d47bd96457a1f020410edb022198216a07f6a25833b51ac  nebula.toml
+ac5b4023a23042110412f6759cf42de9c20f9b6a9d7391c59f5e5af05731a6a5b677803ebbe39018d623a1a98525bdd9d710fcc19f18357adc25bf560bb7f2df  rc_maps.cfg
+2b7fd1562e945675c1211134e548c074252f53630d5cd21a39c81fec96b8ff7420e3be937feadf23102a057ef68055d02b73c4729c3cf640067bdeb53594cd18  nm-usb0.conf
+f4ce1504fa3444ce197d913e0f174711a874ebb965fe6cd4a79bf077ed0523f894a70b14c8ed33de493c6364e1a79a3c68d6face5542af1fdd118747d6cb339a  asound.state
+"

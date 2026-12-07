@@ -76,12 +76,6 @@ lease_file /tmp/udhcpd.leases
 CONF
 touch /tmp/udhcpd.leases
 udhcpd /tmp/udhcpd.conf
-telnetd -l /bin/sh -b 172.16.42.1:23
-# Plain shell on TCP 2323 for scripts (tools/nsh).
-setsid nc -ll -p 2323 -e /bin/sh </dev/null >/dev/null 2>&1 &
-( while true; do getty -n -l /bin/sh 115200 ttyGS0 2>/dev/null; sleep 1; done ) &
-ifconfig usb0
-echo "telnet 172.16.42.1 for a shell"
 # Any key on the power button or IR remote reboots, which lands back in
 # Android.  (Not the MCU's touch keys, which are under test.)
 for ev in /dev/input/event*; do
@@ -90,6 +84,46 @@ for ev in /dev/input/event*; do
         *) continue ;;
     esac
     [ -e "$ev" ] && ( dd if="$ev" bs=24 count=1 >/dev/null 2>&1 && echo "key: rebooting" && reboot -f ) &
+    watchers="$watchers $!"
 done
+telnetd -l /bin/sh -b 172.16.42.1:23
+# Plain shell on TCP 2323 for scripts (tools/nsh).
+setsid nc -ll -p 2323 -e /bin/sh </dev/null >/dev/null 2>&1 &
+( while true; do getty -n -l /bin/sh 115200 ttyGS0 2>/dev/null; sleep 1; done ) &
+ifconfig usb0
+echo "telnet 172.16.42.1 for a shell"
+# nbdroot=HOST:PORT on the command line: boot a root filesystem served over
+# the USB network (tools/netboot.sh), keeping this USB link and DHCP server.
+# Only after the ttyGS0 getty is running: dwc2 shares one receive FIFO among
+# all OUT endpoints, and data the PC sends to an ACM port nobody has opened
+# (ModemManager probes it) blocks the FIFO and with it the network.
+nbdroot=$(sed -n 's/.*nbdroot=\([^ ]*\).*/\1/p' /proc/cmdline)
+if [ -n "$nbdroot" ]; then
+    echo "root: nbd://$nbdroot"
+    modprobe nbd
+    # Debian's busybox nbd-client stays in the foreground (it runs the
+    # NBD_DO_IT ioctl itself), so run it in the background and wait for the
+    # device to get its size.
+    # Connect only once the PC has its address: a SYN sent before that is
+    # lost, and connect() then hangs for about two minutes.
+    until ping -c1 -W1 "${nbdroot%:*}" >/dev/null 2>&1; do sleep 1; done
+    # nbd-client returns only on failure; retry it in a subshell of its own.
+    ( until nbd-client "${nbdroot%:*}" "${nbdroot#*:}" /dev/nbd0 2>/tmp/nbd.err; do
+        sleep 2
+    done ) &
+    until [ "$(cat /sys/block/nbd0/size)" != 0 ]; do
+        echo "usb0: $(cat /sys/class/net/usb0/statistics/rx_packets) rx $(cat /sys/class/net/usb0/statistics/tx_packets) tx packets"
+        sleep 2
+    done
+    sleep 1
+    mkdir -p /newroot
+    if mount -t ext4 /dev/nbd0 /newroot && [ -x /newroot/sbin/init ]; then
+        # The ttyGS0 getty keeps running (see above); the key watchers stop.
+        kill $watchers 2>/dev/null; pkill -x dd
+        for m in proc sys dev; do mount --move /$m /newroot/$m; done
+        exec switch_root /newroot /sbin/init
+    fi
+    echo "nbd root failed; staying in the bring-up shell"
+fi
 echo "        press the power button or a remote key to reboot to Android"
 while true; do sh </dev/tty0 >/dev/tty0 2>&1; sleep 1; done

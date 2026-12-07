@@ -1,0 +1,25 @@
+# Reference: <https://postmarketos.org/deviceinfo>
+# Please use double quotes only. You can source this file in shell scripts.
+deviceinfo_format_version="0"
+deviceinfo_name="Anker Nebula Capsule II"
+deviceinfo_manufacturer="Anker"
+deviceinfo_codename="anker-nebula-capsule-ii"
+deviceinfo_year="2019"
+deviceinfo_arch="aarch64"
+deviceinfo_dtb="amlogic/meson-gxl-s905x-nebula-capsule-ii"
+deviceinfo_chassis="television"
+deviceinfo_drm="true"
+deviceinfo_external_storage="true"
+deviceinfo_screen_width="1280"
+deviceinfo_screen_height="720"
+
+# Boot: the signed stock bootloader chain-loads mainline U-Boot, which reads
+# extlinux.conf from pmOS_boot (docs/install.md).
+deviceinfo_generate_extlinux_config="true"
+deviceinfo_partition_type="msdos"
+deviceinfo_kernel_cmdline="console=ttyAML0,115200 console=tty0"
+
+# USB networking for the initramfs debug shell, on the USB-A (OTG) port.
+deviceinfo_usb_network_function="ncm.usb0"
+deviceinfo_usb_idVendor="0x1d6b"
+deviceinfo_usb_idProduct="0x0104"

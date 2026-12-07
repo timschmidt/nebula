@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+description="Accept Bluetooth pairings (speaker mode)"
+command=/usr/bin/nebula-bt-agent
+command_background=true
+pidfile=/run/$RC_SVCNAME.pid
+output_log=/var/log/$RC_SVCNAME.log
+error_log=/var/log/$RC_SVCNAME.log
+
+depend() {
+	need dbus bluetooth
+}

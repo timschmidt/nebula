@@ -1,0 +1,26 @@
+# Kernel for the Anker Nebula Capsule II: pmaports' linux-postmarketos-amlogic
+# plus this port's patches, config fragment, DT and nebula-mcu driver.
+# Built on the host by kernel/build.sh and staged by kernel/stage-packages.sh,
+# which also fills in pkgver and the checksum.
+pkgname=linux-anker-nebula-capsule-ii
+pkgver=6.18.28
+pkgrel=1
+pkgdesc="Linux kernel for the Anker Nebula Capsule II"
+arch="aarch64"
+url="https://github.com/timschmidt/nebula"
+license="GPL-2.0-only"
+options="!strip !check !tracedeps pmb:cross-native"
+provides="linux"
+source="nebula-kernel.tar.zst"
+builddir="$srcdir"
+
+package() {
+	install -d "$pkgdir/usr/lib"
+	cp -a boot usr "$pkgdir/"
+	cp -a lib/modules "$pkgdir/usr/lib/"
+	chown -R root:root "$pkgdir"
+}
+
+sha512sums="
+9e3fde8ee5057a75b69ddd11ec1f3b6e0726df0d54aed8f1ae2cc6b0edd31a83eccb980a02a89568b26ed47e91a156821be0074b877b1d23501ec68c8a31874c  nebula-kernel.tar.zst
+"

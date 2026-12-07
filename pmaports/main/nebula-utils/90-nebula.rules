@@ -1,0 +1,2 @@
+# Projector controls (nebula-mcu) for the session user: group video.
+ACTION=="bind", SUBSYSTEM=="serial", DRIVER=="nebula-mcu", RUN+="/bin/sh -c 'cd /sys%p && chgrp video keystone auto_keystone autofocus focus_step light projection color_temp image_mode volume thermal_focus hdmi_input manual_focus_ui && chmod g+w keystone auto_keystone autofocus focus_step light projection color_temp image_mode volume thermal_focus hdmi_input manual_focus_ui'"

@@ -1,0 +1,23 @@
+# Wi-Fi and Bluetooth firmware for the AP6256 (BCM43456 / BCM4345C5), taken
+# from the stock vendor partition by tools/collect-firmware.sh and staged by
+# kernel/stage-packages.sh.  Not redistributable: build it locally.
+pkgname=firmware-anker-nebula-capsule-ii
+pkgver=7.45.96.150
+pkgrel=0
+pkgdesc="Wi-Fi and Bluetooth firmware for the Anker Nebula Capsule II"
+arch="aarch64"
+url="https://github.com/timschmidt/nebula"
+license="proprietary"
+options="!strip !check !tracedeps !archcheck"
+source="nebula-firmware.tar.zst"
+builddir="$srcdir"
+
+package() {
+	install -d "$pkgdir/usr/lib"
+	cp -a lib/firmware "$pkgdir/usr/lib/"
+	chown -R root:root "$pkgdir"
+}
+
+sha512sums="
+2d39dab17557c0bc411848e254406e08046df2edd5e24f8938e49edf1b25fb11c258627ddf6c82a80e67e095e196599e1de71b9b30d270e8b83f794e8edc85a0  nebula-firmware.tar.zst
+"

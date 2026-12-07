@@ -1,0 +1,39 @@
+# Installed by build-rootfs.sh. Dependencies follow from these.
+postmarketos-base
+postmarketos-base-nosplash
+postmarketos-base-ssh
+postmarketos-mkinitfs
+postmarketos-release
+postmarketos-zram
+device-anker-nebula-capsule-ii
+alsa-utils
+bluez
+ca-certificates
+dbus
+elogind
+iw
+mesa-dri-gallium
+networkmanager
+networkmanager-cli
+networkmanager-wifi
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-spa-bluez
+polkit-elogind
+upower
+wireless-regdb
+wireplumber
+wpa_supplicant
+tzdata
+# Kiosk session and video
+couchfin
+nebula-utils
+cage
+greetd
+mpv
+v4l-utils
+# Debugging
+evtest
+htop
+strace

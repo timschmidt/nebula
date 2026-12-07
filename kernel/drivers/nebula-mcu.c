@@ -52,6 +52,8 @@
 #define CMD_SET_COLOR_TEMP	0x500b
 #define CMD_GET_COLOR_TEMP	0x500c
 #define CMD_SET_HDMI		0x500f
+#define CMD_SET_VOLUME		0x5010
+#define CMD_GET_VOLUME		0x5011
 #define CMD_SET_AUTO_KEYSTONE	0x5016
 #define CMD_SET_IMAGE_MODE	0x5018
 #define CMD_GET_IMAGE_MODE	0x5019
@@ -91,6 +93,14 @@
 static bool trace;
 module_param(trace, bool, 0644);
 MODULE_PARM_DESC(trace, "Log every frame received from the MCU");
+
+/*
+ * The speaker is driven by the light engine from HDMI audio.  At the MCU's
+ * factory gain (100) full-scale audio clips audibly; 75 was still clean.
+ */
+static int volume = 70;
+module_param(volume, int, 0444);
+MODULE_PARM_DESC(volume, "Speaker amplifier gain set at probe, 0..100 (-1: leave)");
 
 static const unsigned short nebula_keymap[] = {
 	KEY_VOLUMEDOWN, KEY_DOWN, KEY_LEFT, KEY_ENTER,
@@ -645,6 +655,8 @@ NEBULA_ATTR(image_mode, CMD_GET_IMAGE_MODE, CMD_SET_IMAGE_MODE, 0, 2);
 NEBULA_ATTR(auto_keystone, CMD_GET_AUTO_KEYSTONE, CMD_SET_AUTO_KEYSTONE, 0, 1);
 NEBULA_ATTR(autofocus, CMD_GET_AUTOFOCUS, CMD_SET_AUTOFOCUS, 0, 1);
 NEBULA_ATTR(thermal_focus, CMD_GET_THERMAL_FOCUS, CMD_SET_THERMAL_FOCUS, 0, 1);
+/* Light-engine speaker amplifier gain, 0..100 (audio reaches it over HDMI) */
+NEBULA_ATTR(volume, CMD_GET_VOLUME, CMD_SET_VOLUME, 0, 100);
 
 static ssize_t keystone_show(struct device *dev, struct device_attribute *a,
 			     char *buf)
@@ -764,6 +776,7 @@ static struct attribute *nebula_attrs[] = {
 	&nebula_attr_auto_keystone.attr.attr,
 	&nebula_attr_autofocus.attr.attr,
 	&nebula_attr_thermal_focus.attr.attr,
+	&nebula_attr_volume.attr.attr,
 	NULL,
 };
 ATTRIBUTE_GROUPS(nebula);
@@ -845,6 +858,8 @@ static int nebula_probe(struct serdev_device *serdev)
 	/* What stock Android sends once booted: "booted", then light on. */
 	nebula_request(mcu, CMD_BOOTED, NULL, 0, NULL, 0);
 	nebula_set_u8(mcu, CMD_LIGHT, 1);
+	if (volume >= 0 && volume <= 100)
+		nebula_set_u8(mcu, CMD_SET_VOLUME, volume);
 
 	ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF_PREPARE,
 					    SYS_OFF_PRIO_DEFAULT,

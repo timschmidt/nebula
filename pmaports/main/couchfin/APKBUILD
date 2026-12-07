@@ -1,0 +1,35 @@
+# Couchfin, a remote-first Jellyfin client (Rust + Slint, mpv playback).
+# Built from this port's fork: https://github.com/timschmidt/couchfin
+pkgname=couchfin
+pkgver=0.5.0
+_commit=0d0e805f0eb6f3c838f8dd30e4da195e9aa42a50
+pkgrel=0
+pkgdesc="Fast, remote-first Jellyfin client for the TV"
+url="https://github.com/timschmidt/couchfin"
+arch="aarch64"
+license="MIT OR Apache-2.0"
+options="net !check"
+depends="mpv font-noto mesa-egl mesa-gles libxkbcommon wayland-libs-client wayland-libs-egl wayland-libs-cursor"
+makedepends="cargo fontconfig-dev freetype-dev libxkbcommon-dev alsa-lib-dev wayland-dev mesa-dev"
+subpackages="$pkgname-remote"
+source="$pkgname-$_commit.tar.gz::https://github.com/timschmidt/couchfin/archive/$_commit.tar.gz"
+builddir="$srcdir/$pkgname-$_commit"
+
+build() {
+	cargo build --release --locked
+}
+
+package() {
+	install -Dm755 target/release/couchfin "$pkgdir"/usr/bin/couchfin
+	install -Dm644 contrib/couchfin.desktop "$pkgdir"/usr/share/applications/couchfin.desktop
+	install -Dm644 assets/icon.svg "$pkgdir"/usr/share/icons/hicolor/scalable/apps/couchfin.svg
+}
+
+remote() {
+	pkgdesc="Couchfin's remote-button learning helper"
+	install -Dm755 "$builddir"/target/release/couchfin-remote "$subpkgdir"/usr/bin/couchfin-remote
+}
+
+sha512sums="
+5870bc70c36171729f1708bd2c44bf6c55009beaabccdc4270f653ecebf3481d22e58fc7620ab796d35dedfc433124dd2b8a16722d469fdf52aca8d9a41d75d6  couchfin-0d0e805f0eb6f3c838f8dd30e4da195e9aa42a50.tar.gz
+"

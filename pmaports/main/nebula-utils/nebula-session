@@ -1,0 +1,15 @@
+#!/bin/sh
+# The projector's session, started by greetd for the user "nura": the sound
+# server (also the Bluetooth speaker), then couchfin full screen in cage.
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=nebula
+if [ -x /usr/libexec/pipewire-launcher ]; then
+	/usr/libexec/pipewire-launcher &
+else
+	pipewire & wireplumber & pipewire-pulse &
+fi
+nebula-keyd > "$XDG_RUNTIME_DIR/nebula-keyd.log" 2>&1 &
+# KEY_BACK (remote, touch keys) means Escape to couchfin and most apps.
+export XKB_DEFAULT_RULES=evdev
+export COUCHFIN_MPV_ARGS="${COUCHFIN_MPV_ARGS:---hwdec=v4l2m2m-copy}"
+exec cage -s -d -- couchfin --fullscreen

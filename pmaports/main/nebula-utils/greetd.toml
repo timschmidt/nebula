@@ -1,0 +1,11 @@
+# The projector logs in straight into its session (nebula-session).
+[terminal]
+vt = 7
+
+[initial_session]
+command = "dbus-run-session /usr/bin/nebula-session"
+user = "nura"
+
+[default_session]
+command = "dbus-run-session /usr/bin/nebula-session"
+user = "nura"

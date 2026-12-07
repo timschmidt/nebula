@@ -67,12 +67,18 @@
 		};
 	};
 
-	/* Stock DT: aml_sound_meson mute_gpio GPIOH_5 with mute_inv */
-	speaker_amp: analog-amplifier {
+	/*
+	 * The built-in speaker is driven by the light engine from HDMI audio
+	 * (its gain is the MCU's volume, see nebula-mcu).  The stock sound card
+	 * also routes the internal DAC (LOUTL/R) to an amplifier whose mute pin
+	 * is GPIOH_5, enabled when low (stock: mute_gpio with mute_inv), and
+	 * muxes the I2S output pins out; neither reaches the speaker.  Probably
+	 * the headphone jack (the MCU reports headset insertion).
+	 */
+	line_amp: analog-amplifier {
 		compatible = "simple-audio-amplifier";
 		sound-name-prefix = "AMP";
-		VCC-supply = <&hdmi_5v>;
-		enable-gpios = <&gpio GPIOH_5 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&gpio GPIOH_5 GPIO_ACTIVE_LOW>;
 	};
 
 	/* The DLP light engine sits on the HDMI TX output. */
@@ -91,12 +97,12 @@
 	sound {
 		compatible = "amlogic,gx-sound-card";
 		model = "NEBULA-CAPSULE-II";
-		audio-aux-devs = <&speaker_amp>;
-		audio-widgets = "Speaker", "Speaker";
+		audio-aux-devs = <&line_amp>;
+		audio-widgets = "Line", "Line Out";
 		audio-routing = "AMP INL", "ACODEC LOLN",
 				"AMP INR", "ACODEC LORN",
-				"Speaker", "AMP OUTL",
-				"Speaker", "AMP OUTR";
+				"Line Out", "AMP OUTL",
+				"Line Out", "AMP OUTR";
 		clocks = <&clkc CLKID_MPLL0>,
 			 <&clkc CLKID_MPLL1>,
 			 <&clkc CLKID_MPLL2>;
@@ -124,6 +130,7 @@
 			codec-1 {
 				sound-dai = <&aiu AIU_ACODEC CTRL_I2S>;
 			};
+
 		};
 
 		dai-link-2 {
@@ -151,6 +158,9 @@
 
 &aiu {
 	status = "okay";
+	pinctrl-0 = <&i2s_am_clk_pins>, <&i2s_out_ao_clk_pins>,
+		    <&i2s_out_lr_clk_pins>, <&i2s_out_ch01_pins>;
+	pinctrl-names = "default";
 };
 
 &cec_AO {
