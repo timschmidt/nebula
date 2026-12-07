@@ -71,6 +71,8 @@ order they were found. Each says how it was found and whether it is certain.
   Input key must use another address (the vendor U-Boot also accepts
   0xb14efe01: address 0x01, command 0x4E). **0x8B twice does return**: into
   speaker mode and out again, which reboots the SoC onto its own input.
+  Most likely the stock remote's Input key does the same: the light engine
+  restarts the SoC, and on Android the boot animation hides it.
   0x0A (power) was not sent.
 - **A phone's IR blaster arrives smeared.** Each mark reaches the receiver
   ~1.5 ms too long (gaps between marks nearly vanish), the same with
