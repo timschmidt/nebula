@@ -42,15 +42,18 @@ Nebula Capsule II pocket projector, model D2421.
 
 ## Status
 
-Nura (postmarketOS, mainline Linux 6.18) is installed on the eMMC and boots
-unattended through the signed vendor bootloader in about 24 s
-([install](docs/install.md), stage 1: Android's old cache area; stage 2, the
-full eMMC, is next). Working: display through the light engine, couchfin
-with a Projector settings page (focus, keystone, orientation, picture),
-sound over HDMI, Bluetooth speaker mode, Wi-Fi, the IR remote and touch
-keys, battery reporting with a clean shutdown at 3 %, and hardware H.264
-decoding ([nura.md](docs/nura.md)). Still open: HDMI input, testing
-autofocus and auto-keystone, suspend and idle power. Android can be restored
+Nura (postmarketOS, mainline Linux 6.18) is installed on the full eMMC and
+boots unattended through the signed vendor bootloader, SSH about 13 s after
+reset ([install](docs/install.md)). Working: display through the light
+engine, couchfin with a Projector settings page (focus, keystone,
+orientation, picture, HDMI input), automatic keystone and autofocus, sound
+(speaker over HDMI, the headphone jack), Bluetooth speaker (aptX HD), the
+light engine's own Bluetooth speaker mode (IR 0x8B), Wi-Fi, the IR remote and
+touch keys, battery reporting with a clean shutdown at 3 %, and hardware
+H.264 decoding ([nura.md](docs/nura.md)). HDMI input works one way: coming
+back restarts the projector, as on the stock firmware
+([oddities](docs/oddities.md)). Still open: measured battery life against
+the stock figures. Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git

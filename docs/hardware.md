@@ -20,7 +20,7 @@ Status: **S** = from the stock firmware only, **T** = tested under mainline.
 | CPU | 4x A53, 100 MHz-1.512 GHz | SCPI cpufreq, schedutil | T |
 | Light-engine MCU | AO UART B, GPIOAO_4/5 (`/dev/ttyAML2` under mainline), 115200 8N1 | `nebula-mcu` serdev driver (`kernel/drivers/`, [protocol](mcu-protocol.md)) | T (battery, AC, touch keys, focus, keystone, power-off all verified) |
 | Picture | HDMI TX to the light engine; EDID prefers 1280x720 | meson-drm + dw-hdmi, with the overscan patch (`kernel/patches/`) | T |
-| Speaker | Internal DAC (T9015 "acodec") line out to an amplifier enabled by GPIOH_5 | snd-soc-meson-gx + t9015 + simple-amplifier | T (card registers; playback not yet tried) |
+| Speaker | Internal DAC (T9015 "acodec") line out to an amplifier enabled by GPIOH_5 | snd-soc-meson-gx + t9015 + simple-amplifier | Not used: the speaker plays HDMI audio through the light engine ([nura.md](nura.md#audio)) |
 | Power key | GPIOAO_6, active low (stock `gpio_keypad`) | gpio-keys-polled (no IRQ mapping for GX GPIOs in mainline) | T (input device registers) |
 | IR receiver | AO remote input, NEC, custom code 0xf708 | meson-ir | T (key events) |
 | USB | USB-A socket on the OTG controller (dwc2); USB-C is charging only. Something full-speed sits on the host controller's second port (`usb 1-2`) but never finishes enumerating | dwc2 + dwc3-meson-g12a glue, role switch | T (gadget mode, after a dwc2 rebind) |
@@ -38,11 +38,11 @@ Under Linux these go through `nebula-mcu`. Its attributes live in
 
 | Feature | MCU | Linux interface | Status |
 | --- | --- | --- | --- |
-| Focus | Steps 0x5027 (+) / 0x5028 (-), position 0x5029, autofocus 0x501A/0x5022, thermal compensation 0x502A/B | `focus_step` (signed), `focus_position`, `autofocus`, `thermal_focus` | T (motor moves, counter tracks) |
-| Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 | `keystone`, `auto_keystone` (poll()able) | T (read; event decoded) |
+| Focus | Steps 0x5027 (+) / 0x5028 (-), position 0x5029, autofocus 0x501A/0x5022, thermal compensation 0x502A/B | `focus_step` (signed), `focus_position`, `autofocus`, `thermal_focus` | T (motor moves, counter tracks; autofocus refocuses by itself after the projector is moved, e.g. position 55 → 15) |
+| Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 | `keystone`, `auto_keystone` (poll()able) | T (auto keystone corrects the picture as the projector is tilted, -7..37 seen; events decoded) |
 | Battery and charger | 0x501C, 0x501D, 0x5020, event 0x5034 | power supplies `nebula-battery`, `nebula-ac` | T |
 | Power | Request event 0x5030; power off 0x501F; light 0x5026 | `poweroff` cuts power; KEY_SLEEP on a sleep request; `light` | T (power off) |
 | HDMI input | 0x500F | `hdmi_input` (write 1) | T: switches; back by a power cycle or IR 0x8B twice ([oddities.md](oddities.md)) |
 | Touch keys on top | Event 0x5036 | input "Nebula touch keys" | T (all 8) |
-| Headset | 0x501E, event 0x5038 | SW_HEADPHONE_INSERT | not yet tried |
+| Headset | 0x501E, event 0x5038 | SW_HEADPHONE_INSERT | T (plug and unplug events; the 3.5 mm jack is on the light engine, like the speaker: it plays the HDMI audio and the light engine mutes the speaker by itself) |
 | Orientation, colour temperature, image mode | 0x5009, 0x500B, 0x5018 | `projection`, `color_temp`, `image_mode` | T (read) |

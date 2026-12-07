@@ -493,8 +493,11 @@ not involved.
 
 ## 7. What is still unknown (needs live UART sniffing)
 
-1. How the **auto-keystone event (0x5032)** encodes negative values (ASCII text vs.
-   bytes), and how often it is sent.
+1. ~~How the auto-keystone event (0x5032) encodes negative values.~~ **Answered
+   2026-12-07** (driver `trace`, projector tilted by hand): two bytes,
+   `[sign, magnitude]` with sign 1 for >= 0, like GET_KEYSTONE: `01 1f` = 31,
+   `00 07` = -7, `01 00` = 0. Sent once per settled tilt, every 5-10 s while the
+   projector is being moved; nothing while it is still.
 2. **Focus motor**: the direction of 0x5027 vs. 0x5028, the step range, the 0x5029
    response format, whether the MCU sends anything during manual-focus UI or autofocus,
    and how the manual-focus OSD receives user input.
@@ -503,8 +506,9 @@ not involved.
 4. **Power handshake**: what the MCU does after 0x501F or 0x5023, how long it waits before
    cutting power, what sends 0x5030 (power button? battery?), and whether the MCU needs
    heartbeat ACKs (0x5033) to keep the SoC powered.
-5. **HDMI input**: what 0x500F does to the video path, how to return to the SoC's video,
-   and whether 0x5010-0x5012 (volume/mute) apply in that mode.
+5. **HDMI input**: ~~how to return to the SoC's video~~ only by restarting the SoC
+   (power cycle, or IR 0x8B twice; [oddities.md](oddities.md)). The light engine
+   handles the remote's volume keys itself there.
 6. The response formats of 0x5005, 0x5029, 0x502A/B and 0x5020 on real hardware, and the
    battery telemetry units.
 7. Whether the MCU ever sends 0x5037 or other unhandled ids (the SoC would ignore them
