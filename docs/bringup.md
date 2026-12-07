@@ -94,7 +94,7 @@ the case. `fastboot reboot` returns to Android.
    deferred (`wifi32k` and a reset control not ready); `PWM_MESON` is now
    built in. There are no sound cards yet (their drivers are modules).
 
-7. **Second day of the same session**: all modules go into the bring-up
+7. **Later the same day**: all modules go into the bring-up
    initramfs and load by modalias. With the vendor firmware
    (`tools/collect-firmware.sh`), Wi-Fi (BCM43456) and Bluetooth (BCM4345C5)
    come up. brcmfmac needs `/proc/sys/kernel/modprobe` to point at busybox,
@@ -106,6 +106,19 @@ the case. `fastboot reboot` returns to Android.
    engine loses about 20 px left, 18-20 px right, and 10 px top and bottom.
    The DT now sets margins of 22/12/22/12, and the yellow edge line shows on
    all four sides.
+
+9. **MCU driver** ([`kernel/drivers/nebula-mcu.c`](../kernel/drivers/nebula-mcu.c),
+   `CONFIG_NEBULA_MCU`, copied into `drivers/misc` by `kernel/build.sh`). It
+   binds to the `mcu` child of `&uart_AO_B` and ACKs every event. It reports
+   firmware `V0.0.28_20240203`. It provides:
+   - `nebula-battery` and `nebula-ac` power supplies; plugged-in, full and
+     discharging (-1.5 A at 97 %) were all reported correctly;
+   - the "Nebula touch keys" input device; all eight keys were checked;
+   - sysfs controls on `/sys/bus/serial/devices/serial1-0/`;
+   - a power-off handler. **`poweroff` now really powers off.** Without
+     0x501F the board restarts, as the oowow port saw.
+
+   Module parameter `nebula_mcu.trace=1` logs every received frame.
 
 How each stage was observed: U-Boot through `oem console`. The kernel through
 the projected console: the user photographed it. A watchdog-arming stub (see

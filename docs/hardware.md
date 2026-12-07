@@ -18,7 +18,7 @@ Status: **S** = from the stock firmware only, **T** = tested under mainline.
 | Bluetooth | BCM4345C5 (btbcm chip id 130, "Ampak_CL1", BT 5.2) on UART A with RTS/CTS; reset GPIOX_17 | hci_uart bcm + vendor `BCM4345C5.hcd` | T (patch loads, hci0 up) |
 | Debug console | AO UART A (GPIOAO_0/1), 115200; not brought out, so unused | meson_uart | S |
 | CPU | 4x A53, 100 MHz-1.512 GHz | SCPI cpufreq, schedutil | T |
-| Light-engine MCU | AO UART B, GPIOAO_4/5 (`/dev/ttyAML2` under mainline), 115200 8N1 | meson_uart ([protocol](mcu-protocol.md)) | T (events received, ACK and battery query work) |
+| Light-engine MCU | AO UART B, GPIOAO_4/5 (`/dev/ttyAML2` under mainline), 115200 8N1 | `nebula-mcu` serdev driver (`kernel/drivers/`, [protocol](mcu-protocol.md)) | T (battery, AC, touch keys, focus, keystone, power-off all verified) |
 | Picture | HDMI TX to the light engine; EDID prefers 1280x720 | meson-drm + dw-hdmi, with the overscan patch (`kernel/patches/`) | T |
 | Speaker | Internal DAC (T9015 "acodec") line out to an amplifier enabled by GPIOH_5 | snd-soc-meson-gx + t9015 + simple-amplifier | T (card registers; playback not yet tried) |
 | Power key | GPIOAO_6, active low (stock `gpio_keypad`) | gpio-keys-polled (no IRQ mapping for GX GPIOs in mainline) | T (input device registers) |
@@ -33,12 +33,16 @@ Status: **S** = from the stock firmware only, **T** = tested under mainline.
 The MCU owns everything specific to a projector. Commands and events are in
 [mcu-protocol.md](mcu-protocol.md).
 
-| Feature | How |
-| --- | --- |
-| Focus | Motor steps 0x5027/0x5028, position 0x5029, autofocus on/off 0x501A |
-| Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 |
-| Battery and charger | Percent 0x501C, charging 0x501D, details 0x5020, event 0x5034 |
-| Power | Sleep/off/reboot request event 0x5030; light on/off 0x5026 (inferred) |
-| HDMI input | 0x500F switches the light engine to the HDMI input |
-| Touch keys on top | Event 0x5036 |
-| Projection orientation, colour temperature, image mode | 0x5009, 0x500B, 0x5018 |
+Under Linux these go through `nebula-mcu`. Its attributes live in
+`/sys/bus/serial/devices/serial1-0/`.
+
+| Feature | MCU | Linux interface | Status |
+| --- | --- | --- | --- |
+| Focus | Steps 0x5027 (+) / 0x5028 (-), position 0x5029, autofocus 0x501A/0x5022, thermal compensation 0x502A/B | `focus_step` (signed), `focus_position`, `autofocus`, `thermal_focus` | T (motor moves, counter tracks) |
+| Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 | `keystone`, `auto_keystone` (poll()able) | T (read; event decoded) |
+| Battery and charger | 0x501C, 0x501D, 0x5020, event 0x5034 | power supplies `nebula-battery`, `nebula-ac` | T |
+| Power | Request event 0x5030; power off 0x501F; light 0x5026 | `poweroff` cuts power; KEY_SLEEP on a sleep request; `light` | T (power off) |
+| HDMI input | 0x500F | `hdmi_input` (write 1) | not yet tried |
+| Touch keys on top | Event 0x5036 | input "Nebula touch keys" | T (all 8) |
+| Headset | 0x501E, event 0x5038 | SW_HEADPHONE_INSERT | not yet tried |
+| Orientation, colour temperature, image mode | 0x5009, 0x500B, 0x5018 | `projection`, `color_temp`, `image_mode` | T (read) |

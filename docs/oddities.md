@@ -102,3 +102,10 @@ source (khadas/u-boot `drivers/usb/gadget/v2_burning`):
 - The light engine crops the left edge of the picture (overscan), as it does
   with the stock U-Boot's 720p output, where the env scales the picture into
   a 1242x700 window at 19,10.
+
+- **The first touch on the top panel is swallowed.** After a few seconds idle,
+  the first touch arrives as key index 9 ("none"), not as the key touched. It
+  only wakes the panel. Stock Android ignores index 9, and so does the driver.
+- **Shutdown needs the MCU.** PSCI SYSTEM_OFF alone restarts the board. Power
+  stays off only if the SoC sends 0x501F (SET_POWER_OFF) first, which the
+  `nebula-mcu` power-off handler does.
