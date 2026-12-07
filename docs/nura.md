@@ -78,6 +78,17 @@ jack. The DT models it as a line output.
 and trusts the device. PipeWire's bluez plugin registers the A2DP sink, so a
 phone can pair and play. Tested with a Pixel 6a.
 
+Retested on the eMMC install (stage 2, 2026-12-07) with a PC's USB dongle
+as the source: paired with no PIN, connected, and PipeWire negotiated
+**aptX HD** (AAC, aptX, SBC-XQ and Opus are also offered); the stream ran
+into the built-in speaker with PipeWire at ~2 % CPU. The projector also
+advertises an A2DP source, so a PC sees only "duplex" profiles.
+
+This is the SoC's own Bluetooth (08:E9:F6:76:89:E5). The light engine has a
+second, separate speaker mode with its own Bluetooth chip, "Capsule II",
+entered with the remote's IR 0x8B, which powers the SoC off
+([oddities.md](oddities.md)): the stock firmware's long-playing speaker mode.
+
 ## Keys
 
 | Key | Source | Action |
