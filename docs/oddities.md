@@ -53,6 +53,31 @@ order they were found. Each says how it was found and whether it is certain.
   light engine's own HDMI port; nothing the SoC sends brings its picture back,
   not even a reboot (the light engine stays powered). Only power off, power on
   does. Stock Android had no way back either. Couchfin asks before switching.
+- **The light engine reads the IR remote itself** (it shares the receiver
+  with the SoC) and has its own **Bluetooth speaker**. Found 2026-12-07 by
+  sending every NEC command at the remote's address 0x08 from a phone's IR
+  blaster while the light engine showed its HDMI input (log:
+  `work/irsearch*.log`; the user watched the projector):
+
+  | Command | What the light engine did |
+  | --- | --- |
+  | 0x8B | **Bluetooth speaker mode**: powers the SoC off and turns on a separate Bluetooth audio chip, "Capsule II", 50:E6:66:09:A6:F8 (A2DP sink, AVRCP; the SoC's own adapter is 08:E9:F6:76:89:E5). 0x8B again powers the SoC back on, showing the SoC's picture (Nura up in ~25 s) |
+  | 0x9F-0xA1 | also ended in speaker mode (twice; exact code not pinned down). Once, 0x8B from there powered off instead |
+  | 0x2F-0x34 | moved the focus (exact code not pinned down) |
+  | 0x58 / 0x5D | volume up / down (the stock remote's volume keys) |
+  | 0x9B-0x9E | dimmed the picture for a moment |
+
+  No command at address 0x08 switches back from the HDMI input; the remote's
+  Input key must use another address (the vendor U-Boot also accepts
+  0xb14efe01: address 0x01, command 0x4E). **0x8B twice does return**: into
+  speaker mode and out again, which reboots the SoC onto its own input.
+  0x0A (power) was not sent.
+- **A phone's IR blaster arrives smeared.** Each mark reaches the receiver
+  ~1.5 ms too long (gaps between marks nearly vanish), the same with
+  Tarot's Remote app and with a raw LIRC sender, near or far. Mark-start to
+  mark-start timing is intact, so the vendor U-Boot and the light engine
+  decode it; Linux's NEC decoder, which times marks and spaces separately,
+  doesn't.
 - **Switching to HDMI input holds the power button down.** The light engine
   pulls the SoC's power-key line (gpio-keys reports KEY_POWER pressed, no
   release) at the moment it switches. nebula-keyd took that for the button

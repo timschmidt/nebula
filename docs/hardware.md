@@ -42,7 +42,7 @@ Under Linux these go through `nebula-mcu`. Its attributes live in
 | Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 | `keystone`, `auto_keystone` (poll()able) | T (read; event decoded) |
 | Battery and charger | 0x501C, 0x501D, 0x5020, event 0x5034 | power supplies `nebula-battery`, `nebula-ac` | T |
 | Power | Request event 0x5030; power off 0x501F; light 0x5026 | `poweroff` cuts power; KEY_SLEEP on a sleep request; `light` | T (power off) |
-| HDMI input | 0x500F | `hdmi_input` (write 1) | T: switches; no way back but a power cycle ([mcu-protocol.md](mcu-protocol.md)) |
+| HDMI input | 0x500F | `hdmi_input` (write 1) | T: switches; back by a power cycle or IR 0x8B twice ([oddities.md](oddities.md)) |
 | Touch keys on top | Event 0x5036 | input "Nebula touch keys" | T (all 8) |
 | Headset | 0x501E, event 0x5038 | SW_HEADPHONE_INSERT | not yet tried |
 | Orientation, colour temperature, image mode | 0x5009, 0x500B, 0x5018 | `projection`, `color_temp`, `image_mode` | T (read) |
