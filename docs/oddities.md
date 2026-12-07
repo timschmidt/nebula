@@ -109,3 +109,18 @@ source (khadas/u-boot `drivers/usb/gadget/v2_burning`):
 - **Shutdown needs the MCU.** PSCI SYSTEM_OFF alone restarts the board. Power
   stays off only if the SoC sends 0x501F (SET_POWER_OFF) first, which the
   `nebula-mcu` power-off handler does.
+
+## The bootloader is signed and encrypted
+
+The `bootloader` image (and its copies in `boot0`/`boot1`) has an Amlogic
+`@AML` header at offset 0x10. Past the first 64 KiB it does not compress at
+all (zlib ratio 1.00), and no U-Boot strings appear in it. So BL30, BL31, BL32
+and the vendor U-Boot are encrypted with the device's AES key, besides being
+RSA-signed. Only the BL2 header area is in clear (it holds strings like
+"BL2: rpmb set key"). A vendor encrypts only when the SoC's secure-boot
+eFuses are blown. The S905X boot ROM would then refuse any bootloader not
+signed with SDMC/Anker's key, and a mainline U-Boot/TF-A bootloader in place of
+the stock one would leave the board unbootable (USB ROM recovery would refuse
+it too). This port therefore keeps the first 4 MiB and `reserved` as they are.
+It starts mainline U-Boot from the vendor U-Boot (`go`) and owns everything
+after that.
