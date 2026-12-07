@@ -69,7 +69,10 @@ e2fsck -fy "$out/root.ext4" >/dev/null || true
 debugfs -R 'cat /etc/deviceinfo' "$out/root.ext4" 2>/dev/null |
     sed '/eMMC layout (docs\/install.md)/d;/^deviceinfo_kernel_cmdline=/d' > "$out/deviceinfo"
 if [ "$1" != full ]; then
-    cmdline=$(debugfs -R 'cat /usr/share/deviceinfo/deviceinfo' "$out/root.ext4" 2>/dev/null |
+    # /usr/share/deviceinfo/deviceinfo is a symlink; debugfs doesn't follow it
+    di=$(debugfs -R 'stat /usr/share/deviceinfo/deviceinfo' "$out/root.ext4" 2>/dev/null |
+        sed -n 's/.*link dest: "\(.*\)"/\1/p')
+    cmdline=$(debugfs -R "cat /usr/share/deviceinfo/${di:-deviceinfo}" "$out/root.ext4" 2>/dev/null |
         sed -n 's/^deviceinfo_kernel_cmdline="\(.*\)"$/\1/p' | sed "s|blkdevparts=[^ ]*|blkdevparts=$parts|")
     [ -n "$cmdline" ] || { echo "no deviceinfo_kernel_cmdline in root.ext4"; exit 1; }
     printf '# eMMC layout (docs/install.md); tools/install-emmc.sh sets this\ndeviceinfo_kernel_cmdline="%s"\n' "$cmdline" >> "$out/deviceinfo"
