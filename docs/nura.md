@@ -98,7 +98,7 @@ entered with the remote's IR 0x8B, which powers the SoC off
 
 | Key | Source | Action |
 | --- | --- | --- |
-| Power, short | side button, IR remote | standby: light engine off, everything else (Bluetooth speaker) running; again to wake |
+| Power, short | side button, IR remote | standby: the SoC's HDMI output off (the light engine then turns its LED off), everything else running; again to wake |
 | Power, held 2 s | side button, IR remote | power off (the MCU cuts power, see nebula-mcu) |
 | Power | HDMI-CEC (light engine) | logged only |
 | Any power key at ≤ 5 % battery, not charging | any | power off |
@@ -108,6 +108,40 @@ entered with the remote's IR 0x8B, which powers the SoC off
 elogind's own power-key handling is off: a spurious KEY_POWER (most likely
 HDMI-CEC from the light engine, possibly the MCU on a low battery) powered
 the projector off once while nobody touched it.
+
+## Power
+
+Measured 2026-12-07 on battery (charger out), from the MCU's battery
+percentage, which falls steadily; its current reading comes in 256 mA steps
+and reads about half what the percentage implies, so it is not used:
+
+| State | Battery | Notes |
+| --- | --- | --- |
+| Picture on, couchfin idle, brightness "automatic" (the stock default) | 85 % → 60 % in 26 min, about 1 %/min: **~1 h 50 min** from full | about 20 W if the pack is 9700 mAh at 3.7 V; SoC 49-51 °C |
+| 1080p H.264 playing (hardware decode) | same rate within the gauge's resolution | CPU 72-76 % idle, SoC 70 °C |
+| HDMI output off (standby) | 58 % held for 6 min; voltage recovered 7.49 → 7.62 V | the LED goes dark, the fan keeps running |
+
+Anker rates the Capsule II at about 2.5 h of video. The light is most of
+the draw and the MCU runs it the same way for both systems, so the gap is
+either Anker's figure being optimistic or something besides the SoC drawing
+more than on stock; it has not been measured on Android (Android no longer
+boots here).
+
+**Standby needs the HDMI signal off.** The MCU's 0x5026 `[0]` ("light off"
+in stock Android's sequence) changes nothing visible on its own: the picture
+stays and so does the draw. With the SoC's HDMI connector forced off
+(`/sys/class/drm/card0-HDMI-A-1/status`), the light engine darkens its LED.
+nebula-keyd's standby now does both (nebula-utils r6). The speaker plays HDMI
+audio, so in standby the SoC's Bluetooth music stops too; the long-playing
+speaker mode is the light engine's own (the remote's Bluetooth key, IR
+0x8B), which powers the SoC off, as on the stock firmware.
+
+The CPUs only use WFI when idle: the stock device tree's one PSCI idle state
+has entry and exit latencies of ~1000 s, so no governor ever picks it, on
+Android either. cpufreq (schedutil) spends most of its time at 100 MHz.
+System suspend isn't available: the vendor BL31's suspend is non-standard
+([prior-work.md](prior-work.md)), and nothing could wake the SoC (no RTC,
+no wake-capable key or MCU line found).
 
 ## Video
 

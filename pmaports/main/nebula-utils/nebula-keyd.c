@@ -6,9 +6,12 @@
  *  - KEY_VOLUMEUP / KEY_VOLUMEDOWN / KEY_MUTE (touch keys, remote):
  *    change the default sink's volume with wpctl, like the stock firmware.
  *  - KEY_POWER from the side button or the IR remote, and KEY_SLEEP from the
- *    MCU: a short press toggles standby (the light engine off, everything
+ *    MCU: a short press toggles standby (the light engine dark, everything
  *    else running, so the Bluetooth speaker keeps playing); holding the side
- *    button for POWER_HOLD_MS powers off through elogind.
+ *    button for POWER_HOLD_MS powers off through elogind.  The light engine
+ *    turns its LED off only when the SoC's HDMI signal stops (the MCU's
+ *    "light" command alone changes nothing visible), so standby also forces
+ *    the HDMI connector off, and back to "detect" on waking.
  *  - KEY_POWER from any other device (HDMI-CEC from the light engine) is
  *    only logged: such events have powered the projector off unasked.
  *  - Switching to the HDMI input, the light engine pulls the power-button
@@ -120,12 +123,26 @@ static void check_battery(void)
 	}
 }
 
-/* The light engine is showing its own HDMI input: the SoC's link is down. */
+/* The light engine is showing its own HDMI input: the SoC's link is down
+ * (and not because standby switched it off). */
 static int hdmi_input_active(void)
 {
 	char s[32];
 
-	return read_attr(HDMI_STATUS, s, sizeof(s)) && !strncmp(s, "disconnected", 12);
+	return !standby && read_attr(HDMI_STATUS, s, sizeof(s)) &&
+	       !strncmp(s, "disconnected", 12);
+}
+
+static void set_hdmi(const char *v)
+{
+	FILE *f = fopen(HDMI_STATUS, "w");
+
+	if (!f) {
+		printf("%s: %s\n", HDMI_STATUS, strerror(errno));
+		return;
+	}
+	fprintf(f, "%s\n", v);
+	fclose(f);
 }
 
 static void toggle_standby(void)
@@ -133,6 +150,7 @@ static void toggle_standby(void)
 	standby = !standby;
 	printf("standby %s\n", standby ? "on" : "off");
 	set_light(!standby);
+	set_hdmi(standby ? "off" : "detect");
 }
 
 static void open_dev(const char *node)

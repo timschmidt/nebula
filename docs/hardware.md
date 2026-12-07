@@ -41,7 +41,7 @@ Under Linux these go through `nebula-mcu`. Its attributes live in
 | Focus | Steps 0x5027 (+) / 0x5028 (-), position 0x5029, autofocus 0x501A/0x5022, thermal compensation 0x502A/B | `focus_step` (signed), `focus_position`, `autofocus`, `thermal_focus` | T (motor moves, counter tracks; autofocus refocuses by itself after the projector is moved, e.g. position 55 → 15) |
 | Keystone | Manual 0x5003/0x5004 (-40..40), auto 0x5016/0x5021, event 0x5032 | `keystone`, `auto_keystone` (poll()able) | T (auto keystone corrects the picture as the projector is tilted, -7..37 seen; events decoded) |
 | Battery and charger | 0x501C, 0x501D, 0x5020, event 0x5034 | power supplies `nebula-battery`, `nebula-ac` | T |
-| Power | Request event 0x5030; power off 0x501F; light 0x5026 | `poweroff` cuts power; KEY_SLEEP on a sleep request; `light` | T (power off) |
+| Power | Request event 0x5030; power off 0x501F; "light" 0x5026 | `poweroff` cuts power; KEY_SLEEP on a sleep request; `light` | T (power off). 0x5026 `[0]` alone leaves the picture on: the LED goes dark only without an HDMI signal ([nura.md](nura.md#power)) |
 | HDMI input | 0x500F | `hdmi_input` (write 1) | T: switches; back by a power cycle or IR 0x8B twice ([oddities.md](oddities.md)) |
 | Touch keys on top | Event 0x5036 | input "Nebula touch keys" | T (all 8) |
 | Headset | 0x501E, event 0x5038 | SW_HEADPHONE_INSERT | T (plug and unplug events; the 3.5 mm jack is on the light engine, like the speaker: it plays the HDMI audio and the light engine mutes the speaker by itself) |
