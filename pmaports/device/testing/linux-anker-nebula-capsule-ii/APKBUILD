@@ -4,7 +4,7 @@
 # which also fills in pkgver and the checksum.
 pkgname=linux-anker-nebula-capsule-ii
 pkgver=6.18.28
-pkgrel=4
+pkgrel=5
 pkgdesc="Linux kernel for the Anker Nebula Capsule II"
 arch="aarch64"
 url="https://github.com/timschmidt/nebula"
@@ -22,5 +22,5 @@ package() {
 }
 
 sha512sums="
-b173624d5022be46b290c83d67e97dbf679fd24fab2018cdb676e37fc128f7e775e3975d4ca26cda6d0d78cab84a913f8a16f8f83cb82f527612f6b60a68c3da  nebula-kernel.tar.zst
+5d5130e9ccf91a7c8694fe3397af4441c9f0cae10fb22dc456388d162f9fed35d4aa676d9fa9b03e0d43ca62fd8b8cd1775757f866f813abbd500195be582cb4  nebula-kernel.tar.zst
 "

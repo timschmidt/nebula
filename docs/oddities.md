@@ -49,6 +49,10 @@ order they were found. Each says how it was found and whether it is certain.
 - The vendor service logs every UART frame in hex to logcat (tag
   `MicrocastService`), which made checking the protocol possible without
   opening the case.
+- **The HDMI input is a one-way switch.** 0x500F hands the picture to the
+  light engine's own HDMI port; nothing the SoC sends brings its picture back,
+  not even a reboot (the light engine stays powered). Only power off, power on
+  does. Stock Android had no way back either. Couchfin asks before switching.
 
 ## U-Boot burning mode
 

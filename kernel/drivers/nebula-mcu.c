@@ -735,7 +735,12 @@ static ssize_t light_store(struct device *dev, struct device_attribute *a,
 }
 static DEVICE_ATTR_WO(light);
 
-/* Write 1 to switch the light engine to the HDMI input. */
+/*
+ * Write 1 to switch the light engine to the HDMI input.  The SoC's HDMI link
+ * to it drops at once (HPD low) and the MCU never answers the request.  It
+ * stays there across SoC reboots, light off/on and CMD_BOOTED; only a power
+ * cycle brings the SoC's picture back (docs/mcu-protocol.md, 0x500F).
+ */
 static ssize_t hdmi_input_store(struct device *dev, struct device_attribute *a,
 				const char *buf, size_t len)
 {
@@ -747,6 +752,8 @@ static ssize_t hdmi_input_store(struct device *dev, struct device_attribute *a,
 	if (!on)
 		return -EINVAL;	/* there is no command to switch back */
 	ret = nebula_request(dev_get_drvdata(dev), CMD_SET_HDMI, NULL, 0, NULL, 0);
+	if (ret == -ETIMEDOUT)	/* no reply: the switch happens anyway */
+		ret = 0;
 	return ret < 0 ? ret : len;
 }
 static DEVICE_ATTR_WO(hdmi_input);
