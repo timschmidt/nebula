@@ -540,3 +540,29 @@ request/retry logic, and adds:
 
 It was checked against the frames in `backup/logcat-boot.txt` and against a simulated
 MCU on a pty. It has not been run against real hardware.
+
+---
+
+## 8. Verified on hardware under mainline Linux (2026-12-07)
+
+Checked with `tools/nebula-mcu.py` over a TCP bridge to `/dev/ttyAML2`, then
+with the kernel driver (`kernel/drivers/nebula-mcu.c`).
+
+- **The MCU repeats an un-ACKed event back to back** (~1 ms apart, without
+  end) until the SoC answers with type 0x06. This settles open question 8.
+  Anything that holds the port must ACK.
+- MCU firmware on this unit: `V0.0.28_20240203`.
+- 0x5020 battery info, real frames: `64 20 40 01 38 80 07 D0 00 00 00 00 00 29`
+  (100 %, 8256 mV, adapter 1 = PD, 14464 mV, 2000 mA, not charging, 41 °C) and,
+  on battery, `61 1F 40 FF 00 00 00 00 00 00 06 00 00 2A` (97 %, 8000 mV,
+  adapter 0xFF = none, 1536 mA discharge, 42 °C). So it is a 2-cell pack; the
+  units are mV, mA and °C as inferred; adapter 0xFF means unplugged.
+- 0x501D reads 1 while a charger is attached even when full (charge current 0).
+- 0x5004 keystone at 0 reads `01 00` (sign byte 1 = non-negative).
+- Focus: 0x5027 `[n]` **raises** the 0x5029 position by n, 0x5028 lowers it
+  (42 → 47 → 42 → 39 → 42). The motor and the counter agree.
+- Touch keys (0x5036): indices as in 3.5 (VOL+ 6, UP 5, LEFT 3, DOWN 2,
+  RIGHT 7, BACK 8). **The first touch after a while arrives as index 9**
+  ("unlock") instead of the key touched; the panel wakes on it.
+- 0x5025 and 0x5026 `[1]` are answered with status OK; the picture was
+  already on, so their effect is still unknown.

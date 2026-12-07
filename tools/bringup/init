@@ -82,8 +82,13 @@ setsid nc -ll -p 2323 -e /bin/sh </dev/null >/dev/null 2>&1 &
 ( while true; do getty -n -l /bin/sh 115200 ttyGS0 2>/dev/null; sleep 1; done ) &
 ifconfig usb0
 echo "telnet 172.16.42.1 for a shell"
-# Any key (power button, IR remote) reboots, which lands back in Android.
+# Any key on the power button or IR remote reboots, which lands back in
+# Android.  (Not the MCU's touch keys, which are under test.)
 for ev in /dev/input/event*; do
+    case "$(cat /sys/class/input/$(basename $ev)/device/name 2>/dev/null)" in
+        gpio-keys*|meson-ir) ;;
+        *) continue ;;
+    esac
     [ -e "$ev" ] && ( dd if="$ev" bs=24 count=1 >/dev/null 2>&1 && echo "key: rebooting" && reboot -f ) &
 done
 echo "        press the power button or a remote key to reboot to Android"

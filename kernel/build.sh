@@ -21,6 +21,18 @@ if [ ! -d "$src" ]; then
     echo 'dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905x-nebula-capsule-ii.dtb' >> "$src/arch/arm64/boot/dts/amlogic/Makefile"
 fi
 cp "$here/dts/meson-gxl-s905x-nebula-capsule-ii.dts" "$src/arch/arm64/boot/dts/amlogic/"
+# Out-of-tree drivers for this board, built as part of the tree.
+cp "$here/drivers/nebula-mcu.c" "$src/drivers/misc/"
+grep -q NEBULA_MCU "$src/drivers/misc/Makefile" ||
+    echo 'obj-$(CONFIG_NEBULA_MCU) += nebula-mcu.o' >> "$src/drivers/misc/Makefile"
+grep -q NEBULA_MCU "$src/drivers/misc/Kconfig" || sed -i '$i\
+config NEBULA_MCU\
+\ttristate "Anker Nebula Capsule II light-engine MCU"\
+\tdepends on SERIAL_DEV_BUS && POWER_SUPPLY && INPUT\
+\thelp\
+\t  Battery, touch keys, focus, keystone and power control through\
+\t  the projector MCU on the Anker Nebula Capsule II.\
+' "$src/drivers/misc/Kconfig"
 cd "$src"
 scripts/kconfig/merge_config.sh -m .config "$here/nebula.config" >/dev/null
 make ARCH=arm64 LLVM=1 olddefconfig >/dev/null

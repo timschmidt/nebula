@@ -184,10 +184,15 @@
 };
 
 /* Light-engine MCU, stock DT ao_b_uart (vendor ttyS4). */
+/* Light-engine MCU ("MV56"): battery, touch keys, focus, keystone, power */
 &uart_AO_B {
 	status = "okay";
 	pinctrl-0 = <&uart_ao_b_pins>;
 	pinctrl-names = "default";
+
+	mcu {
+		compatible = "anker,nebula-capsule-ii-mcu";
+	};
 };
 
 /*
