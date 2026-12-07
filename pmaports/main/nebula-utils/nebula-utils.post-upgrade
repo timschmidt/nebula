@@ -1,0 +1,4 @@
+#!/bin/sh
+# crond runs /etc/periodic/15min/swclock-save
+rc-update add crond default >/dev/null 2>&1
+exit 0

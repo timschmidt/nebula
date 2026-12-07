@@ -1,0 +1,5 @@
+#!/bin/sh
+# There is no RTC, and switching to the light engine's Bluetooth speaker or
+# cutting the power skips the shutdown that saves the time for swclock.
+# Save it every 15 minutes so a restart without network loses less.
+touch /var/lib/misc/openrc-shutdowntime

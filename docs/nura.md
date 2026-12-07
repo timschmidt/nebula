@@ -193,4 +193,12 @@ NTP (chrony; steps within ~20 s of the network coming up). Until then it
 starts from the last shutdown time (OpenRC `swclock`, in place of `hwclock`)
 rather than 1970, so TLS certificates aren't "not yet valid" offline-first.
 Careful when switching by hand: starting `swclock` on a running system sets
-the clock back to the saved file's time.
+the clock back to the saved file's time. Stopping it by hand saves the time once and leaves
+it stopped, so the next shutdown saves nothing.
+
+The time is only saved at an orderly shutdown, and the light engine's
+Bluetooth speaker mode (IR 0x8B) or a power cut skips that: the stage-2
+install kept coming back at the same minute and was half a year behind by
+the evening. nebula-utils (r7) therefore saves it every 15 minutes
+(`/etc/periodic/15min/swclock-save`, busy-box crond, enabled by the
+package's install script).
