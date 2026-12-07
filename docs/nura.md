@@ -98,25 +98,49 @@ the projector off once while nobody touched it.
 Couchfin and cage render on the Mali-450 through lima (`/dev/dri/renderD128`);
 the UI idles at ~3 % CPU, 51 °C.
 
-Hardware decoding is **not working yet**. `meson-vdec` (staging) needs
-`linux-firmware-meson` (`meson/vdec/gxl_h264.bin`, now a dependency), then
-accepts the stream (the ES parser interrupt fires hundreds of times) but the
-decoder interrupt fires three times and no frame ever comes back. mpv and
-plain `ffmpeg -c:v h264_v4l2m2m` both wait forever (ffmpeg logs
-`output POLLERR` on every packet). Software decoding of 720p H.264 takes
-about 56 % of the four cores. Open item.
+H.264 is decoded in hardware (`meson-vdec`, staging, with
+`linux-firmware-meson` for `meson/vdec/gxl_h264.bin`). Three driver bugs kept
+it from working; kernel patches 0003-0005 fix them (2026-12-07):
 
-Lead: LibreELEC plays and seeks H.264 with this same driver on GXBB (S905),
-the S905X's sibling, using ffmpeg with the Raspberry Pi v4l2_m2m patches
-(reported on LKML in July 2026, in the thread of a 19-patch meson-vdec
-stability series that, by the same report, makes seeking *worse*). So the
-kernel side can work, and stock ffmpeg's stateful-decoder wrapper is the
-suspect. Next test: GStreamer's `v4l2h264dec`, which the driver was
-developed against; if it decodes, fix or replace the ffmpeg side.
+| Patch | Symptom | Cause |
+| --- | --- | --- |
+| 0003 | GStreamer: `poll error 1` right after `Res. changed`; ffmpeg: `POLLERR`, no frame | The ES parser hands OUTPUT buffers back at once, so after the first header both queues are idle and the generic m2m poll reports `EPOLLERR` next to the source change event's `EPOLLPRI`. Both players act on the error first. Now the error is withheld while an event is pending (never otherwise: ffmpeg needs it to go back to feeding input) |
+| 0004 | mpv sat for as long as the clip at the end (`Invalid video timestamp: 8.3 -> 0`) | At end of stream the parser can't pad the last start code and the firmware outputs a frame that matches no input; it got timestamp 0. Now it repeats the previous timestamp, flagged as an error |
+| 0005 | Only the first decode after loading the module worked; later ones stalled at 3 % CPU | A race: a source change between CAPTURE `REQBUFS` and `STREAMON` cleared `changed_format`, so `STREAMON` didn't resume the decoder, and ffmpeg ignores a source change that keeps the size. Now `STREAMON` resumes when the allocated buffers fit |
+
+One more trap is in userspace: the H.264 firmware asks for `max_refs + 5`
+frames (22 for Big Buck Bunny), ffmpeg allocates 20 CAPTURE buffers, and when
+CAPTURE is already streaming the only way to ask for more is a source change
+event, which ffmpeg ignores (same size). The device package's
+`/etc/mpv/mpv.conf` sets `vd-lavc-o=num_capture_buffers=24` (the driver's
+maximum) with `hwdec=v4l2m2m-copy` for H.264.
+
+Measured with mpv under cage, 9 s of Big Buck Bunny (`vo=gpu`):
+
+| Clip | Decoding | CPU | Dropped frames |
+| --- | --- | --- | --- |
+| 720p | hardware (v4l2m2m-copy) | 23 % | 12 (display side) |
+| 720p | software | 52 % | 4 |
+| 1080p | hardware | 23 % | 23-24 (display side) |
+| 1080p | software | 69 % | 127 |
+
+The hardware drops are in the video output, not the decoder: frames are
+copied from the V4L2 buffers to the GPU (lima is GLES2 only, so mpv runs
+`vo=gpu` in "dumb mode"). Tried and rejected: `video-sync=display-resample`
+(no drops, but plays 1.4-1.8x too slow: the compositor's vsync timing is off),
+`vd-queue-enable` (hangs), `gpu-next` (needs GL 3), zero-copy
+`dmabuf-wayland` (this ffmpeg can't export V4L2 frames as DRM PRIME; the
+Raspberry Pi ffmpeg patches would add that). MPEG-2 and VP9 are offered by
+the driver but untested; 10-bit H.264 is not supported by the hardware.
+GStreamer's `v4l2h264dec` decodes too (720p at 67 fps to a fakesink).
 
 ## Wi-Fi
 
 Scan and association work (2.4 and 5 GHz networks seen; associated to a test
 access point at 2.4 GHz, -28 dBm, 65/72 Mbit/s link rates, DHCP and internet
 through it). There is no RTC that survives power-off, so the clock comes from
-NTP (chrony).
+NTP (chrony; steps within ~20 s of the network coming up). Until then it
+starts from the last shutdown time (OpenRC `swclock`, in place of `hwclock`)
+rather than 1970, so TLS certificates aren't "not yet valid" offline-first.
+Careful when switching by hand: starting `swclock` on a running system sets
+the clock back to the saved file's time.

@@ -13,6 +13,8 @@
  *    only logged: such events have powered the projector off unasked.
  *  - Except on a critical battery (<= 5 %, not charging), where any power
  *    key powers off: the MCU may signal a flat battery that way.
+ *  - Once a minute the battery is checked; at <= 3 % and discharging the
+ *    projector powers off cleanly before the battery is empty.
  *
  * elogind's own power-key handling is disabled (logind.conf.d/nebula.conf).
  * Every power-key event is logged to stdout with the device it came from.
@@ -34,6 +36,8 @@
 #define LIGHT_ATTR	"/sys/bus/serial/devices/serial1-0/light"
 #define BATTERY		"/sys/class/power_supply/nebula-battery/"
 #define CRITICAL_PCT	5
+#define SHUTDOWN_PCT	3
+#define BATTERY_POLL_MS	60000
 
 struct dev {
 	int fd;
@@ -95,6 +99,19 @@ static int battery_critical(void)
 	    !read_attr(BATTERY "status", status, sizeof(status)))
 		return 0;
 	return atoi(cap) <= CRITICAL_PCT && strncmp(status, "Charging", 8);
+}
+
+static void check_battery(void)
+{
+	char cap[16], status[32];
+
+	if (!read_attr(BATTERY "capacity", cap, sizeof(cap)) ||
+	    !read_attr(BATTERY "status", status, sizeof(status)))
+		return;
+	if (atoi(cap) <= SHUTDOWN_PCT && !strncmp(status, "Discharging", 11)) {
+		printf("battery at %d %%: powering off\n", atoi(cap));
+		run("loginctl poweroff");
+	}
 }
 
 static void toggle_standby(void)
@@ -202,6 +219,7 @@ static void key(struct dev *d, int code, int value)
 int main(void)
 {
 	struct pollfd pfd[MAX_DEVS + 1];
+	long long next_battery = 0;
 	int ino, i, n;
 
 	setvbuf(stdout, NULL, _IOLBF, 0);
@@ -210,7 +228,13 @@ int main(void)
 	scan();
 
 	for (;;) {
-		int timeout = -1;
+		int timeout;
+
+		if (now_ms() >= next_battery) {
+			check_battery();
+			next_battery = now_ms() + BATTERY_POLL_MS;
+		}
+		timeout = next_battery - now_ms();
 
 		for (i = 0; i < ndevs; i++)
 			pfd[i] = (struct pollfd){ .fd = devs[i].fd, .events = POLLIN };
@@ -224,7 +248,8 @@ int main(void)
 				power_down_ms = -1;
 				continue;
 			}
-			timeout = left;
+			if (left < timeout)
+				timeout = left;
 		}
 		n = ndevs;
 		if (poll(pfd, n + 1, timeout) < 0 && errno != EINTR)

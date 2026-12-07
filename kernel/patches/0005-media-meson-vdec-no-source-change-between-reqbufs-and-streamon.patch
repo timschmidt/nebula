@@ -1,0 +1,34 @@
+From: Nebula port
+Subject: [PATCH] media: meson: vdec: no source change between REQBUFS and STREAMON
+
+When the firmware parses the first header after userspace allocated
+CAPTURE buffers but before STREAMON, a source change event cleared
+changed_format, so STREAMON did not resume the decoder.  ffmpeg ignores
+the event when the size is unchanged, and decoding stalled.  It depended
+on timing: the first session after loading the module usually won the
+race.  When the buffers already fit, let STREAMON resume instead.
+
+---
+--- a/drivers/staging/media/meson/vdec/vdec_helpers.c
++++ b/drivers/staging/media/meson/vdec/vdec_helpers.c
+@@ -470,6 +470,20 @@
+ 		return;
+ 	}
+ 
++	/*
++	 * Same when the buffers are allocated but CAPTURE isn't streaming yet
++	 * (between REQBUFS and STREAMON): STREAMON resumes.  An event here
++	 * would clear changed_format, so STREAMON wouldn't resume, and ffmpeg
++	 * ignores a source change that keeps the size: decoding stalled.
++	 */
++	if (sess->changed_format &&
++	    sess->width == width &&
++	    sess->height == height &&
++	    dpb_size <= sess->num_dst_bufs) {
++		sess->status = STATUS_NEEDS_RESUME;
++		return;
++	}
++
+ 	sess->changed_format = 0;
+ 	sess->width = width;
+ 	sess->height = height;

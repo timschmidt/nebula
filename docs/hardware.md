@@ -26,7 +26,7 @@ Status: **S** = from the stock firmware only, **T** = tested under mainline.
 | USB | USB-A socket on the OTG controller (dwc2); USB-C is charging only. Something full-speed sits on the host controller's second port (`usb 1-2`) but never finishes enumerating | dwc2 + dwc3-meson-g12a glue, role switch | T (gadget mode, after a dwc2 rebind) |
 | Status LED | GPIODV_24 (stock `sys_led`, `/sys/class/sdmc/sys_led`) | gpio-leds | S |
 | GPU | Mali-450 MP3 | lima; devfreq 125-744 MHz | T (probes) |
-| Video decode | Amlogic VDEC | meson-vdec (staging, V4L2 M2M) | S |
+| Video decode | Amlogic VDEC | meson-vdec (staging, V4L2 M2M) + kernel patches 0003-0005 | T (H.264 to 1080p, mpv and GStreamer; [nura.md](nura.md#video)) |
 
 ## Behind the MCU
 

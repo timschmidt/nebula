@@ -1,0 +1,51 @@
+From: Nebula port
+Subject: [PATCH] media: meson: vdec: no EPOLLERR next to a pending source change
+
+The ES parser returns OUTPUT buffers at once, so after a resolution change
+both queues can be idle and v4l2_m2m_poll() reports EPOLLERR together with
+the EPOLLPRI of the source change event.  GStreamer treats the error as
+fatal and ffmpeg returns on it before reading the event: decoding never
+starts.  While an event is pending and OUTPUT streams cleanly, report only
+the event.  EPOLLERR stays otherwise: ffmpeg blocks on CAPTURE with no
+timeout and relies on it to go back to feeding input.
+
+---
+--- a/drivers/staging/media/meson/vdec/vdec.c
++++ b/drivers/staging/media/meson/vdec/vdec.c
+@@ -937,12 +937,35 @@
+ 	return 0;
+ }
+ 
++/*
++ * The ES parser copies every OUTPUT buffer into its ring and returns it at
++ * once, so OUTPUT's queued list is often empty.  After a resolution change
++ * CAPTURE is not streaming either (userspace is about to reallocate it), and
++ * v4l2_m2m_poll() reports EPOLLERR next to the EPOLLPRI of the source change
++ * event.  GStreamer treats the error as fatal and ffmpeg returns on it before
++ * looking at EPOLLPRI: neither sees the event and decoding stops at the first
++ * frame.  While an event is pending and OUTPUT streams cleanly, report only
++ * the event.  Otherwise leave EPOLLERR alone: ffmpeg blocks on CAPTURE with no
++ * timeout and uses it to go back to feeding input.
++ */
++static __poll_t vdec_poll(struct file *file, struct poll_table_struct *wait)
++{
++	struct amvdec_session *sess = file_to_amvdec_session(file);
++	struct vb2_queue *src_q = v4l2_m2m_get_src_vq(sess->m2m_ctx);
++	__poll_t rc = v4l2_m2m_fop_poll(file, wait);
++
++	if ((rc & EPOLLERR) && (rc & EPOLLPRI) && vb2_is_streaming(src_q) &&
++	    !src_q->error)
++		rc &= ~EPOLLERR;
++	return rc;
++}
++
+ static const struct v4l2_file_operations vdec_fops = {
+ 	.owner = THIS_MODULE,
+ 	.open = vdec_open,
+ 	.release = vdec_close,
+ 	.unlocked_ioctl = video_ioctl2,
+-	.poll = v4l2_m2m_fop_poll,
++	.poll = vdec_poll,
+ 	.mmap = v4l2_m2m_fop_mmap,
+ };
+ 

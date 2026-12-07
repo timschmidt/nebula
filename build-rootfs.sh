@@ -67,6 +67,10 @@ REPOSITORIES
         for service in alsa chronyd bluetooth dbus elogind greetd nebula-bt-agent networkmanager sshd; do
             chroot "$nura" rc-update -q add "$service" default
         done
+        # No RTC survives power-off: start from the last shutdown time, not 1970,
+        # until chrony has the network time.
+        chroot "$nura" rc-update -q del hwclock boot 2>/dev/null || true
+        chroot "$nura" rc-update -q add swclock boot
         echo nebula > "$nura/etc/hostname"
         cp -a "$nura/boot" /work/boot.files
         umount "$nura/dev" "$nura/proc" "$nura/boot"
