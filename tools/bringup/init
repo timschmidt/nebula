@@ -1,0 +1,81 @@
+#!/bin/busybox sh
+# Bring-up initramfs for the Nebula Capsule II: nothing on the eMMC is mounted
+# or written.  It offers a root shell on the projector's USB-A port (USB NCM
+# network, 172.16.42.1, telnet, no password) and logs to the projection.
+/bin/busybox --install -s /bin
+export PATH=/bin
+mkdir -p /proc /sys /dev /tmp /sys/kernel/config /mnt /run
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+mkdir -p /dev/pts && mount -t devpts devpts /dev/pts
+mount -t configfs configfs /sys/kernel/config
+mount -t tmpfs tmp /tmp
+mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
+exec >/dev/tty0 2>&1 </dev/tty0 || true
+echo "nebula bring-up initramfs: $(uname -r)"
+
+# Load modules listed in /modules in order (they are packed flat).
+for m in $(cat /modules 2>/dev/null); do insmod /lib/modules/$m.ko 2>/dev/null || echo "insmod $m failed"; done
+
+# USB gadget: NCM network + ACM serial.
+g=/sys/kernel/config/usb_gadget/g1
+mkdir -p $g && cd $g
+echo 0x1d6b > idVendor; echo 0x0104 > idProduct
+mkdir -p strings/0x409
+echo "nebula-capsule2" > strings/0x409/serialnumber
+echo "Nebula bring-up" > strings/0x409/product
+echo "postmarketOS" > strings/0x409/manufacturer
+mkdir -p functions/ncm.usb0 functions/acm.usb0 configs/c.1/strings/0x409
+echo "NCM+ACM" > configs/c.1/strings/0x409/configuration
+ln -s functions/ncm.usb0 configs/c.1/
+ln -s functions/acm.usb0 configs/c.1/
+wait_udc() {
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        udc=$(ls /sys/class/udc 2>/dev/null | head -1); [ -n "$udc" ] && return 0; sleep 1
+    done
+    return 1
+}
+if ! wait_udc; then
+    # The OTG glue may have come up as host; ask its role switch for device.
+    # The glue starts in host mode, so dwc2 probed without a PHY clock and
+    # failed ("dwc2_core_reset: HANG!").  Switch to device, then probe again.
+    for r in /sys/class/usb_role/*/role; do [ -e "$r" ] && echo device > "$r"; done
+    sleep 1
+    echo c9100000.usb > /sys/bus/platform/drivers/dwc2/bind 2>/dev/null
+    wait_udc
+fi
+if [ -n "$udc" ]; then
+    echo "$udc" > UDC && echo "gadget on $udc"
+else
+    # Show why on the projection (the only output there is without USB).
+    # Indented: the light engine crops the left edge.
+    {
+        echo "no USB device controller.  roles: $(cat /sys/class/usb_role/*/role 2>/dev/null)"
+        echo "deferred: $(cat /sys/kernel/debug/devices_deferred 2>/dev/null)"
+        dmesg | grep -iE 'dwc|udc|usb|phy|role' | tail -14
+    } | cut -c1-120 | sed 's/^/        /'
+fi
+cd /
+ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up
+cat > /tmp/udhcpd.conf <<CONF
+start 172.16.42.2
+end 172.16.42.2
+interface usb0
+option subnet 255.255.255.0
+lease_file /tmp/udhcpd.leases
+CONF
+touch /tmp/udhcpd.leases
+udhcpd /tmp/udhcpd.conf
+telnetd -l /bin/sh -b 172.16.42.1:23
+# Plain shell on TCP 2323 for scripts (tools/nsh).
+setsid nc -ll -p 2323 -e /bin/sh </dev/null >/dev/null 2>&1 &
+( while true; do getty -n -l /bin/sh 115200 ttyGS0 2>/dev/null; sleep 1; done ) &
+ifconfig usb0
+echo "telnet 172.16.42.1 for a shell"
+# Any key (power button, IR remote) reboots, which lands back in Android.
+for ev in /dev/input/event*; do
+    [ -e "$ev" ] && ( dd if="$ev" bs=24 count=1 >/dev/null 2>&1 && echo "key: rebooting" && reboot -f ) &
+done
+echo "        press the power button or a remote key to reboot to Android"
+while true; do sh </dev/tty0 >/dev/tty0 2>&1; sleep 1; done

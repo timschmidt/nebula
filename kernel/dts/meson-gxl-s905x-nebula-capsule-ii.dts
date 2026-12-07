@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Anker Nebula Capsule II (D2421) pocket projector.
+ *
+ * Main board "ampere" by SDMC (DM8261), an Amlogic P212 (S905X, 2 GiB)
+ * derivative.  The SoC drives the DLP light engine over HDMI; the light
+ * engine's MCU (focus motor, keystone, battery/charger, HDMI-input switch,
+ * top touch panel) talks to the SoC on AO UART B at 115200 8N1, see
+ * docs/mcu-protocol.md.  Values marked "stock DT" come from the vendor
+ * device tree in stock-inventory/dt/ampere-stock.dts.
+ */
+
+/dts-v1/;
+
+#include "meson-gxl-s905x-p212.dtsi"
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/sound/meson-aiu.h>
+
+/ {
+	compatible = "anker,nebula-capsule-ii", "amlogic,s905x", "amlogic,meson-gxl";
+	model = "Anker Nebula Capsule II";
+	chassis-type = "embedded";
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		/* The vendor BL31 runs a secure OS (OP-TEE) here; the stock
+		 * kernel maps none of it. Mainline only reserves secmon. */
+		secos@5300000 {
+			reg = <0x0 0x05300000 0x0 0x2000000>;
+			no-map;
+		};
+
+		/* Same place as the stock kernel's ramoops. */
+		ramoops@7400000 {
+			compatible = "ramoops";
+			reg = <0x0 0x07400000 0x0 0x100000>;
+			record-size = <0x8000>;
+			console-size = <0x80000>;
+			pmsg-size = <0x8000>;
+		};
+	};
+
+	aliases {
+		serial0 = &uart_AO;
+		serial1 = &uart_A;
+		serial2 = &uart_AO_B;
+		/delete-property/ ethernet0;
+	};
+
+	/* Stock DT: gpio_keypad "power", KEY_POWER on GPIOAO_6 */
+	gpio-keys-polled {
+		compatible = "gpio-keys-polled";
+		poll-interval = <20>;
+
+		key-power {
+			label = "power";
+			linux,code = <KEY_POWER>;
+			gpios = <&gpio_ao GPIOAO_6 GPIO_ACTIVE_LOW>;
+			wakeup-source;
+		};
+	};
+
+	/* Stock DT: aml_sound_meson mute_gpio GPIOH_5 with mute_inv */
+	speaker_amp: analog-amplifier {
+		compatible = "simple-audio-amplifier";
+		sound-name-prefix = "AMP";
+		VCC-supply = <&hdmi_5v>;
+		enable-gpios = <&gpio GPIOH_5 GPIO_ACTIVE_HIGH>;
+	};
+
+	/* The DLP light engine sits on the HDMI TX output. */
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		type = "a";
+		label = "DLP";
+
+		port {
+			hdmi_connector_in: endpoint {
+				remote-endpoint = <&hdmi_tx_tmds_out>;
+			};
+		};
+	};
+
+	sound {
+		compatible = "amlogic,gx-sound-card";
+		model = "NEBULA-CAPSULE-II";
+		audio-aux-devs = <&speaker_amp>;
+		audio-widgets = "Speaker", "Speaker";
+		audio-routing = "AMP INL", "ACODEC LOLN",
+				"AMP INR", "ACODEC LORN",
+				"Speaker", "AMP OUTL",
+				"Speaker", "AMP OUTR";
+		clocks = <&clkc CLKID_MPLL0>,
+			 <&clkc CLKID_MPLL1>,
+			 <&clkc CLKID_MPLL2>;
+		assigned-clocks = <&clkc CLKID_MPLL0>,
+				  <&clkc CLKID_MPLL1>,
+				  <&clkc CLKID_MPLL2>;
+		assigned-clock-parents = <0>, <0>, <0>;
+		assigned-clock-rates = <294912000>,
+				       <270950400>,
+				       <393216000>;
+
+		dai-link-0 {
+			sound-dai = <&aiu AIU_CPU CPU_I2S_FIFO>;
+		};
+
+		dai-link-1 {
+			sound-dai = <&aiu AIU_CPU CPU_I2S_ENCODER>;
+			dai-format = "i2s";
+			mclk-fs = <256>;
+
+			codec-0 {
+				sound-dai = <&aiu AIU_HDMI CTRL_I2S>;
+			};
+
+			codec-1 {
+				sound-dai = <&aiu AIU_ACODEC CTRL_I2S>;
+			};
+		};
+
+		dai-link-2 {
+			sound-dai = <&aiu AIU_HDMI CTRL_OUT>;
+
+			codec-0 {
+				sound-dai = <&hdmi_tx>;
+			};
+		};
+
+		dai-link-3 {
+			sound-dai = <&aiu AIU_ACODEC CTRL_OUT>;
+
+			codec-0 {
+				sound-dai = <&acodec>;
+			};
+		};
+	};
+};
+
+&acodec {
+	AVDD-supply = <&vddio_ao18>;
+	status = "okay";
+};
+
+&aiu {
+	status = "okay";
+};
+
+&cec_AO {
+	status = "okay";
+	pinctrl-0 = <&ao_cec_pins>;
+	pinctrl-names = "default";
+	hdmi-phandle = <&hdmi_tx>;
+};
+
+/* No Ethernet jack or PHY on this board. */
+&ethmac {
+	status = "disabled";
+};
+
+&hdmi_tx {
+	status = "okay";
+	pinctrl-0 = <&hdmi_hpd_pins>, <&hdmi_i2c_pins>;
+	pinctrl-names = "default";
+	hdmi-supply = <&hdmi_5v>;
+};
+
+&hdmi_tx_tmds_port {
+	hdmi_tx_tmds_out: endpoint {
+		remote-endpoint = <&hdmi_connector_in>;
+	};
+};
+
+/* No microSD slot. */
+&sd_emmc_b {
+	status = "disabled";
+};
+
+/* Light-engine MCU, stock DT ao_b_uart (vendor ttyS4). */
+&uart_AO_B {
+	status = "okay";
+	pinctrl-0 = <&uart_ao_b_pins>;
+	pinctrl-names = "default";
+};
+
+/*
+ * The only USB connector is the USB-A port on the OTG controller.  Start in
+ * peripheral mode so the projector can be reached from a PC; userspace can
+ * switch to host through the role switch (/sys/class/usb_role).
+ */
+&usb {
+	dr_mode = "otg";
+	usb-role-switch;
+	role-switch-default-mode = "peripheral";
+};

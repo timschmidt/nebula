@@ -1,0 +1,47 @@
+# Nura on the Anker Nebula Capsule II
+
+Sources, tools and notes for running Nura (postmarketOS v26.06) on the Anker
+Nebula Capsule II pocket projector, model D2421.
+
+| | |
+| --- | --- |
+| SoC | Amlogic S905X (GXL), 4x Cortex-A53, Mali-450 MP3 |
+| RAM / storage | 2 GiB DDR3, 8 GB eMMC |
+| Main board | SDMC "ampere" (DM8261), a derivative of Amlogic's P212 reference |
+| Stock OS | Android TV 9, 32-bit userspace on a 32-bit 4.9.113 kernel, firmware 9.5.60 (2022-04-07) |
+| Display | DLP light engine (720p) fed by the SoC's HDMI output; it has its own MCU |
+| Light-engine MCU | Focus motor, keystone, battery and charger, HDMI-input switch, top touch keys; UART at 115200 8N1 ([protocol](docs/mcu-protocol.md)) |
+
+## Documents
+
+| Document | Contents |
+| --- | --- |
+| [docs/backup.md](docs/backup.md) | Factory backup over USB and how to restore it |
+| [docs/hardware.md](docs/hardware.md) | What is on the board and how each part is reached |
+| [docs/mcu-protocol.md](docs/mcu-protocol.md) | The light engine's MCU protocol, from the vendor service |
+| [docs/bringup.md](docs/bringup.md) | Booting mainline Linux without touching the eMMC, and the bring-up log |
+| [docs/oddities.md](docs/oddities.md) | Everything out of the ordinary found on this device |
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `kernel/` | Device tree, config fragment and `build.sh` for the kernel |
+| `uboot/` | Config fragment and `build.sh` for the chain-loaded mainline U-Boot |
+| `tools/amlburn.py` | Client for Amlogic U-Boot's USB burning mode: commands, partition reads, DRAM loads, tethered boot |
+| `tools/backup-emmc.py` | Back up every eMMC partition |
+| `tools/nebula-mcu.py` | Talk to the light engine's MCU |
+| `tools/tether-boot.sh` | Boot a kernel from RAM: Android → burning mode → mainline U-Boot → Linux |
+| `tools/mkbootimg.py`, `tools/fbrun.sh` | Boot image builder; U-Boot commands and console over fastboot |
+| `tools/nsh` | Run a command on the bring-up initramfs over USB |
+| `tools/bringup/` | A minimal initramfs with a shell over USB; watchdog stub |
+| `tools/udev/` | udev rule for burning mode |
+| `stock-inventory/` | What the stock firmware contains: properties, packages, services, device tree |
+
+## Status
+
+Mainline Linux 6.18 boots from RAM with the display working and a shell over
+USB ([bring-up](docs/bringup.md)). Nothing has been installed to the eMMC yet.
+
+Backups and large build products live under `backup/` and `work/`, which git
+ignores.

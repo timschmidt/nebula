@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run a shell command on the projector's bring-up initramfs over USB.
+#   nsh 'command'
+# The initramfs serves /bin/sh on TCP 2323 for scripts (telnet on 23 is for
+# people; its line editing garbles captured output).
+printf '%s\nexit\n' "$*" | timeout "${NSH_TIMEOUT:-60}" ncat "${NEBULA_HOST:-172.16.42.1}" 2323

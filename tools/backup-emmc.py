@@ -54,9 +54,54 @@ def find_size(b, part):
     return lo
 
 
+# Regions that "upload store" refuses or cannot name, read with "mmc read"
+# into DRAM and then uploaded from DRAM:  name -> (hwpart, first block, blocks).
+# Amlogic's eMMC layout: bootloader 0-4 MiB, a 32 MiB gap, reserved at 36 MiB
+# (partition table, keys), then cache, then env.  hwpart 1/2 = boot0/boot1.
+RAW = {
+    "raw-head": (0, 0, 0x12000),              # 0..36 MiB: bootloader + gap
+    "reserved": (0, 0x12000, 0x20000),        # 36 MiB, 64 MiB
+    "boot0": (1, 0, 0x2000),                  # 4 MiB
+    "boot1": (2, 0, 0x2000),
+}
+RAW_BUF = 0x08000000
+RAW_STEP = 0x10000                            # 32 MiB per mmc read
+
+
+def mmc_cmd(b, cmd):
+    # Storage commands may never send their status; drain and move on.
+    try:
+        return b.bulkcmd(cmd, 120000)
+    except amlburn.usb.core.USBError as e:
+        return f"no reply ({e})"
+
+
+def dump_raw(b, name, path):
+    hwpart, start, count = RAW[name]
+    print(name, mmc_cmd(b, f"mmc dev 1 {hwpart}"))
+    h = hashlib.sha256()
+    with open(path, "wb") as f:
+        for blk in range(start, start + count, RAW_STEP):
+            n = min(RAW_STEP, start + count - blk)
+            print(" ", mmc_cmd(b, f"mmc read {RAW_BUF:#x} {blk:#x} {n:#x}"))
+            class Tee:
+                def write(self, d):
+                    h.update(d)
+                    f.write(d)
+            b.upload(f"{RAW_BUF:#x}", n * 512, Tee(), media="mem")
+    mmc_cmd(b, "mmc dev 1 0")
+    return h.hexdigest()
+
+
 def main():
     out = sys.argv[1]
     only = set(sys.argv[2:])
+    if only & set(RAW):
+        b = amlburn.Burn(120)
+        with open(os.path.join(out, "SHA256SUMS"), "a") as s:
+            for name in sorted(only & set(RAW)):
+                s.write(f"{dump_raw(b, name, os.path.join(out, name + '.img'))}  {name}.img\n")
+        return
     os.makedirs(out, exist_ok=True)
     b = amlburn.Burn(120)
     print("identify", b.identify())
