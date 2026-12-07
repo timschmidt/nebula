@@ -89,13 +89,30 @@ Stage 2, the `full` layout, repeats steps 1, 2 and 4 with `full`, and
 replaces the vendor `preboot` with only the parts that don't read the old
 Android partitions (see below).
 
+## Status
+
+- 2026-12-07: stage 1 installed. U-Boot, pmOS_boot and pmOS_root written and
+  verified; the vendor `bootcmd` saved as
+  `if amlmmc read cache 0x1000000 0 0x100000; then go 0x1000000; fi; run storeboot`
+  (the `if` keeps a failed read from jumping into garbage). The projector
+  boots Nura unattended, about 24 s from reset to SSH.
+- The first test from burning mode needed the IR remote's HOME at power-on to
+  get back in, because Android no longer booted. The remote was missing; a
+  phone's IR blaster (Tarot's Remote app, which now lists the Capsule II) did
+  it on the first try.
+- `saveenv` from burning mode stores the whole RAM environment, including
+  values the vendor preboot sets at runtime (bootargs, MAC, serial, display
+  size) and `reboot_mode=update`, which `get_rebootmode` overwrites on every
+  boot. Diff it first: `env export -t ADDR` + `upload mem` (the first command
+  of a burning session fails; issue it twice).
+
 ## Getting back in
 
 | Way | When |
 | --- | --- |
 | `echo update > /sys/bus/serial/devices/serial1-0/reboot_mode; reboot` | From a running Nura: USB burning mode; `tools/tether-boot.sh` does it over SSH |
 | Hold the power button while powering on | Mainline U-Boot stays in fastboot |
-| Hold HOME on the remote while powering on | The vendor U-Boot's `irremote_update` enters burning mode (NEC 0xf708, key 0x0c) |
+| Hold HOME on the remote while powering on | The vendor U-Boot's `irremote_update` enters burning mode (NEC address 0x08, command 0x0c; it compares the frame with 0xf30cf708). Any IR blaster sending that frame repeatedly works; tested with a phone |
 | `adb reboot update` | While Android is still installed |
 
 From burning mode, [backup.md](backup.md) restores every stock partition,
