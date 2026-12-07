@@ -94,6 +94,19 @@ the case. `fastboot reboot` returns to Android.
    deferred (`wifi32k` and a reset control not ready); `PWM_MESON` is now
    built in. There are no sound cards yet (their drivers are modules).
 
+7. **Second day of the same session**: all modules go into the bring-up
+   initramfs and load by modalias. With the vendor firmware
+   (`tools/collect-firmware.sh`), Wi-Fi (BCM43456) and Bluetooth (BCM4345C5)
+   come up. brcmfmac needs `/proc/sys/kernel/modprobe` to point at busybox,
+   because it request_module()s `brcmfmac-wcc`. The MCU answers on
+   `/dev/ttyAML2`. It **retransmits an event back to back until it is ACKed**,
+   and a GET battery (0x501C) returns 100 %.
+8. **Overscan, measured.** `tools/calib/overscan-pattern.py` was drawn on
+   `/dev/fb0` with the inset off (`meson_drm.overscan=1,1,1,1`). The light
+   engine loses about 20 px left, 18-20 px right, and 10 px top and bottom.
+   The DT now sets margins of 22/12/22/12, and the yellow edge line shows on
+   all four sides.
+
 How each stage was observed: U-Boot through `oem console`. The kernel through
 the projected console: the user photographed it. A watchdog-arming stub (see
 below) gives an unattended reset after a hang.

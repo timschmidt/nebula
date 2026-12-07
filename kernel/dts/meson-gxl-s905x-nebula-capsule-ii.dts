@@ -51,6 +51,11 @@
 	};
 
 	/* Stock DT: gpio_keypad "power", KEY_POWER on GPIOAO_6 */
+	/*
+	 * Polled: mainline's meson GPIO driver has no gpio-to-irq mapping
+	 * (an interrupt would need the GPIO interrupt controller routed by
+	 * hand), and gpio-keys-polled cannot be a wakeup source.
+	 */
 	gpio-keys-polled {
 		compatible = "gpio-keys-polled";
 		poll-interval = <20>;
@@ -59,7 +64,6 @@
 			label = "power";
 			linux,code = <KEY_POWER>;
 			gpios = <&gpio_ao GPIOAO_6 GPIO_ACTIVE_LOW>;
-			wakeup-source;
 		};
 	};
 
@@ -195,4 +199,19 @@
 	dr_mode = "otg";
 	usb-role-switch;
 	role-switch-default-mode = "peripheral";
+};
+
+/* No Ethernet on this board (the stock DT still enables it). */
+&eth_phy_mux {
+	status = "disabled";
+};
+
+/*
+ * The light engine crops the edges of its 720p input.  Measured with
+ * tools/calib/overscan-pattern.py: about 20 px left, 18-20 right, 10 top and
+ * bottom are lost (stock U-Boot uses a 1242x700 window at 19,10, which still
+ * clips the left edge).  Scale every plane inside, with 2 px to spare.
+ */
+&vpu {
+	amlogic,overscan-margins = <22 12 22 12>;
 };

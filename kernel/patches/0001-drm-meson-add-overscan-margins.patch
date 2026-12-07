@@ -1,0 +1,112 @@
+From: Nebula port
+Subject: [PATCH] drm/meson: add overscan margins for displays that crop
+
+Projector light engines such as the Anker Nebula Capsule II's crop the
+edges of their HDMI input.  Read "amlogic,overscan-margins" = <left top
+right bottom> from the VPU node and scale every plane (OSD and video) into
+the window that remains, so fbcon and any compositor fit the visible area.
+The meson_drm.overscan=l,t,r,b parameter overrides it, also at run time
+(it applies at the next atomic commit, e.g. a blank/unblank), which is
+how the margins were measured.
+---
+--- a/drivers/gpu/drm/meson/meson_drv.h
++++ b/drivers/gpu/drm/meson/meson_drv.h
+@@ -55,6 +55,15 @@
+ 
+ 	struct drm_device *drm;
+ 	struct drm_crtc *crtc;
++
++	/*
++	 * Overscan inset in pixels (left, top, right, bottom), from the VPU's
++	 * "amlogic,overscan-margins" property: for displays such as projector
++	 * light engines that crop the edges of the signal.  Planes are scaled
++	 * into the remaining window.  The meson_drm.overscan parameter
++	 * overrides it, also at run time (applied at the next commit).
++	 */
++	u32 overscan[4];
+ 	struct drm_plane *primary_plane;
+ 	struct drm_plane *overlay_plane;
+ 	void *encoders[MESON_ENC_LAST];
+@@ -182,4 +191,30 @@
+ 	return priv->compat == family;
+ }
+ 
++extern unsigned int meson_overscan_param[4];
++
++/* Map a plane destination (in mode pixels) into the overscan window. */
++static inline void meson_overscan_map(struct meson_drm *priv,
++				      int hdisplay, int vdisplay,
++				      int *x, int *y, int *w, int *h)
++{
++	const unsigned int *p = meson_overscan_param;
++	const u32 *m = (p[0] | p[1] | p[2] | p[3]) ? p : priv->overscan;
++	int vw = hdisplay - (int)m[0] - (int)m[2];
++	int vh = vdisplay - (int)m[1] - (int)m[3];
++	int x1, y1, x2, y2;
++
++	if (!(m[0] | m[1] | m[2] | m[3]) || vw <= 0 || vh <= 0)
++		return;
++
++	x1 = m[0] + *x * vw / hdisplay;
++	x2 = m[0] + (*x + *w) * vw / hdisplay;
++	y1 = m[1] + *y * vh / vdisplay;
++	y2 = m[1] + (*y + *h) * vh / vdisplay;
++	*x = x1;
++	*y = y1;
++	*w = x2 - x1;
++	*h = y2 - y1;
++}
++
+ #endif /* __MESON_DRV_H */
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -178,6 +178,10 @@
+ 	},
+ };
+ 
++unsigned int meson_overscan_param[4];
++module_param_array_named(overscan, meson_overscan_param, uint, NULL, 0644);
++MODULE_PARM_DESC(overscan, "Overscan inset left,top,right,bottom in pixels (overrides DT)");
++
+ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ {
+ 	struct platform_device *pdev = to_platform_device(dev);
+@@ -210,6 +214,8 @@
+ 	drm->dev_private = priv;
+ 	priv->drm = drm;
+ 	priv->dev = dev;
++	of_property_read_u32_array(dev->of_node, "amlogic,overscan-margins",
++				   priv->overscan, 4);
+ 	priv->compat = match->compat;
+ 	priv->afbcd.ops = match->afbcd_ops;
+ 
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -266,6 +266,15 @@
+ 	dst_w = new_state->crtc_w;
+ 	dst_h = new_state->crtc_h;
+ 
++	{
++		int x = dest.x1, y = dest.y1;
++
++		meson_overscan_map(priv, new_state->crtc->mode.hdisplay,
++				   new_state->crtc->mode.vdisplay,
++				   &x, &y, &dst_w, &dst_h);
++		drm_rect_init(&dest, x, y, dst_w, dst_h);
++	}
++
+ 	/*
+ 	 * When the output is interlaced, the OSD must switch between
+ 	 * each field using the INTERLACE_SEL_ODD (0) of VIU_OSD1_BLK0_CFG_W0
+--- a/drivers/gpu/drm/meson/meson_overlay.c
++++ b/drivers/gpu/drm/meson/meson_overlay.c
+@@ -265,6 +265,9 @@
+ 	video_width = state->crtc_w;
+ 	video_height = state->crtc_h;
+ 
++	meson_overscan_map(priv, crtc_width, crtc_height, &video_left,
++			   &video_top, &video_width, &video_height);
++
+ 	DRM_DEBUG("crtc_width %d crtc_height %d interlace %d\n",
+ 		  crtc_width, crtc_height, interlace_mode);
+ 	DRM_DEBUG("w_in %d h_in %d crop_top %d crop_left %d\n",

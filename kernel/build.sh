@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the kernel: pmaports' linux-postmarketos-amlogic (same version, patches
-# and config) plus kernel/nebula.config and this port's device tree.
+# and config) plus kernel/patches, kernel/nebula.config and this port's DT.
 #   PMAPORTS=/path/to/pmaports kernel/build.sh [WORKDIR]     (default work/linux)
 # Builds on the host with clang/lld (make LLVM=1); no cross gcc needed.
 # Output: WORKDIR/linux-$VER/arch/arm64/boot/Image and dts/amlogic/*nebula*.dtb
@@ -16,6 +16,7 @@ if [ ! -d "$src" ]; then
     for p in $(sed -n '/^source="/,/^"/p' "$pkg/APKBUILD" | grep -o '[^[:space:]]*\.patch'); do
         patch -d "$src" -p1 -s < "$pkg/$p"
     done
+    for p in "$here"/patches/*.patch; do patch -d "$src" -p1 -s < "$p"; done
     cp "$pkg/config-postmarketos-amlogic.aarch64" "$src/.config"
     echo 'dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905x-nebula-capsule-ii.dtb' >> "$src/arch/arm64/boot/dts/amlogic/Makefile"
 fi

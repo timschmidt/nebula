@@ -15,8 +15,17 @@ mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
 exec >/dev/tty0 2>&1 </dev/tty0 || true
 echo "nebula bring-up initramfs: $(uname -r)"
 
-# Load modules listed in /modules in order (they are packed flat).
-for m in $(cat /modules 2>/dev/null); do insmod /lib/modules/$m.ko 2>/dev/null || echo "insmod $m failed"; done
+# Load drivers the way udev would: by modalias, now (coldplug) and for
+# devices that appear later (mdev as hotplug helper).
+echo '$MODALIAS=.* 0:0 660 @modprobe -q "$MODALIAS"' > /etc/mdev.conf
+echo /bin/mdev > /proc/sys/kernel/hotplug
+echo /bin/modprobe > /proc/sys/kernel/modprobe    # request_module() (brcmfmac-wcc)
+for pass in 1 2 3; do
+    find /sys/devices -name modalias -exec cat {} + 2>/dev/null | sort -u | xargs modprobe -qa 2>/dev/null
+    sleep 1
+done
+modprobe -a libcomposite usb_f_ncm usb_f_acm
+mdev -s
 
 # USB gadget: NCM network + ACM serial.
 g=/sys/kernel/config/usb_gadget/g1
