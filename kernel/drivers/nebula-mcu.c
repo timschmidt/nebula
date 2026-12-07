@@ -470,18 +470,9 @@ static void nebula_event(struct nebula_mcu *mcu, u32 serial, u16 cmd,
 		schedule_work(&mcu->charger_work);
 		break;
 	case MEV_KEYSTONE:
-		/* Seen as one unsigned byte or as ASCII; see the protocol notes. */
-		if (n == 1) {
-			mcu->keystone = p[0];
-		} else if (n > 1 && n < 8) {
-			char buf[8];
-			int v;
-
-			memcpy(buf, p, n);
-			buf[n] = 0;
-			if (!kstrtoint(buf, 10, &v))
-				mcu->keystone = v;
-		}
+		/* [sign (1 = non-negative), magnitude], as GET_KEYSTONE */
+		if (n == 2)
+			mcu->keystone = p[0] ? p[1] : -p[1];
 		sysfs_notify(&mcu->dev->kobj, NULL, "keystone");
 		break;
 	case MEV_HEADSET:

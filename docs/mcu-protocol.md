@@ -564,5 +564,10 @@ with the kernel driver (`kernel/drivers/nebula-mcu.c`).
 - Touch keys (0x5036): indices as in 3.5 (VOL+ 6, UP 5, LEFT 3, DOWN 2,
   RIGHT 7, BACK 8). **The first touch after a while arrives as index 9**
   ("unlock") instead of the key touched; the panel wakes on it.
+- The centre key (index 4) is a tap: press and release arrive ~14 ms apart.
+  Volume down is index 1.
+- **0x5032 (auto keystone result) is `[sign, magnitude]`** like 0x5004: `01 00`
+  was sent when the charger was plugged in, right after the 0x5034 `[01]`
+  charger event. This answers the encoding question in 3.2.
 - 0x5025 and 0x5026 `[1]` are answered with status OK; the picture was
   already on, so their effect is still unknown.
