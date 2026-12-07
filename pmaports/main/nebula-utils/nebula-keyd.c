@@ -123,7 +123,9 @@ static void open_dev(const char *node)
 	ioctl(fd, EVIOCGNAME(sizeof(name) - 1), name);
 	ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys);
 #define HAS(k) (keys[(k) / (8 * sizeof(long))] & (1UL << ((k) % (8 * sizeof(long)))))
-	if (!HAS(KEY_POWER) && !HAS(KEY_SLEEP) && !HAS(KEY_VOLUMEUP) && !HAS(KEY_MUTE)) {
+	/* The IR receiver gets its keymap from ir-keytable, maybe after us. */
+	if (strcmp(name, "meson-ir") &&
+	    !HAS(KEY_POWER) && !HAS(KEY_SLEEP) && !HAS(KEY_VOLUMEUP) && !HAS(KEY_MUTE)) {
 		close(fd);
 		return;
 	}

@@ -20,6 +20,7 @@ Nebula Capsule II pocket projector, model D2421.
 | [docs/hardware.md](docs/hardware.md) | What is on the board and how each part is reached |
 | [docs/mcu-protocol.md](docs/mcu-protocol.md) | The light engine's MCU protocol, from the vendor service |
 | [docs/bringup.md](docs/bringup.md) | Booting mainline Linux without touching the eMMC, and the bring-up log |
+| [docs/nura.md](docs/nura.md) | Nura packages, images, booting them over USB, audio, Bluetooth speaker, keys |
 | [docs/oddities.md](docs/oddities.md) | Everything out of the ordinary found on this device |
 
 ## Layout

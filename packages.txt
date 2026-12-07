@@ -9,6 +9,7 @@ device-anker-nebula-capsule-ii
 alsa-utils
 bluez
 ca-certificates
+chrony
 dbus
 elogind
 iw
@@ -33,6 +34,7 @@ cage
 greetd
 mpv
 v4l-utils
+linux-firmware-meson
 # Debugging
 evtest
 htop

@@ -64,7 +64,7 @@ REPOSITORIES
         install -m 600 -o 1000 -g 1000 /key.pub "$nura/home/nura/.ssh/authorized_keys"
         install -d -m 700 "$nura/root/.ssh"
         install -m 600 /key.pub "$nura/root/.ssh/authorized_keys"
-        for service in alsa bluetooth dbus elogind greetd nebula-bt-agent networkmanager sshd; do
+        for service in alsa chronyd bluetooth dbus elogind greetd nebula-bt-agent networkmanager sshd; do
             chroot "$nura" rc-update -q add "$service" default
         done
         echo nebula > "$nura/etc/hostname"

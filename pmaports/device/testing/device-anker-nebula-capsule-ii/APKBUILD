@@ -3,7 +3,7 @@
 pkgname=device-anker-nebula-capsule-ii
 pkgdesc="Anker Nebula Capsule II"
 pkgver=1
-pkgrel=2
+pkgrel=3
 url="https://github.com/timschmidt/nebula"
 license="MIT"
 arch="aarch64"
@@ -13,6 +13,7 @@ depends="
 	linux-anker-nebula-capsule-ii
 	firmware-anker-nebula-capsule-ii
 	v4l-utils
+	ir_keytable
 	alsa-utils
 	nebula-utils
 	"

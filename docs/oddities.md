@@ -124,3 +124,19 @@ the stock one would leave the board unbootable (USB ROM recovery would refuse
 it too). This port therefore keeps the first 4 MiB and `reserved` as they are.
 It starts mainline U-Boot from the vendor U-Boot (`go`) and owns everything
 after that.
+
+## Audio and keys under Linux
+
+- **The speaker is on HDMI.** The light engine plays the HDMI audio stream;
+  the SoC's analog DAC and the amplifier on GPIOH_5 do not reach the speaker.
+- **The light engine's amplifier gain comes out of the factory at 100 %**, and
+  full-scale audio clips into a crackle at that gain. Stock Android never sets
+  it (0x5010), so the stock audio path must leave enough headroom. The port
+  sets 70.
+- **An unrequested KEY_POWER** reached elogind once, with nobody touching the
+  projector, and it shut down. Candidates: HDMI-CEC from the light engine
+  (meson_ao_cec maps CEC power to KEY_POWER), or the MCU on a draining
+  battery (the projector had been unplugged). nebula-keyd now logs the source
+  of every power-key event.
+- The bring-up initramfs's reboot-on-any-key handler explains the reboot when
+  the top touch keys were first tested: it watched every input device.
