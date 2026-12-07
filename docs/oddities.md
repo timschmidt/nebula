@@ -53,6 +53,13 @@ order they were found. Each says how it was found and whether it is certain.
   light engine's own HDMI port; nothing the SoC sends brings its picture back,
   not even a reboot (the light engine stays powered). Only power off, power on
   does. Stock Android had no way back either. Couchfin asks before switching.
+- **Switching to HDMI input holds the power button down.** The light engine
+  pulls the SoC's power-key line (gpio-keys reports KEY_POWER pressed, no
+  release) at the moment it switches. nebula-keyd took that for the button
+  held 2 s and powered off cleanly (2026-12-07, logged by elogind as "Power
+  key pressed short", then e-poweroff). keyd now ignores a press during
+  which the SoC's HDMI link went down. With no HDMI cable plugged in, nothing
+  else could have sent it.
 
 ## U-Boot burning mode
 

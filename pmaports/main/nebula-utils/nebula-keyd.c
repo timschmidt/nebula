@@ -11,6 +11,10 @@
  *    button for POWER_HOLD_MS powers off through elogind.
  *  - KEY_POWER from any other device (HDMI-CEC from the light engine) is
  *    only logged: such events have powered the projector off unasked.
+ *  - Switching to the HDMI input, the light engine pulls the power-button
+ *    line and holds it there (gpio-keys reports a press with no release).
+ *    A press during which the SoC's HDMI link to the light engine went down
+ *    is the light engine's, not the user's: no power-off, no standby.
  *  - Except on a critical battery (<= 5 %, not charging), where any power
  *    key powers off: the MCU may signal a flat battery that way.
  *  - Once a minute the battery is checked; at <= 3 % and discharging the
@@ -38,6 +42,7 @@
 #define CRITICAL_PCT	5
 #define SHUTDOWN_PCT	3
 #define BATTERY_POLL_MS	60000
+#define HDMI_STATUS	"/sys/class/drm/card0-HDMI-A-1/status"
 
 struct dev {
 	int fd;
@@ -50,6 +55,7 @@ static struct dev devs[MAX_DEVS];
 static int ndevs;
 static int standby;
 static long long power_down_ms = -1;
+static int power_from_engine;	/* the current press is the light engine's */
 
 static long long now_ms(void)
 {
@@ -112,6 +118,14 @@ static void check_battery(void)
 		printf("battery at %d %%: powering off\n", atoi(cap));
 		run("loginctl poweroff");
 	}
+}
+
+/* The light engine is showing its own HDMI input: the SoC's link is down. */
+static int hdmi_input_active(void)
+{
+	char s[32];
+
+	return read_attr(HDMI_STATUS, s, sizeof(s)) && !strncmp(s, "disconnected", 12);
 }
 
 static void toggle_standby(void)
@@ -207,6 +221,11 @@ static void key(struct dev *d, int code, int value)
 			break;
 		if (value) {
 			power_down_ms = now_ms();
+			power_from_engine = 0;
+		} else if (power_from_engine || hdmi_input_active()) {
+			printf("power key released by the light engine (HDMI input)\n");
+			power_down_ms = -1;
+			power_from_engine = 0;
 		} else if (power_down_ms >= 0) {
 			power_down_ms = -1;
 			toggle_standby();
@@ -243,9 +262,14 @@ int main(void)
 			long long left = power_down_ms + POWER_HOLD_MS - now_ms();
 
 			if (left <= 0) {
+				power_down_ms = -1;
+				if (hdmi_input_active()) {
+					printf("power key held by the light engine (HDMI input): ignored\n");
+					power_from_engine = 1;
+					continue;
+				}
 				printf("power key held: powering off\n");
 				run("loginctl poweroff");
-				power_down_ms = -1;
 				continue;
 			}
 			if (left < timeout)

@@ -90,9 +90,21 @@ Android recovery).
 
    If the read or the jump fails, `run storeboot` still boots Android.
 
-Stage 2, the `full` layout, repeats steps 1, 2 and 4 with `full`, and
+Stage 2, the `full` layout, repeats steps 1 and 2 with `full`, then
 replaces the vendor `preboot` with only the parts that don't read the old
-Android partitions (see below).
+Android partitions, from burning mode:
+
+    work/venv/bin/python3 tools/vendor-env.py --save \
+        'preboot=run upgrade_check;run upgrade_key;run recovery_key;run irremote_update;run switch_bootmode;'
+
+(start it first, then send the projector into burning mode). Dropped:
+`bcb_cmd` and `bcb uboot-command` (read `misc`, and the latter *executes*
+the command it finds there), `factory_reupgrade` (checks partition 11),
+`init_display` (draws the boot logo from `logo`; the screen now stays dark
+until Linux), `factory_reset_poweroff_protect` and `storeargs` (Android
+only). Kept: every way back into burning mode (`irremote_update`,
+`switch_bootmode` for `reboot_mode=update`, `upgrade_key`, `recovery_key`,
+`upgrade_check`). `bootcmd` is unchanged.
 
 ## Status
 
@@ -110,6 +122,19 @@ Android partitions (see below).
   size) and `reboot_mode=update`, which `get_rebootmode` overwrites on every
   boot. Diff it first: `env export -t ADDR` + `upload mem` (the first command
   of a burning session fails; issue it twice).
+
+- 2026-12-07: stage 2 installed: root 6204 MiB at 1252 MiB (written at
+  8.5 MB/s and verified), the shorter `preboot` saved and read back. Boots
+  unattended, SSH about 13 s after reset; 5.9 GB root, 10 % used.
+- `tools/vendor-env.py` refuses to save if any variable other than the
+  requested ones changed. `env export` itself sets `filesize`, which is
+  ignored; the first attempt stopped on it, harmlessly.
+- With a phone on USB as well (it also takes 172.16.42.1), whichever
+  interface came up first owns the route. Reach each by its IPv6 link-local
+  address (`ssh root@fe80::...%IFACE`); the projector's changes on every boot
+  (random USB MAC), so look it up with `ip -6 neigh show dev IFACE` after
+  `ping -6 ff02::1%IFACE`. `ssh -o BindInterface` is silently ignored
+  without privileges, and reaches the other device.
 
 ## Getting back in
 

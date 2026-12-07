@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Change the vendor U-Boot's environment from USB burning mode (docs/install.md).
 
-    tools/vendor-env.py [--save] [--wait SECONDS] VAR=VALUE ...
+    work/venv/bin/python3 tools/vendor-env.py [--save] [--wait SECONDS] VAR=VALUE ...
 
 Waits for the projector in burning mode (start this first, then trigger it:
 reboot_mode=update from Nura, or HOME on the remote at power-on), exports the
@@ -66,7 +66,9 @@ def main():
     for k, v in changes.items():
         cmd(f'setenv {k} "{v}"')
     after = export('after')
-    changed = {k for k in set(before) | set(after) if before.get(k) != after.get(k)}
+    # env export sets filesize to the size of what it exported
+    changed = {k for k in set(before) | set(after)
+               if before.get(k) != after.get(k) and k != 'filesize'}
     ok = changed <= set(changes) and all(after.get(k) == v for k, v in changes.items())
     for k in sorted(changed | set(changes)):
         print(f'{k}:\n  was {before.get(k)!r}\n  now {after.get(k)!r}')
