@@ -68,8 +68,13 @@ parameter `volume`, sysfs `volume`). Stock Android never sends 0x5010.
 
 The stock sound card also routes the internal DAC to an amplifier whose mute
 pin is GPIOH_5 (on when low: `mute_inv`) and muxes the I2S output pins
-GPIOH_6-9 out. Neither reaches the speaker; it is probably the headphone
-jack. The DT models it as a line output.
+GPIOH_6-9 out. Neither reaches the speaker, and **not the headphone jack
+either**: the 3.5 mm jack is on the light engine too. Tested 2026-12-07 with
+headphones in: a tone with `AIU ACODEC OUT EN` off still played in the
+headphones, and the speaker stays silent while they're in (the light engine
+mutes it by itself and reports the jack, 0x5038 → SW_HEADPHONE_INSERT). What
+the internal DAC drives, if anything, is unknown. The DT models it as a line
+output.
 
 ## Bluetooth speaker
 

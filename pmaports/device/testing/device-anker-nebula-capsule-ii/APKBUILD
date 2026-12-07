@@ -3,7 +3,7 @@
 pkgname=device-anker-nebula-capsule-ii
 pkgdesc="Anker Nebula Capsule II"
 pkgver=1
-pkgrel=6
+pkgrel=7
 url="https://github.com/timschmidt/nebula"
 license="MIT"
 arch="aarch64"
@@ -26,6 +26,7 @@ source="
 	nm-usb0.conf
 	asound.state
 	mpv.conf
+	50-nebula-networkmanager.rules
 	"
 
 build() {
@@ -39,10 +40,13 @@ package() {
 		"$pkgdir"/usr/lib/udev/rules.d/91-nebula-remote.rules
 	install -Dm644 "$srcdir"/nm-usb0.conf \
 		"$pkgdir"/etc/NetworkManager/conf.d/50-nebula-usb0.conf
-	# Audio to the speaker goes over HDMI to the light engine; the internal
-	# DAC (headphone jack) is enabled too.  Restored by the alsa service.
+	# Audio to the speaker and the headphone jack goes over HDMI to the
+	# light engine; the internal DAC is enabled too (it reaches neither).
+	# Restored by the alsa service.
 	install -Dm644 "$srcdir"/asound.state "$pkgdir"/var/lib/alsa/asound.state
 	install -Dm644 "$srcdir"/mpv.conf "$pkgdir"/etc/mpv/mpv.conf
+	install -Dm644 "$srcdir"/50-nebula-networkmanager.rules \
+		"$pkgdir"/usr/share/polkit-1/rules.d/50-nebula-networkmanager.rules
 }
 
 sha512sums="
@@ -53,4 +57,5 @@ ab5bd140bc62f18d24c329d79191562485b772c82eafbfd46603fecf4a8bbb0d5bf0025f81a85e95
 2b7fd1562e945675c1211134e548c074252f53630d5cd21a39c81fec96b8ff7420e3be937feadf23102a057ef68055d02b73c4729c3cf640067bdeb53594cd18  nm-usb0.conf
 f4ce1504fa3444ce197d913e0f174711a874ebb965fe6cd4a79bf077ed0523f894a70b14c8ed33de493c6364e1a79a3c68d6face5542af1fdd118747d6cb339a  asound.state
 d24bf1ffae820955ce86c5908f5e243b156a782b4c32cfabe136a13c012ed7f466b87f5e62f943269374b3affa7499568a0af93f67cd0dc178ec275bb01fc3f0  mpv.conf
+0cd7e66422e17a74faf2c81bed37a6a33fead541bd9b9e147bf584fbec04776d64cf462c4bdfc539cae6574009010a80591642ef0c448e317249e06ac4b89252  50-nebula-networkmanager.rules
 "

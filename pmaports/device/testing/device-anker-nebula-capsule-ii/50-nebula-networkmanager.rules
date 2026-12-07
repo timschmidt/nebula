@@ -1,0 +1,9 @@
+// The projector's user (group netdev) chooses Wi-Fi networks from couchfin
+// (Settings → Wi-Fi) without a password prompt: there is no keyboard to type
+// one, and no one else logs in.
+polkit.addRule(function(action, subject) {
+	if (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 &&
+	    subject.isInGroup("netdev")) {
+		return polkit.Result.YES;
+	}
+});
