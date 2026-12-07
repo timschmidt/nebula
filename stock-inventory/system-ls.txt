@@ -1,0 +1,2904 @@
+/system:
+total 6564
+drwxr-xr-x 32 root root     4096 2024-05-24 04:59 app
+drwxr-xr-x  3 root shell    8192 2024-05-24 04:59 bin
+-rw-------  1 root root     2414 2024-05-24 04:59 build.prop
+-rw-r--r--  1 root root    89155 2024-05-24 04:59 compatibility_matrix.xml
+-rw-r--r--  1 root root    10240 2024-05-24 04:59 customized_data.tar
+drwxr-xr-x 14 root root     4096 2024-05-24 04:59 etc
+drwxr-xr-x  2 root root     4096 2024-05-24 04:59 fake-libs
+drwxr-xr-x  2 root root    12288 2024-05-24 04:59 fonts
+drwxr-xr-x  4 root root     4096 2024-05-24 04:59 framework
+drwxr-xr-x  6 root root    16384 2024-05-24 04:59 lib
+drwxr-xr-x  2 root root     4096 2024-05-24 04:59 lib64
+drwxr-xr-x  3 root root     4096 2024-05-24 04:59 media
+drwxr-xr-x 44 root root     4096 2024-05-24 04:59 priv-app
+lrw-r--r--  1 root root        8 2024-05-24 04:59 product -> /product
+-rw-r--r--  1 root root  6547910 2024-05-24 04:59 recovery-from-boot.p
+-rw-r--r--  1 root root      889 2024-05-24 04:59 sdmc.prop
+drwxr-xr-x  8 root root     4096 2024-05-24 04:59 usr
+lrw-r--r--  1 root root        7 2024-05-24 04:59 vendor -> /vendor
+
+/system/app:
+total 2528
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 Amazon
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 BasicDreams
+drwxr-xr-x 4 root root    4096 2024-05-24 04:59 Bluetooth
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 BugReportSender
+drwxr-xr-x 4 root root    4096 2024-05-24 04:59 Camera2
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 CaptivePortalLogin
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 CertInstaller
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 CompanionDeviceManager
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 CtsShimPrebuilt
+-rw-r--r-- 1 root root   46785 2024-05-24 04:59 FactoryMonitor_v1.0.13_9.0.apk
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 FrameworkPackageStubs
+-rw-r--r-- 1 root root  259080 2024-05-24 04:59 GlobalReceiver_Basic_release_SIGN_V4.apk
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 GoogleCalendarSyncAdapter
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 GoogleContactsSyncAdapter
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 GoogleExtShared
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 GoogleTTS
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 HTMLViewer
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 KeyChain
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 LatinIMEGoogleTvPrebuilt
+drwxr-xr-x 4 root root    4096 2024-05-24 04:59 PacProcessor
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 PlayAutoInstallOnSTB
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 PlayGamesPano
+drwxr-xr-x 4 root root    4096 2024-05-24 04:59 PrintSpooler
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 Pumpkin
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 SecureElement
+-rw-r--r-- 1 root root 2154053 2024-05-24 04:59 SetupWiardCustomer.apk
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 TMSService
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 VideosPano
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 WallpaperBackup
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 WebViewGoogle
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 YouTubeLeanback
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 YouTubeMusicTVPrebuilt
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 talkback
+
+/system/app/Amazon:
+total 40476
+-rw-r--r-- 1 root root 41439239 2024-05-24 04:59 amazonvideo-googleplay-armv7a-release-signed-v5.0.32.apk
+drwxr-xr-x 3 root root     4096 2024-05-24 04:59 lib
+
+/system/app/Amazon/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/Amazon/lib/arm:
+total 49256
+-rw-r--r-- 1 root root  3566988 2024-05-24 04:59 libNativeHawaiiInterface.so
+-rw-r--r-- 1 root root  3496852 2024-05-24 04:59 libNativeHawaiiInterfaceAtlas.so
+-rw-r--r-- 1 root root   741568 2024-05-24 04:59 libSDL2.so
+-rw-r--r-- 1 root root   575328 2024-05-24 04:59 libc++_shared.so
+-rw-r--r-- 1 root root   865964 2024-05-24 04:59 libgnustl_shared.so
+-rw-r--r-- 1 root root    46840 2024-05-24 04:59 libignite-android-support.so
+-rw-r--r-- 1 root root 16894272 2024-05-24 04:59 libignite.so
+-rw-r--r-- 1 root root 16213840 2024-05-24 04:59 libignition.so
+-rw-r--r-- 1 root root    13492 2024-05-24 04:59 libmain.so
+-rw-r--r-- 1 root root  7728904 2024-05-24 04:59 libmozjs45.so
+-rw-r--r-- 1 root root   206552 2024-05-24 04:59 libprime-video-device-layer.so
+-rw-r--r-- 1 root root    21752 2024-05-24 04:59 mime.so
+-rw-r--r-- 1 root root    55376 2024-05-24 04:59 socket.so
+
+/system/app/BasicDreams:
+total 44
+-rw-r--r-- 1 root root 37543 2024-05-24 04:59 BasicDreams.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/app/BasicDreams/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/BasicDreams/oat/arm:
+total 36
+-rw-r--r-- 1 root root 17120 2024-05-24 04:59 BasicDreams.odex
+-rw-r--r-- 1 root root 15340 2024-05-24 04:59 BasicDreams.vdex
+
+/system/app/Bluetooth:
+total 776
+-rw-r--r-- 1 root root 782995 2024-05-24 04:59 Bluetooth.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 lib
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/app/Bluetooth/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/Bluetooth/lib/arm:
+total 0
+lrw-r--r-- 1 root root 31 2024-05-24 04:59 libbluetooth_jni.so -> /system/lib/libbluetooth_jni.so
+
+/system/app/Bluetooth/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/Bluetooth/oat/arm:
+total 4284
+-rw-r--r-- 1 root root   92988 2024-05-24 04:59 Bluetooth.odex
+-rw-r--r-- 1 root root 4290684 2024-05-24 04:59 Bluetooth.vdex
+
+/system/app/BugReportSender:
+total 2304
+-rw-r--r-- 1 root root 2357948 2024-05-24 04:59 BugReportSender.apk
+
+/system/app/Camera2:
+total 2900
+-rw-r--r-- 1 root root 2959792 2024-05-24 04:59 Camera2.apk
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 lib
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 oat
+
+/system/app/Camera2/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/Camera2/lib/arm:
+total 0
+lrw-r--r-- 1 root root 30 2024-05-24 04:59 libjni_jpegutil.so -> /system/lib/libjni_jpegutil.so
+lrw-r--r-- 1 root root 32 2024-05-24 04:59 libjni_tinyplanet.so -> /system/lib/libjni_tinyplanet.so
+
+/system/app/Camera2/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/Camera2/oat/arm:
+total 2508
+-rw-r--r-- 1 root root   74824 2024-05-24 04:59 Camera2.odex
+-rw-r--r-- 1 root root 2488336 2024-05-24 04:59 Camera2.vdex
+
+/system/app/CaptivePortalLogin:
+total 72
+-rw-r--r-- 1 root root 66145 2024-05-24 04:59 CaptivePortalLogin.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/app/CaptivePortalLogin/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/CaptivePortalLogin/oat/arm:
+total 804
+-rw-r--r-- 1 root root  29408 2024-05-24 04:59 CaptivePortalLogin.odex
+-rw-r--r-- 1 root root 786624 2024-05-24 04:59 CaptivePortalLogin.vdex
+
+/system/app/CertInstaller:
+total 336
+-rw-r--r-- 1 root root 336724 2024-05-24 04:59 CertInstaller.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/app/CertInstaller/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/CertInstaller/oat/arm:
+total 60
+-rw-r--r-- 1 root root 17120 2024-05-24 04:59 CertInstaller.odex
+-rw-r--r-- 1 root root 40576 2024-05-24 04:59 CertInstaller.vdex
+
+/system/app/CompanionDeviceManager:
+total 24
+-rw-r--r-- 1 root root 17103 2024-05-24 04:59 CompanionDeviceManager.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/app/CompanionDeviceManager/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/CompanionDeviceManager/oat/arm:
+total 44
+-rw-r--r-- 1 root root 17120 2024-05-24 04:59 CompanionDeviceManager.odex
+-rw-r--r-- 1 root root 23152 2024-05-24 04:59 CompanionDeviceManager.vdex
+
+/system/app/CtsShimPrebuilt:
+total 8
+-rw-r--r-- 1 root root 4817 2024-05-24 04:59 CtsShimPrebuilt.apk
+
+/system/app/FrameworkPackageStubs:
+total 48
+-rw-r--r-- 1 root root 45463 2024-05-24 04:59 FrameworkPackageStubs.apk
+
+/system/app/GoogleCalendarSyncAdapter:
+total 1804
+-rw-r--r-- 1 root root 1847008 2024-05-24 04:59 GoogleCalendarSyncAdapter.apk
+
+/system/app/GoogleContactsSyncAdapter:
+total 1624
+-rw-r--r-- 1 root root 1662264 2024-05-24 04:59 GoogleContactsSyncAdapter.apk
+
+/system/app/GoogleExtShared:
+total 16
+-rw-r--r-- 1 root root 12695 2024-05-24 04:59 GoogleExtShared.apk
+
+/system/app/GoogleTTS:
+total 22664
+-rw-r--r-- 1 root root 23207206 2024-05-24 04:59 GoogleTTS.apk
+
+/system/app/HTMLViewer:
+total 24
+-rw-r--r-- 1 root root 16799 2024-05-24 04:59 HTMLViewer.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/app/HTMLViewer/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/HTMLViewer/oat/arm:
+total 28
+-rw-r--r-- 1 root root 17120 2024-05-24 04:59 HTMLViewer.odex
+-rw-r--r-- 1 root root  7556 2024-05-24 04:59 HTMLViewer.vdex
+
+/system/app/KeyChain:
+total 100
+-rw-r--r-- 1 root root 94855 2024-05-24 04:59 KeyChain.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/app/KeyChain/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/KeyChain/oat/arm:
+total 64
+-rw-r--r-- 1 root root 17120 2024-05-24 04:59 KeyChain.odex
+-rw-r--r-- 1 root root 41992 2024-05-24 04:59 KeyChain.vdex
+
+/system/app/LatinIMEGoogleTvPrebuilt:
+total 26324
+-rw-r--r-- 1 root root 26988356 2024-05-24 04:59 LatinIMEGoogleTvPrebuilt.apk
+
+/system/app/PacProcessor:
+total 20
+-rw-r--r-- 1 root root 8542 2024-05-24 04:59 PacProcessor.apk
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 lib
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 oat
+
+/system/app/PacProcessor/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/PacProcessor/lib/arm:
+total 0
+lrw-r--r-- 1 root root 34 2024-05-24 04:59 libjni_pacprocessor.so -> /system/lib/libjni_pacprocessor.so
+
+/system/app/PacProcessor/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/PacProcessor/oat/arm:
+total 32
+-rw-r--r-- 1 root root 21584 2024-05-24 04:59 PacProcessor.odex
+-rw-r--r-- 1 root root  4592 2024-05-24 04:59 PacProcessor.vdex
+
+/system/app/PlayAutoInstallOnSTB:
+total 4
+-rw-r--r-- 1 root root 4038 2024-05-24 04:59 PlayAutoInstallOnSTB.apk
+
+/system/app/PlayGamesPano:
+total 18700
+-rw-r--r-- 1 root root 19155951 2024-05-24 04:59 PlayGamesPano.apk
+
+/system/app/PrintSpooler:
+total 456
+-rw-r--r-- 1 root root 456659 2024-05-24 04:59 PrintSpooler.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 lib
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/app/PrintSpooler/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/PrintSpooler/lib/arm:
+total 0
+lrw-r--r-- 1 root root 34 2024-05-24 04:59 libprintspooler_jni.so -> /system/lib/libprintspooler_jni.so
+
+/system/app/PrintSpooler/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/PrintSpooler/oat/arm:
+total 1072
+-rw-r--r-- 1 root root   33820 2024-05-24 04:59 PrintSpooler.odex
+-rw-r--r-- 1 root root 1058924 2024-05-24 04:59 PrintSpooler.vdex
+
+/system/app/Pumpkin:
+total 1996
+-rw-r--r-- 1 root root 2041703 2024-05-24 04:59 Pumpkin.apk
+
+/system/app/SecureElement:
+total 16
+-rw-r--r-- 1 root root 8474 2024-05-24 04:59 SecureElement.apk
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 oat
+
+/system/app/SecureElement/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/SecureElement/oat/arm:
+total 164
+-rw-r--r-- 1 root root  21216 2024-05-24 04:59 SecureElement.odex
+-rw-r--r-- 1 root root 142360 2024-05-24 04:59 SecureElement.vdex
+
+/system/app/TMSService:
+total 4692
+-rw-r--r-- 1 root root 4798403 2024-05-24 04:59 TMSService_R_2.4.2_CTS.apk
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 lib
+
+/system/app/TMSService/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/TMSService/lib/arm:
+total 2144
+-rw-r--r-- 1 root root  324984 2024-05-24 04:59 libtmskey_jni.so
+-rw-r--r-- 1 root root 1843296 2024-05-24 04:59 libtr069.so
+-rw-r--r-- 1 root root   17648 2024-05-24 04:59 libtr069_jni.so
+
+/system/app/VideosPano:
+total 17248
+-rw-r--r-- 1 root root 17659854 2024-05-24 04:59 VideosPano.apk
+
+/system/app/WallpaperBackup:
+total 16
+-rw-r--r-- 1 root root 8474 2024-05-24 04:59 WallpaperBackup.apk
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 oat
+
+/system/app/WallpaperBackup/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/app/WallpaperBackup/oat/arm:
+total 44
+-rw-r--r-- 1 root root 30200 2024-05-24 04:59 WallpaperBackup.odex
+-rw-r--r-- 1 root root  9136 2024-05-24 04:59 WallpaperBackup.vdex
+
+/system/app/WebViewGoogle:
+total 56236
+-rw-r--r-- 1 root root 57605305 2024-05-24 04:59 WebViewGoogle.apk
+
+/system/app/YouTubeLeanback:
+total 31564
+-rw-r--r-- 1 root root 32320340 2024-05-24 04:59 YouTubeLeanback.apk
+
+/system/app/YouTubeMusicTVPrebuilt:
+total 696
+-rw-r--r-- 1 root root 709164 2024-05-24 04:59 YouTubeMusicTVPrebuilt.apk
+
+/system/app/talkback:
+total 11000
+-rw-r--r-- 1 root root 11261805 2024-05-24 04:59 talkback.apk
+
+/system/bin:
+total 6272
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 acpi -> toybox
+-rwxr-xr-x 1 root shell     207 2024-05-24 04:59 am
+lrwxr-xr-x 1 root shell      13 2024-05-24 04:59 app_process -> app_process32
+-rwxr-xr-x 1 root shell   29004 2024-05-24 04:59 app_process32
+-rwxr-xr-x 1 root shell   72492 2024-05-24 04:59 applypatch
+-rwxr-xr-x 1 root shell      33 2024-05-24 04:59 appops
+-rwxr-xr-x 1 root shell     232 2024-05-24 04:59 appwidget
+-rwxr-xr-x 1 root shell   58436 2024-05-24 04:59 atrace
+-rwxr-xr-x 1 root shell  126904 2024-05-24 04:59 awk
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 base64 -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 basename -> toybox
+-rwxr-xr-x 1 root shell   42088 2024-05-24 04:59 bcc
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 blockdev -> toybox
+-rwxr-xr-x 1 root shell     216 2024-05-24 04:59 bmgr
+-rwxr-xr-x 1 root shell     173 2024-05-24 04:59 bu
+-rwxr-xr-x 1 root shell   16016 2024-05-24 04:59 bugreport
+-rwxr-xr-x 1 root shell   16112 2024-05-24 04:59 bugreportz
+lrwxr-xr-x 1 root shell       5 2024-05-24 04:59 bunzip2 -> bzip2
+lrwxr-xr-x 1 root shell       5 2024-05-24 04:59 bzcat -> bzip2
+-rwxr-xr-x 1 root shell   40356 2024-05-24 04:59 bzip2
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cal -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cat -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chcon -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chgrp -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chmod -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chown -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chroot -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 chrt -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cksum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 clear -> toybox
+-rwxr-xr-x 1 root shell   45748 2024-05-24 04:59 cmd
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cmp -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 comm -> toybox
+-rwxr-xr-x 1 root shell     224 2024-05-24 04:59 content
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cp -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cpio -> toybox
+-rwxr-xr-x 1 root shell  106228 2024-05-24 04:59 crash_dump32
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 cut -> toybox
+lrwxr-xr-x 1 root shell      10 2024-05-24 04:59 dalvikvm -> dalvikvm32
+-rwxr-xr-x 1 root shell   24468 2024-05-24 04:59 dalvikvm32
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 date -> toybox
+lrwxr-xr-x 1 root shell       7 2024-05-24 04:59 dd -> toolbox
+-rwxr-xr-x 1 root shell   20260 2024-05-24 04:59 debuggerd
+-rwxr-xr-x 1 root shell  546412 2024-05-24 04:59 dex2oat
+-rwxr-xr-x 1 root shell   32756 2024-05-24 04:59 dexdiag
+-rwxr-xr-x 1 root shell  107860 2024-05-24 04:59 dexdump
+-rwxr-xr-x 1 root shell   24620 2024-05-24 04:59 dexlist
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 df -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 diff -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 dirname -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 dmesg -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 dos2unix -> toybox
+-rwxr-xr-x 1 root shell     173 2024-05-24 04:59 dpm
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 du -> toybox
+-rwxr-xr-x 1 root shell   41804 2024-05-24 04:59 dumpsys
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 echo -> toybox
+lrwxr-xr-x 1 root shell       4 2024-05-24 04:59 egrep -> grep
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 env -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 expand -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 expr -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 fallocate -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 false -> toybox
+lrwxr-xr-x 1 root shell       4 2024-05-24 04:59 fgrep -> grep
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 file -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 find -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 flock -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 fmt -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 free -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 getenforce -> toybox
+lrwxr-xr-x 1 root shell       7 2024-05-24 04:59 getevent -> toolbox
+lrwxr-xr-x 1 root shell       7 2024-05-24 04:59 getprop -> toolbox
+-rwxr-xr-x 1 root shell   33684 2024-05-24 04:59 grep
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 groups -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 gunzip -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 gzip -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 head -> toybox
+-rwxr-xr-x 1 root shell     213 2024-05-24 04:59 hid
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 hostname -> toybox
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 hw
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 hwclock -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 id -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ifconfig -> toybox
+-rwxr-xr-x 1 root shell      48 2024-05-24 04:59 ime
+-rwxr-xr-x 1 root shell   28964 2024-05-24 04:59 incident
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 inotifyd -> toybox
+-rwxr-xr-x 1 root shell     220 2024-05-24 04:59 input
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 insmod -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ionice -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 iorenice -> toybox
+-rwxr-xr-x 1 root shell  287236 2024-05-24 04:59 ip
+-rwxr-xr-x 1 root shell  300180 2024-05-24 04:59 ip6tables
+lrwxr-xr-x 1 root shell       9 2024-05-24 04:59 ip6tables-restore -> ip6tables
+lrwxr-xr-x 1 root shell       9 2024-05-24 04:59 ip6tables-save -> ip6tables
+-rwxr-xr-x 1 root shell  291236 2024-05-24 04:59 iptables
+lrwxr-xr-x 1 root shell       8 2024-05-24 04:59 iptables-restore -> iptables
+lrwxr-xr-x 1 root shell       8 2024-05-24 04:59 iptables-save -> iptables
+-rwxr-xr-x 1 root shell   67148 2024-05-24 04:59 keystore_cli_v2
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 kill -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 killall -> toybox
+-rwxr-xr-x 1 root shell  516304 2024-05-24 04:59 ld.mc
+-rwxr-xr-x 1 root shell 1163264 2024-05-24 04:59 linker
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 linker_asan -> linker
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ln -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 load_policy -> toybox
+-rwxr-xr-x 1 root shell     211 2024-05-24 04:59 locksettings
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 log -> toybox
+-rwxr-xr-x 1 root shell   16012 2024-05-24 04:59 logcat
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 logname -> toybox
+-rwxr-xr-x 1 root shell   24364 2024-05-24 04:59 logwrapper
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 losetup -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ls -> toybox
+-rwxr-xr-x 1 root shell   16028 2024-05-24 04:59 lshal
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 lsmod -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 lsof -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 lspci -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 lsusb -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 md5sum -> toybox
+-rwxr-xr-x 1 root shell     227 2024-05-24 04:59 media
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 microcom -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkdir -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkfifo -> toybox
+-rwxr-xr-x 1 root shell   35484 2024-05-24 04:59 mkfs.exfat
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkfs.ext2 -> mke2fs
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkfs.ext3 -> mke2fs
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkfs.ext4 -> mke2fs
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mknod -> toybox
+-rwxr-xr-x 1 root shell  109760 2024-05-24 04:59 mkntfs
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mkswap -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mktemp -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 modinfo -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 modprobe -> toybox
+-rwxr-xr-x 1 root shell     268 2024-05-24 04:59 monkey
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 more -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mount -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mountpoint -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 mv -> toybox
+-rwxr-xr-x 1 root shell   20792 2024-05-24 04:59 ndc
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 netstat -> toybox
+lrwxr-xr-x 1 root shell       7 2024-05-24 04:59 newfs_msdos -> toolbox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 nice -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 nl -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 nohup -> toybox
+-rwxr-xr-x 1 root shell  206020 2024-05-24 04:59 oatdump
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 od -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 paste -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 patch -> toybox
+-rwxr-xr-x 1 root shell   62924 2024-05-24 04:59 patchoat
+-rwxr-xr-x 1 root shell  187492 2024-05-24 04:59 perfetto
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 pgrep -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 pidof -> toybox
+-rwxr-xr-x 1 root shell   41716 2024-05-24 04:59 ping
+-rwxr-xr-x 1 root shell   46364 2024-05-24 04:59 ping6
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 pkill -> toybox
+-rwxr-xr-x 1 root shell      34 2024-05-24 04:59 pm
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 pmap -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 printenv -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 printf -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ps -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 pwd -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 readlink -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 realpath -> toybox
+-rwxr-xr-x 1 root shell   16008 2024-05-24 04:59 reboot
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 renice -> toybox
+-rwxr-xr-x 1 root shell     205 2024-05-24 04:59 requestsync
+-rwxr-xr-x 1 root shell   57848 2024-05-24 04:59 resize2fs
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 restorecon -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 rm -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 rmdir -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 rmmod -> toybox
+-rwxr-x--- 1 root shell   20184 2024-05-24 04:59 run-as
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 runcon -> toybox
+-rwxr-xr-x 1 root shell   15992 2024-05-24 04:59 schedtest
+-rwxr-xr-x 1 root shell   20248 2024-05-24 04:59 screencap
+-rwxr-xr-x 1 root shell  112540 2024-05-24 04:59 screenrecord
+-rwxr-xr-x 1 root shell   24548 2024-05-24 04:59 secdiscard
+-rwx------ 1 root root   235316 2024-05-24 04:59 secilc
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sed -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sendevent -> toybox
+-rwxr-xr-x 1 root shell   16080 2024-05-24 04:59 sensorservice
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 seq -> toybox
+-rwxr-xr-x 1 root shell   32884 2024-05-24 04:59 service
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 setenforce -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 setprop -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 setsid -> toybox
+-rwxr-xr-x 1 root shell      35 2024-05-24 04:59 settings
+-rwxr-xr-x 1 root shell  236272 2024-05-24 04:59 sh
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sha1sum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sha224sum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sha256sum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sha384sum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sha512sum -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sleep -> toybox
+-rwxr-xr-x 1 root shell     207 2024-05-24 04:59 sm
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sort -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 split -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 start -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 stat -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 stop -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 strings -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 stty -> toybox
+-rwxr-xr-x 1 root shell     209 2024-05-24 04:59 svc
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 swapoff -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 swapon -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sync -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 sysctl -> toybox
+-rwxr-xr-x 1 root shell    2048 2024-05-24 04:59 sysinfo.fex
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tac -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tail -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tar -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 taskset -> toybox
+-rwxr-xr-x 1 root shell   96520 2024-05-24 04:59 tc
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tee -> toybox
+-rwxr-xr-x 1 root shell     189 2024-05-24 04:59 telecom
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 time -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 timeout -> toybox
+-rwxr-xr-x 1 root shell   20212 2024-05-24 04:59 tinycap
+-rwxr-xr-x 1 root shell   20272 2024-05-24 04:59 tinymix
+-rwxr-xr-x 1 root shell   20168 2024-05-24 04:59 tinyplay
+-rwxr-xr-x 1 root shell   95540 2024-05-24 04:59 toolbox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 top -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 touch -> toybox
+-rwxr-xr-x 1 root shell  348464 2024-05-24 04:59 toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tr -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 true -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 truncate -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 tty -> toybox
+-rwxr-xr-x 1 root shell   28656 2024-05-24 04:59 tzdatacheck
+-rwxr-xr-x 1 root shell    4173 2024-05-24 04:59 uiautomator
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 ulimit -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 umount -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 uname -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 uniq -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 unix2dos -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 uptime -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 usleep -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 uudecode -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 uuencode -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 vmstat -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 wc -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 which -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 whoami -> toybox
+-rwxr-xr-x 1 root shell      33 2024-05-24 04:59 wm
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 xargs -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 xxd -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 yes -> toybox
+lrwxr-xr-x 1 root shell       6 2024-05-24 04:59 zcat -> toybox
+
+/system/bin/hw:
+total 0
+
+/system/etc:
+total 680
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 BleRemoteUpgrade
+-rw-r--r-- 1 root root 165829 2024-05-24 04:59 NOTICE.xml.gz
+-rw-r--r-- 1 root root   5668 2024-05-24 04:59 audio_effects.conf
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 bluetooth
+-rw-r--r-- 1 root root  75672 2024-05-24 04:59 boot-image.prof
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 bpf
+-rw-r--r-- 1 root root   1045 2024-05-24 04:59 clatd.conf
+-rw-r--r-- 1 root root   6062 2024-05-24 04:59 dirty-image-objects
+-rw-r--r-- 1 root root  24398 2024-05-24 04:59 event-log-tags
+-rw-r--r-- 1 root root  29926 2024-05-24 04:59 fonts.xml
+-r--r--r-- 1 root root      0 2024-05-24 04:59 fs_config_dirs
+-r--r--r-- 1 root root    352 2024-05-24 04:59 fs_config_files
+-rw-r--r-- 1 root root     56 2024-05-24 04:59 hosts
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 init
+-rw-r--r-- 1 root root  24874 2024-05-24 04:59 ld.config.28.txt
+-rw-r--r-- 1 root root    253 2024-05-24 04:59 llndk.libraries.28.txt
+-rw-r--r-- 1 root root   2727 2024-05-24 04:59 media_profiles_V1_0.dtd
+-rw-r--r-- 1 root root   1178 2024-05-24 04:59 mke2fs.conf
+-rw-r--r-- 1 root root    375 2024-05-24 04:59 mkshrc
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 permissions
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 ppp
+-rw-r--r-- 1 root root 257506 2024-05-24 04:59 preloaded-classes
+-rw------- 1 root root   1176 2024-05-24 04:59 prop.default
+-rw-r--r-- 1 root root    432 2024-05-24 04:59 public.libraries.txt
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 seccomp_policy
+drwxr-xr-x 4 root root   4096 2024-05-24 04:59 security
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 selinux
+-rw-r--r-- 1 root root      0 2024-05-24 04:59 sepolicy_freeze_test
+-rw-r--r-- 1 root root      0 2024-05-24 04:59 sepolicy_tests
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 sysconfig
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 textclassifier
+-rw-r--r-- 1 root root      0 2024-05-24 04:59 treble_sepolicy_tests_26.0
+-rw-r--r-- 1 root root      0 2024-05-24 04:59 treble_sepolicy_tests_27.0
+drwxr-xr-x 2 root root   4096 2024-05-24 04:59 vintf
+-rw-r--r-- 1 root root    628 2024-05-24 04:59 vndksp.libraries.28.txt
+-rw-r--r-- 1 root root      0 2024-05-24 04:59 xtables.lock
+
+/system/etc/BleRemoteUpgrade:
+total 72
+-rw-r--r-- 1 root root 67072 2024-05-24 04:59 remote.bin
+-rw-r--r-- 1 root root     3 2024-05-24 04:59 version.txt
+
+/system/etc/bluetooth:
+total 8
+-rw-r--r-- 1 root root 2618 2024-05-24 04:59 bt_did.conf
+-rw-r--r-- 1 root root 1952 2024-05-24 04:59 bt_stack.conf
+
+/system/etc/bpf:
+total 8
+-rw-r--r-- 1 root root 6856 2024-05-24 04:59 bpf_kern.o
+
+/system/etc/init:
+total 160
+-rw-r--r-- 1 root root  117 2024-05-24 04:59 android.hidl.allocator@1.0-service.rc
+-rw-r--r-- 1 root root 7940 2024-05-24 04:59 atrace.rc
+-rw-r--r-- 1 root root  682 2024-05-24 04:59 audioserver.rc
+-rw-r--r-- 1 root root  113 2024-05-24 04:59 blank_screen.rc
+-rw-r--r-- 1 root root  174 2024-05-24 04:59 bootanim.rc
+-rw-r--r-- 1 root root 4085 2024-05-24 04:59 bootstat.rc
+-rw-r--r-- 1 root root  229 2024-05-24 04:59 cameraserver.rc
+-rw-r--r-- 1 root root  146 2024-05-24 04:59 drmserver.rc
+-rw-r--r-- 1 root root  624 2024-05-24 04:59 dumpstate.rc
+-rw-r--r-- 1 root root  152 2024-05-24 04:59 gatekeeperd.rc
+-rw-r--r-- 1 root root  334 2024-05-24 04:59 hwservicemanager.rc
+-rw-r--r-- 1 root root  851 2024-05-24 04:59 incidentd.rc
+-rw-r--r-- 1 root root 4674 2024-05-24 04:59 installd.rc
+-rw-r--r-- 1 root root  172 2024-05-24 04:59 keystore.rc
+-rw-r--r-- 1 root root  176 2024-05-24 04:59 lmkd.rc
+-rw-r--r-- 1 root root  596 2024-05-24 04:59 logd.rc
+-rw-r--r-- 1 root root  142 2024-05-24 04:59 mdnsd.rc
+-rw-r--r-- 1 root root  158 2024-05-24 04:59 mediadrmserver.rc
+-rw-r--r-- 1 root root  166 2024-05-24 04:59 mediaextractor.rc
+-rw-r--r-- 1 root root  178 2024-05-24 04:59 mediametrics.rc
+-rw-r--r-- 1 root root  230 2024-05-24 04:59 mediaserver.rc
+-rw-r--r-- 1 root root  178 2024-05-24 04:59 mtpd.rc
+-rw-r--r-- 1 root root  277 2024-05-24 04:59 netd.rc
+-rw-r--r-- 1 root root 2125 2024-05-24 04:59 perfetto.rc
+-rw-r--r-- 1 root root  230 2024-05-24 04:59 racoon.rc
+-rw-r--r-- 1 root root  520 2024-05-24 04:59 servicemanager.rc
+-rw-r--r-- 1 root root  999 2024-05-24 04:59 statsd.rc
+-rw-r--r-- 1 root root  225 2024-05-24 04:59 storaged.rc
+-rw-r--r-- 1 root root  559 2024-05-24 04:59 surfaceflinger.rc
+-rw-r--r-- 1 root root   99 2024-05-24 04:59 thermalservice.rc
+-rw-r--r-- 1 root root  399 2024-05-24 04:59 tombstoned.rc
+-rw-r--r-- 1 root root  390 2024-05-24 04:59 uncrypt.rc
+-rw-r--r-- 1 root root  103 2024-05-24 04:59 usbd.rc
+-rw-r--r-- 1 root root  525 2024-05-24 04:59 vdc.rc
+-rw-r--r-- 1 root root  326 2024-05-24 04:59 vold.rc
+-rw-r--r-- 1 root root  127 2024-05-24 04:59 wait_for_keymaster.rc
+-rw-r--r-- 1 root root 3577 2024-05-24 04:59 wifi-events.rc
+-rw-r--r-- 1 root root  135 2024-05-24 04:59 wificond.rc
+
+/system/etc/permissions:
+total 120
+-rw-r--r-- 1 root root   827 2024-05-24 04:59 android.hardware.bluetooth.xml
+-rw-r--r-- 1 root root   830 2024-05-24 04:59 android.hardware.bluetooth_le.xml
+-rw-r--r-- 1 root root   748 2024-05-24 04:59 android.software.live_tv.xml
+-rw-r--r-- 1 root root   748 2024-05-24 04:59 android.software.webview.xml
+-rw-r--r-- 1 root root   828 2024-05-24 04:59 com.android.location.provider.xml
+-rw-r--r-- 1 root root   828 2024-05-24 04:59 com.android.media.remotedisplay.xml
+-rw-r--r-- 1 root root   831 2024-05-24 04:59 com.android.media.tv.remoteprovider.xml
+-rw-r--r-- 1 root root   820 2024-05-24 04:59 com.android.mediadrm.signer.xml
+-rw-r--r-- 1 root root   751 2024-05-24 04:59 com.google.android.tv.installed.xml
+-rw-r--r-- 1 root root   166 2024-05-24 04:59 com.sdmc.coress.xml
+-rw-r--r-- 1 root root 10323 2024-05-24 04:59 platform.xml
+-rw-r--r-- 1 root root 11215 2024-05-24 04:59 privapp-permissions-atv.xml
+-rw-r--r-- 1 root root 27119 2024-05-24 04:59 privapp-permissions-google.xml
+-rw-r--r-- 1 root root 23232 2024-05-24 04:59 privapp-permissions-platform.xml
+-rw-r--r-- 1 root root  1783 2024-05-24 04:59 tv_core_hardware.xml
+
+/system/etc/ppp:
+total 16
+-r-xr-xr-x 1 root root 15996 2024-05-24 04:59 ip-up-vpn
+
+/system/etc/seccomp_policy:
+total 12
+-rw-r--r-- 1 root root  522 2024-05-24 04:59 crash_dump.arm.policy
+-rw-r--r-- 1 root root 1149 2024-05-24 04:59 mediacodec.policy
+-rw-r--r-- 1 root root  722 2024-05-24 04:59 mediaextractor.policy
+
+/system/etc/security:
+total 12
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 cacerts
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 cacerts_wfa
+-rw-r--r-- 1 root root 1062 2024-05-24 04:59 otacerts.zip
+
+/system/etc/security/cacerts:
+total 1036
+-rw-r--r-- 1 root root 4767 2024-05-24 04:59 00673b5b.0
+-rw-r--r-- 1 root root 7195 2024-05-24 04:59 02756ea4.0
+-rw-r--r-- 1 root root 2877 2024-05-24 04:59 04f60c28.0
+-rw-r--r-- 1 root root 4922 2024-05-24 04:59 0d5a4e1c.0
+-rw-r--r-- 1 root root 2308 2024-05-24 04:59 0d69c7e1.0
+-rw-r--r-- 1 root root 4614 2024-05-24 04:59 10531352.0
+-rw-r--r-- 1 root root 4716 2024-05-24 04:59 111e6273.0
+-rw-r--r-- 1 root root 4300 2024-05-24 04:59 12d55845.0
+-rw-r--r-- 1 root root 4578 2024-05-24 04:59 17b51fe6.0
+-rw-r--r-- 1 root root 7088 2024-05-24 04:59 1dcd6f4c.0
+-rw-r--r-- 1 root root 4923 2024-05-24 04:59 1df5a75f.0
+-rw-r--r-- 1 root root 4527 2024-05-24 04:59 1e1eab7c.0
+-rw-r--r-- 1 root root 4332 2024-05-24 04:59 1e8e7201.0
+-rw-r--r-- 1 root root 8405 2024-05-24 04:59 1eb37bdf.0
+-rw-r--r-- 1 root root 7076 2024-05-24 04:59 1f58a078.0
+-rw-r--r-- 1 root root 7060 2024-05-24 04:59 21855f49.0
+-rw-r--r-- 1 root root 4712 2024-05-24 04:59 219d9499.0
+-rw-r--r-- 1 root root 4747 2024-05-24 04:59 23f4c490.0
+-rw-r--r-- 1 root root 2961 2024-05-24 04:59 27af790d.0
+-rw-r--r-- 1 root root 2642 2024-05-24 04:59 2add47b6.0
+-rw-r--r-- 1 root root 7016 2024-05-24 04:59 2d9dafe4.0
+-rw-r--r-- 1 root root 4729 2024-05-24 04:59 2fa87019.0
+-rw-r--r-- 1 root root 4888 2024-05-24 04:59 31188b5e.0
+-rw-r--r-- 1 root root 7442 2024-05-24 04:59 33ee480d.0
+-rw-r--r-- 1 root root 4667 2024-05-24 04:59 343eb6cb.0
+-rw-r--r-- 1 root root 7337 2024-05-24 04:59 35105088.0
+-rw-r--r-- 1 root root 7204 2024-05-24 04:59 3929ec9f.0
+-rw-r--r-- 1 root root 4628 2024-05-24 04:59 399e7759.0
+-rw-r--r-- 1 root root 4706 2024-05-24 04:59 3a3b02ce.0
+-rw-r--r-- 1 root root 4361 2024-05-24 04:59 3ad48a91.0
+-rw-r--r-- 1 root root 4892 2024-05-24 04:59 3c58f906.0
+-rw-r--r-- 1 root root 7081 2024-05-24 04:59 3c6676aa.0
+-rw-r--r-- 1 root root 7432 2024-05-24 04:59 3c860d51.0
+-rw-r--r-- 1 root root 8642 2024-05-24 04:59 3c9a4d3b.0
+-rw-r--r-- 1 root root 7364 2024-05-24 04:59 3d441de8.0
+-rw-r--r-- 1 root root 4778 2024-05-24 04:59 3e7271e8.0
+-rw-r--r-- 1 root root 4997 2024-05-24 04:59 40dc992e.0
+-rw-r--r-- 1 root root 4817 2024-05-24 04:59 455f1b52.0
+-rw-r--r-- 1 root root 7453 2024-05-24 04:59 48a195d8.0
+-rw-r--r-- 1 root root 7082 2024-05-24 04:59 4be590e0.0
+-rw-r--r-- 1 root root 4445 2024-05-24 04:59 4e18c148.0
+-rw-r--r-- 1 root root 7439 2024-05-24 04:59 5046c355.0
+-rw-r--r-- 1 root root 5165 2024-05-24 04:59 524d9b43.0
+-rw-r--r-- 1 root root 7076 2024-05-24 04:59 52b525c7.0
+-rw-r--r-- 1 root root 2747 2024-05-24 04:59 559f7c71.0
+-rw-r--r-- 1 root root 7474 2024-05-24 04:59 583d0756.0
+-rw-r--r-- 1 root root 7089 2024-05-24 04:59 5a250ea7.0
+-rw-r--r-- 1 root root 4834 2024-05-24 04:59 5a3f0ff8.0
+-rw-r--r-- 1 root root 6031 2024-05-24 04:59 5cf9d536.0
+-rw-r--r-- 1 root root 3491 2024-05-24 04:59 5e4e69e7.0
+-rw-r--r-- 1 root root 7356 2024-05-24 04:59 5f47b495.0
+-rw-r--r-- 1 root root 4826 2024-05-24 04:59 60afe812.0
+-rw-r--r-- 1 root root 7094 2024-05-24 04:59 6187b673.0
+-rw-r--r-- 1 root root 6979 2024-05-24 04:59 63a2c897.0
+-rw-r--r-- 1 root root 4793 2024-05-24 04:59 67495436.0
+-rw-r--r-- 1 root root 4648 2024-05-24 04:59 69105f4f.0
+-rw-r--r-- 1 root root 4484 2024-05-24 04:59 6fcc125d.0
+-rw-r--r-- 1 root root 4891 2024-05-24 04:59 75680d2e.0
+-rw-r--r-- 1 root root 4979 2024-05-24 04:59 76579174.0
+-rw-r--r-- 1 root root 2996 2024-05-24 04:59 7892ad52.0
+-rw-r--r-- 1 root root 4312 2024-05-24 04:59 7999be0d.0
+-rw-r--r-- 1 root root 2231 2024-05-24 04:59 7a7c655d.0
+-rw-r--r-- 1 root root 7346 2024-05-24 04:59 7a819ef2.0
+-rw-r--r-- 1 root root 4897 2024-05-24 04:59 7c302982.0
+-rw-r--r-- 1 root root 4524 2024-05-24 04:59 7d453d8f.0
+-rw-r--r-- 1 root root 4679 2024-05-24 04:59 81b9768f.0
+-rw-r--r-- 1 root root 7016 2024-05-24 04:59 82223c44.0
+-rw-r--r-- 1 root root 4571 2024-05-24 04:59 85cde254.0
+-rw-r--r-- 1 root root 4281 2024-05-24 04:59 86212b19.0
+-rw-r--r-- 1 root root 7170 2024-05-24 04:59 87753b0d.0
+-rw-r--r-- 1 root root 4262 2024-05-24 04:59 882de061.0
+-rw-r--r-- 1 root root 2975 2024-05-24 04:59 88950faa.0
+-rw-r--r-- 1 root root 2863 2024-05-24 04:59 89c02a45.0
+-rw-r--r-- 1 root root 4479 2024-05-24 04:59 8d6437c3.0
+-rw-r--r-- 1 root root 4819 2024-05-24 04:59 91739615.0
+-rw-r--r-- 1 root root 7245 2024-05-24 04:59 9282e51c.0
+-rw-r--r-- 1 root root 8002 2024-05-24 04:59 9339512a.0
+-rw-r--r-- 1 root root 2971 2024-05-24 04:59 9479c8c3.0
+-rw-r--r-- 1 root root 7064 2024-05-24 04:59 9576d26b.0
+-rw-r--r-- 1 root root 4511 2024-05-24 04:59 95aff9e3.0
+-rw-r--r-- 1 root root 4150 2024-05-24 04:59 9685a493.0
+-rw-r--r-- 1 root root 4405 2024-05-24 04:59 9772ca32.0
+-rw-r--r-- 1 root root 7204 2024-05-24 04:59 9c3323d4.0
+-rw-r--r-- 1 root root 7223 2024-05-24 04:59 9d6523ce.0
+-rw-r--r-- 1 root root 4369 2024-05-24 04:59 9dbefe7b.0
+-rw-r--r-- 1 root root 8390 2024-05-24 04:59 9f533518.0
+-rw-r--r-- 1 root root 5461 2024-05-24 04:59 a0bc6fbb.0
+-rw-r--r-- 1 root root 7188 2024-05-24 04:59 a2c66da8.0
+-rw-r--r-- 1 root root 4284 2024-05-24 04:59 a3896b44.0
+-rw-r--r-- 1 root root 4123 2024-05-24 04:59 a7605362.0
+-rw-r--r-- 1 root root 2878 2024-05-24 04:59 a7d2cf64.0
+-rw-r--r-- 1 root root 4395 2024-05-24 04:59 a81e292b.0
+-rw-r--r-- 1 root root 4333 2024-05-24 04:59 ab5346f4.0
+-rw-r--r-- 1 root root 7173 2024-05-24 04:59 ab59055e.0
+-rw-r--r-- 1 root root 5675 2024-05-24 04:59 aeb67534.0
+-rw-r--r-- 1 root root 6863 2024-05-24 04:59 b0ed035a.0
+-rw-r--r-- 1 root root 4368 2024-05-24 04:59 b0f3e76e.0
+-rw-r--r-- 1 root root 3116 2024-05-24 04:59 b3fb433b.0
+-rw-r--r-- 1 root root 4355 2024-05-24 04:59 b7db1890.0
+-rw-r--r-- 1 root root 4566 2024-05-24 04:59 b872f2b4.0
+-rw-r--r-- 1 root root 7222 2024-05-24 04:59 b936d1c6.0
+-rw-r--r-- 1 root root 4515 2024-05-24 04:59 bc3f2570.0
+-rw-r--r-- 1 root root 4718 2024-05-24 04:59 bdacca6f.0
+-rw-r--r-- 1 root root 5229 2024-05-24 04:59 bf64f35b.0
+-rw-r--r-- 1 root root 4860 2024-05-24 04:59 c2c1704e.0
+-rw-r--r-- 1 root root 2740 2024-05-24 04:59 c491639e.0
+-rw-r--r-- 1 root root 4386 2024-05-24 04:59 c51c224c.0
+-rw-r--r-- 1 root root 4700 2024-05-24 04:59 c7e2a638.0
+-rw-r--r-- 1 root root 7473 2024-05-24 04:59 c907e29b.0
+-rw-r--r-- 1 root root 4459 2024-05-24 04:59 c90bc37d.0
+-rw-r--r-- 1 root root 7717 2024-05-24 04:59 cb156124.0
+-rw-r--r-- 1 root root 7319 2024-05-24 04:59 cb1c3204.0
+-rw-r--r-- 1 root root 2552 2024-05-24 04:59 ccc52f49.0
+-rw-r--r-- 1 root root 4710 2024-05-24 04:59 cf701eeb.0
+-rw-r--r-- 1 root root 4527 2024-05-24 04:59 d06393bb.0
+-rw-r--r-- 1 root root 7620 2024-05-24 04:59 d0cddf45.0
+-rw-r--r-- 1 root root 7539 2024-05-24 04:59 d16a5865.0
+-rw-r--r-- 1 root root 7068 2024-05-24 04:59 d18e9066.0
+-rw-r--r-- 1 root root 2562 2024-05-24 04:59 d41b5e2a.0
+-rw-r--r-- 1 root root 7323 2024-05-24 04:59 d4c339cb.0
+-rw-r--r-- 1 root root 4359 2024-05-24 04:59 d59297b8.0
+-rw-r--r-- 1 root root 7234 2024-05-24 04:59 d6e6eab9.0
+-rw-r--r-- 1 root root 4957 2024-05-24 04:59 d7746a63.0
+-rw-r--r-- 1 root root 2736 2024-05-24 04:59 d8317ada.0
+-rw-r--r-- 1 root root 6999 2024-05-24 04:59 dbc54cab.0
+-rw-r--r-- 1 root root 7418 2024-05-24 04:59 dc99f41e.0
+-rw-r--r-- 1 root root 4582 2024-05-24 04:59 dfc0fe80.0
+-rw-r--r-- 1 root root 7076 2024-05-24 04:59 e442e424.0
+-rw-r--r-- 1 root root 4285 2024-05-24 04:59 e48193cf.0
+-rw-r--r-- 1 root root 7162 2024-05-24 04:59 e775ed2d.0
+-rw-r--r-- 1 root root 4860 2024-05-24 04:59 e8651083.0
+-rw-r--r-- 1 root root 2723 2024-05-24 04:59 ed39abd0.0
+-rw-r--r-- 1 root root 5441 2024-05-24 04:59 ee7cd6fb.0
+-rw-r--r-- 1 root root 5219 2024-05-24 04:59 facacbc6.0
+-rw-r--r-- 1 root root 7022 2024-05-24 04:59 fb5fa911.0
+-rw-r--r-- 1 root root 4294 2024-05-24 04:59 fd08c599.0
+-rw-r--r-- 1 root root 4692 2024-05-24 04:59 fde84897.0
+
+/system/etc/security/cacerts_wfa:
+total 24
+-rw-r--r-- 1 root root 7096 2024-05-24 04:59 21125ccd.0
+-rw-r--r-- 1 root root 7060 2024-05-24 04:59 674b5f5b.0
+-rw-r--r-- 1 root root 7115 2024-05-24 04:59 ea93cb5b.0
+
+/system/etc/selinux:
+total 1092
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 mapping
+-rw-r--r-- 1 root root      65 2024-05-24 04:59 plat_and_mapping_sepolicy.cil.sha256
+-rw-r--r-- 1 root root   23786 2024-05-24 04:59 plat_file_contexts
+-rw-r--r-- 1 root root   27987 2024-05-24 04:59 plat_property_contexts
+-rw-r--r-- 1 root root    1315 2024-05-24 04:59 plat_seapp_contexts
+-rw-r--r-- 1 root root 1035036 2024-05-24 04:59 plat_sepolicy.cil
+-rw-r--r-- 1 root root   14057 2024-05-24 04:59 plat_service_contexts
+
+/system/etc/selinux/mapping:
+total 248
+-rw-r--r-- 1 root root  42172 2024-05-24 04:59 26.0.cil
+-rw-r--r-- 1 root root  79112 2024-05-24 04:59 27.0.cil
+-rw-r--r-- 1 root root 125079 2024-05-24 04:59 28.0.cil
+
+/system/etc/sysconfig:
+total 28
+-rw-r--r-- 1 root root 1757 2024-05-24 04:59 framework-sysconfig.xml
+-rw-r--r-- 1 root root 7434 2024-05-24 04:59 google-hiddenapi-package-whitelist.xml
+-rw-r--r-- 1 root root 5252 2024-05-24 04:59 google.xml
+-rw-r--r-- 1 root root 1037 2024-05-24 04:59 google_atv.xml
+-rw-r--r-- 1 root root 3360 2024-05-24 04:59 hiddenapi-package-whitelist.xml
+
+/system/etc/textclassifier:
+total 804
+-rw-r--r-- 1 root root 599704 2024-05-24 04:59 textclassifier.en.model
+-rw-r--r-- 1 root root 218748 2024-05-24 04:59 textclassifier.universal.model
+
+/system/etc/vintf:
+total 316
+-rw-r--r-- 1 root root 71792 2024-05-24 04:59 compatibility_matrix.1.xml
+-rw-r--r-- 1 root root 74015 2024-05-24 04:59 compatibility_matrix.2.xml
+-rw-r--r-- 1 root root 88696 2024-05-24 04:59 compatibility_matrix.3.xml
+-rw-r--r-- 1 root root   446 2024-05-24 04:59 compatibility_matrix.device.xml
+-rw-r--r-- 1 root root 71801 2024-05-24 04:59 compatibility_matrix.legacy.xml
+-rw-r--r-- 1 root root  3726 2024-05-24 04:59 manifest.xml
+
+/system/fake-libs:
+total 16
+-rw-r--r-- 1 root root 15112 2024-05-24 04:59 libart.so
+
+/system/fonts:
+total 70084
+-rw-r--r-- 1 root root     4540 2024-05-24 04:59 AndroidClock.ttf
+-rw-r--r-- 1 root root    40308 2024-05-24 04:59 CarroisGothicSC-Regular.ttf
+-rw-r--r-- 1 root root    59136 2024-05-24 04:59 ComingSoon.ttf
+-rw-r--r-- 1 root root    69180 2024-05-24 04:59 CutiveMono.ttf
+-rw-r--r-- 1 root root   115568 2024-05-24 04:59 DancingScript-Bold.ttf
+-rw-r--r-- 1 root root   116580 2024-05-24 04:59 DancingScript-Regular.ttf
+lrw-r--r-- 1 root root       15 2024-05-24 04:59 DroidSans-Bold.ttf -> Roboto-Bold.ttf
+lrw-r--r-- 1 root root       18 2024-05-24 04:59 DroidSans.ttf -> Roboto-Regular.ttf
+-rw-r--r-- 1 root root   108128 2024-05-24 04:59 DroidSansMono.ttf
+-rw-r--r-- 1 root root  7791988 2024-05-24 04:59 NotoColorEmoji.ttf
+-rw-r--r-- 1 root root   115784 2024-05-24 04:59 NotoNaskhArabic-Bold.ttf
+-rw-r--r-- 1 root root   116716 2024-05-24 04:59 NotoNaskhArabic-Regular.ttf
+-rw-r--r-- 1 root root   119356 2024-05-24 04:59 NotoNaskhArabicUI-Bold.ttf
+-rw-r--r-- 1 root root   120800 2024-05-24 04:59 NotoNaskhArabicUI-Regular.ttf
+-rw-r--r-- 1 root root    50720 2024-05-24 04:59 NotoSansAdlam-Regular.ttf
+-rw-r--r-- 1 root root    13852 2024-05-24 04:59 NotoSansAhom-Regular.otf
+-rw-r--r-- 1 root root   134908 2024-05-24 04:59 NotoSansAnatolianHieroglyphs-Regular.otf
+-rw-r--r-- 1 root root    15856 2024-05-24 04:59 NotoSansArmenian-Bold.ttf
+-rw-r--r-- 1 root root    15940 2024-05-24 04:59 NotoSansArmenian-Regular.ttf
+-rw-r--r-- 1 root root    11852 2024-05-24 04:59 NotoSansAvestan-Regular.ttf
+-rw-r--r-- 1 root root    32084 2024-05-24 04:59 NotoSansBalinese-Regular.ttf
+-rw-r--r-- 1 root root   133732 2024-05-24 04:59 NotoSansBamum-Regular.ttf
+-rw-r--r-- 1 root root     6332 2024-05-24 04:59 NotoSansBassaVah-Regular.otf
+-rw-r--r-- 1 root root    12808 2024-05-24 04:59 NotoSansBatak-Regular.ttf
+-rw-r--r-- 1 root root    98520 2024-05-24 04:59 NotoSansBengali-Bold.ttf
+-rw-r--r-- 1 root root   101724 2024-05-24 04:59 NotoSansBengali-Regular.ttf
+-rw-r--r-- 1 root root   103956 2024-05-24 04:59 NotoSansBengaliUI-Bold.ttf
+-rw-r--r-- 1 root root   107056 2024-05-24 04:59 NotoSansBengaliUI-Regular.ttf
+-rw-r--r-- 1 root root   100344 2024-05-24 04:59 NotoSansBhaiksuki-Regular.otf
+-rw-r--r-- 1 root root    23652 2024-05-24 04:59 NotoSansBrahmi-Regular.ttf
+-rw-r--r-- 1 root root     7844 2024-05-24 04:59 NotoSansBuginese-Regular.ttf
+-rw-r--r-- 1 root root     4896 2024-05-24 04:59 NotoSansBuhid-Regular.ttf
+-rw-r--r-- 1 root root 18674044 2024-05-24 04:59 NotoSansCJK-Regular.ttc
+-rw-r--r-- 1 root root    46420 2024-05-24 04:59 NotoSansCanadianAboriginal-Regular.ttf
+-rw-r--r-- 1 root root     6260 2024-05-24 04:59 NotoSansCarian-Regular.ttf
+-rw-r--r-- 1 root root    34216 2024-05-24 04:59 NotoSansChakma-Regular.ttf
+-rw-r--r-- 1 root root    22272 2024-05-24 04:59 NotoSansCham-Bold.ttf
+-rw-r--r-- 1 root root    22264 2024-05-24 04:59 NotoSansCham-Regular.ttf
+-rw-r--r-- 1 root root    58168 2024-05-24 04:59 NotoSansCherokee-Regular.ttf
+-rw-r--r-- 1 root root    21984 2024-05-24 04:59 NotoSansCoptic-Regular.ttf
+-rw-r--r-- 1 root root   500380 2024-05-24 04:59 NotoSansCuneiform-Regular.ttf
+-rw-r--r-- 1 root root     7980 2024-05-24 04:59 NotoSansCypriot-Regular.ttf
+-rw-r--r-- 1 root root    10512 2024-05-24 04:59 NotoSansDeseret-Regular.ttf
+-rw-r--r-- 1 root root   131672 2024-05-24 04:59 NotoSansDevanagari-Bold.ttf
+-rw-r--r-- 1 root root   135908 2024-05-24 04:59 NotoSansDevanagari-Regular.ttf
+-rw-r--r-- 1 root root   120864 2024-05-24 04:59 NotoSansDevanagariUI-Bold.ttf
+-rw-r--r-- 1 root root   125124 2024-05-24 04:59 NotoSansDevanagariUI-Regular.ttf
+-rw-r--r-- 1 root root   505436 2024-05-24 04:59 NotoSansEgyptianHieroglyphs-Regular.ttf
+-rw-r--r-- 1 root root     8788 2024-05-24 04:59 NotoSansElbasan-Regular.otf
+-rw-r--r-- 1 root root   143364 2024-05-24 04:59 NotoSansEthiopic-Bold.ttf
+-rw-r--r-- 1 root root   143228 2024-05-24 04:59 NotoSansEthiopic-Regular.ttf
+-rw-r--r-- 1 root root    20100 2024-05-24 04:59 NotoSansGeorgian-Bold.ttf
+-rw-r--r-- 1 root root    20144 2024-05-24 04:59 NotoSansGeorgian-Regular.ttf
+-rw-r--r-- 1 root root    15676 2024-05-24 04:59 NotoSansGlagolitic-Regular.ttf
+-rw-r--r-- 1 root root     6032 2024-05-24 04:59 NotoSansGothic-Regular.ttf
+-rw-r--r-- 1 root root   117020 2024-05-24 04:59 NotoSansGujarati-Bold.ttf
+-rw-r--r-- 1 root root   120040 2024-05-24 04:59 NotoSansGujarati-Regular.ttf
+-rw-r--r-- 1 root root   114312 2024-05-24 04:59 NotoSansGujaratiUI-Bold.ttf
+-rw-r--r-- 1 root root   117380 2024-05-24 04:59 NotoSansGujaratiUI-Regular.ttf
+-rw-r--r-- 1 root root    31620 2024-05-24 04:59 NotoSansGurmukhi-Bold.ttf
+-rw-r--r-- 1 root root    31780 2024-05-24 04:59 NotoSansGurmukhi-Regular.ttf
+-rw-r--r-- 1 root root    32380 2024-05-24 04:59 NotoSansGurmukhiUI-Bold.ttf
+-rw-r--r-- 1 root root    32132 2024-05-24 04:59 NotoSansGurmukhiUI-Regular.ttf
+-rw-r--r-- 1 root root     6768 2024-05-24 04:59 NotoSansHanunoo-Regular.ttf
+-rw-r--r-- 1 root root     4388 2024-05-24 04:59 NotoSansHatran-Regular.otf
+-rw-r--r-- 1 root root    17540 2024-05-24 04:59 NotoSansHebrew-Bold.ttf
+-rw-r--r-- 1 root root    17352 2024-05-24 04:59 NotoSansHebrew-Regular.ttf
+-rw-r--r-- 1 root root     5632 2024-05-24 04:59 NotoSansImperialAramaic-Regular.ttf
+-rw-r--r-- 1 root root     5668 2024-05-24 04:59 NotoSansInscriptionalPahlavi-Regular.ttf
+-rw-r--r-- 1 root root     7508 2024-05-24 04:59 NotoSansInscriptionalParthian-Regular.ttf
+-rw-r--r-- 1 root root    37620 2024-05-24 04:59 NotoSansJavanese-Regular.ttf
+-rw-r--r-- 1 root root    59452 2024-05-24 04:59 NotoSansKaithi-Regular.ttf
+-rw-r--r-- 1 root root    80852 2024-05-24 04:59 NotoSansKannada-Bold.ttf
+-rw-r--r-- 1 root root    82152 2024-05-24 04:59 NotoSansKannada-Regular.ttf
+-rw-r--r-- 1 root root    79584 2024-05-24 04:59 NotoSansKannadaUI-Bold.ttf
+-rw-r--r-- 1 root root    81092 2024-05-24 04:59 NotoSansKannadaUI-Regular.ttf
+-rw-r--r-- 1 root root     8024 2024-05-24 04:59 NotoSansKayahLi-Regular.ttf
+-rw-r--r-- 1 root root    21860 2024-05-24 04:59 NotoSansKharoshthi-Regular.ttf
+-rw-r--r-- 1 root root   143484 2024-05-24 04:59 NotoSansKhmer-VF.ttf
+-rw-r--r-- 1 root root    36216 2024-05-24 04:59 NotoSansKhmerUI-Bold.ttf
+-rw-r--r-- 1 root root    37932 2024-05-24 04:59 NotoSansKhmerUI-Regular.ttf
+-rw-r--r-- 1 root root    29176 2024-05-24 04:59 NotoSansLao-Bold.ttf
+-rw-r--r-- 1 root root    30564 2024-05-24 04:59 NotoSansLao-Regular.ttf
+-rw-r--r-- 1 root root    29228 2024-05-24 04:59 NotoSansLaoUI-Bold.ttf
+-rw-r--r-- 1 root root    30568 2024-05-24 04:59 NotoSansLaoUI-Regular.ttf
+-rw-r--r-- 1 root root   102060 2024-05-24 04:59 NotoSansLepcha-Regular.ttf
+-rw-r--r-- 1 root root    11100 2024-05-24 04:59 NotoSansLimbu-Regular.ttf
+-rw-r--r-- 1 root root    33916 2024-05-24 04:59 NotoSansLinearA-Regular.otf
+-rw-r--r-- 1 root root    57936 2024-05-24 04:59 NotoSansLinearB-Regular.ttf
+-rw-r--r-- 1 root root     5676 2024-05-24 04:59 NotoSansLisu-Regular.ttf
+-rw-r--r-- 1 root root     4308 2024-05-24 04:59 NotoSansLycian-Regular.ttf
+-rw-r--r-- 1 root root     4268 2024-05-24 04:59 NotoSansLydian-Regular.ttf
+-rw-r--r-- 1 root root    56684 2024-05-24 04:59 NotoSansMalayalam-Bold.ttf
+-rw-r--r-- 1 root root    56796 2024-05-24 04:59 NotoSansMalayalam-Regular.ttf
+-rw-r--r-- 1 root root    56764 2024-05-24 04:59 NotoSansMalayalamUI-Bold.ttf
+-rw-r--r-- 1 root root    56860 2024-05-24 04:59 NotoSansMalayalamUI-Regular.ttf
+-rw-r--r-- 1 root root    15328 2024-05-24 04:59 NotoSansMandaic-Regular.ttf
+-rw-r--r-- 1 root root    16608 2024-05-24 04:59 NotoSansManichaean-Regular.otf
+-rw-r--r-- 1 root root    63992 2024-05-24 04:59 NotoSansMarchen-Regular.otf
+-rw-r--r-- 1 root root    13940 2024-05-24 04:59 NotoSansMeeteiMayek-Regular.ttf
+-rw-r--r-- 1 root root    20064 2024-05-24 04:59 NotoSansMeroitic-Regular.otf
+-rw-r--r-- 1 root root    22908 2024-05-24 04:59 NotoSansMiao-Regular.otf
+-rw-r--r-- 1 root root   113656 2024-05-24 04:59 NotoSansMongolian-Regular.ttf
+-rw-r--r-- 1 root root     5680 2024-05-24 04:59 NotoSansMro-Regular.otf
+-rw-r--r-- 1 root root     7808 2024-05-24 04:59 NotoSansMultani-Regular.otf
+-rw-r--r-- 1 root root   108876 2024-05-24 04:59 NotoSansMyanmar-Bold.ttf
+-rw-r--r-- 1 root root   108160 2024-05-24 04:59 NotoSansMyanmar-Regular.ttf
+-rw-r--r-- 1 root root   104484 2024-05-24 04:59 NotoSansMyanmarUI-Bold.ttf
+-rw-r--r-- 1 root root   102592 2024-05-24 04:59 NotoSansMyanmarUI-Regular.ttf
+-rw-r--r-- 1 root root    18716 2024-05-24 04:59 NotoSansNKo-Regular.ttf
+-rw-r--r-- 1 root root     6624 2024-05-24 04:59 NotoSansNabataean-Regular.otf
+-rw-r--r-- 1 root root    14908 2024-05-24 04:59 NotoSansNewTaiLue-Regular.ttf
+-rw-r--r-- 1 root root    66132 2024-05-24 04:59 NotoSansNewa-Regular.otf
+-rw-r--r-- 1 root root     4464 2024-05-24 04:59 NotoSansOgham-Regular.ttf
+-rw-r--r-- 1 root root     7628 2024-05-24 04:59 NotoSansOlChiki-Regular.ttf
+-rw-r--r-- 1 root root     5000 2024-05-24 04:59 NotoSansOldItalic-Regular.ttf
+-rw-r--r-- 1 root root     6276 2024-05-24 04:59 NotoSansOldNorthArabian-Regular.otf
+-rw-r--r-- 1 root root     8628 2024-05-24 04:59 NotoSansOldPermic-Regular.otf
+-rw-r--r-- 1 root root    12420 2024-05-24 04:59 NotoSansOldPersian-Regular.ttf
+-rw-r--r-- 1 root root     4724 2024-05-24 04:59 NotoSansOldSouthArabian-Regular.ttf
+-rw-r--r-- 1 root root     7856 2024-05-24 04:59 NotoSansOldTurkic-Regular.ttf
+-rw-r--r-- 1 root root    84624 2024-05-24 04:59 NotoSansOriya-Bold.ttf
+-rw-r--r-- 1 root root    85224 2024-05-24 04:59 NotoSansOriya-Regular.ttf
+-rw-r--r-- 1 root root    80180 2024-05-24 04:59 NotoSansOriyaUI-Bold.ttf
+-rw-r--r-- 1 root root    80728 2024-05-24 04:59 NotoSansOriyaUI-Regular.ttf
+-rw-r--r-- 1 root root    10556 2024-05-24 04:59 NotoSansOsage-Regular.ttf
+-rw-r--r-- 1 root root     7472 2024-05-24 04:59 NotoSansOsmanya-Regular.ttf
+-rw-r--r-- 1 root root    13228 2024-05-24 04:59 NotoSansPahawhHmong-Regular.otf
+-rw-r--r-- 1 root root     8604 2024-05-24 04:59 NotoSansPalmyrene-Regular.otf
+-rw-r--r-- 1 root root     8204 2024-05-24 04:59 NotoSansPauCinHau-Regular.otf
+-rw-r--r-- 1 root root    28404 2024-05-24 04:59 NotoSansPhagsPa-Regular.ttf
+-rw-r--r-- 1 root root     5404 2024-05-24 04:59 NotoSansPhoenician-Regular.ttf
+-rw-r--r-- 1 root root     6476 2024-05-24 04:59 NotoSansRejang-Regular.ttf
+-rw-r--r-- 1 root root     8528 2024-05-24 04:59 NotoSansRunic-Regular.ttf
+-rw-r--r-- 1 root root     9772 2024-05-24 04:59 NotoSansSamaritan-Regular.ttf
+-rw-r--r-- 1 root root    18720 2024-05-24 04:59 NotoSansSaurashtra-Regular.ttf
+-rw-r--r-- 1 root root    27752 2024-05-24 04:59 NotoSansSharada-Regular.otf
+-rw-r--r-- 1 root root     6020 2024-05-24 04:59 NotoSansShavian-Regular.ttf
+-rw-r--r-- 1 root root   153488 2024-05-24 04:59 NotoSansSinhala-Bold.ttf
+-rw-r--r-- 1 root root   159756 2024-05-24 04:59 NotoSansSinhala-Regular.ttf
+-rw-r--r-- 1 root root    84464 2024-05-24 04:59 NotoSansSinhalaUI-Bold.otf
+-rw-r--r-- 1 root root    84100 2024-05-24 04:59 NotoSansSinhalaUI-Regular.otf
+-rw-r--r-- 1 root root     6388 2024-05-24 04:59 NotoSansSoraSompeng-Regular.otf
+-rw-r--r-- 1 root root    10356 2024-05-24 04:59 NotoSansSundanese-Regular.ttf
+-rw-r--r-- 1 root root    14904 2024-05-24 04:59 NotoSansSylotiNagri-Regular.ttf
+-rw-r--r-- 1 root root   709192 2024-05-24 04:59 NotoSansSymbols-Regular-Subsetted.ttf
+-rw-r--r-- 1 root root    32932 2024-05-24 04:59 NotoSansSymbols-Regular-Subsetted2.ttf
+-rw-r--r-- 1 root root    50164 2024-05-24 04:59 NotoSansSyriacEastern-Regular.ttf
+-rw-r--r-- 1 root root    46396 2024-05-24 04:59 NotoSansSyriacEstrangela-Regular.ttf
+-rw-r--r-- 1 root root    52380 2024-05-24 04:59 NotoSansSyriacWestern-Regular.ttf
+-rw-r--r-- 1 root root     5640 2024-05-24 04:59 NotoSansTagalog-Regular.ttf
+-rw-r--r-- 1 root root     5596 2024-05-24 04:59 NotoSansTagbanwa-Regular.ttf
+-rw-r--r-- 1 root root    10012 2024-05-24 04:59 NotoSansTaiLe-Regular.ttf
+-rw-r--r-- 1 root root    48064 2024-05-24 04:59 NotoSansTaiTham-Regular.ttf
+-rw-r--r-- 1 root root    15852 2024-05-24 04:59 NotoSansTaiViet-Regular.ttf
+-rw-r--r-- 1 root root    34344 2024-05-24 04:59 NotoSansTamil-Bold.ttf
+-rw-r--r-- 1 root root    34236 2024-05-24 04:59 NotoSansTamil-Regular.ttf
+-rw-r--r-- 1 root root    34372 2024-05-24 04:59 NotoSansTamilUI-Bold.ttf
+-rw-r--r-- 1 root root    34252 2024-05-24 04:59 NotoSansTamilUI-Regular.ttf
+-rw-r--r-- 1 root root   110460 2024-05-24 04:59 NotoSansTelugu-Bold.ttf
+-rw-r--r-- 1 root root   110700 2024-05-24 04:59 NotoSansTelugu-Regular.ttf
+-rw-r--r-- 1 root root   111716 2024-05-24 04:59 NotoSansTeluguUI-Bold.ttf
+-rw-r--r-- 1 root root   111976 2024-05-24 04:59 NotoSansTeluguUI-Regular.ttf
+-rw-r--r-- 1 root root    14504 2024-05-24 04:59 NotoSansThaana-Bold.ttf
+-rw-r--r-- 1 root root    14412 2024-05-24 04:59 NotoSansThaana-Regular.ttf
+-rw-r--r-- 1 root root    18336 2024-05-24 04:59 NotoSansThai-Bold.ttf
+-rw-r--r-- 1 root root    21380 2024-05-24 04:59 NotoSansThai-Regular.ttf
+-rw-r--r-- 1 root root    19000 2024-05-24 04:59 NotoSansThaiUI-Bold.ttf
+-rw-r--r-- 1 root root    22024 2024-05-24 04:59 NotoSansThaiUI-Regular.ttf
+-rw-r--r-- 1 root root   373120 2024-05-24 04:59 NotoSansTibetan-Bold.ttf
+-rw-r--r-- 1 root root   401764 2024-05-24 04:59 NotoSansTibetan-Regular.ttf
+-rw-r--r-- 1 root root    13552 2024-05-24 04:59 NotoSansTifinagh-Regular.ttf
+-rw-r--r-- 1 root root     6772 2024-05-24 04:59 NotoSansUgaritic-Regular.ttf
+-rw-r--r-- 1 root root    64292 2024-05-24 04:59 NotoSansVai-Regular.ttf
+-rw-r--r-- 1 root root   122904 2024-05-24 04:59 NotoSansYi-Regular.ttf
+-rw-r--r-- 1 root root   247892 2024-05-24 04:59 NotoSerif-Bold.ttf
+-rw-r--r-- 1 root root   263080 2024-05-24 04:59 NotoSerif-BoldItalic.ttf
+-rw-r--r-- 1 root root   249748 2024-05-24 04:59 NotoSerif-Italic.ttf
+-rw-r--r-- 1 root root   246740 2024-05-24 04:59 NotoSerif-Regular.ttf
+-rw-r--r-- 1 root root    14676 2024-05-24 04:59 NotoSerifArmenian-Bold.ttf
+-rw-r--r-- 1 root root    15532 2024-05-24 04:59 NotoSerifArmenian-Regular.ttf
+-rw-r--r-- 1 root root   117136 2024-05-24 04:59 NotoSerifBengali-Bold.ttf
+-rw-r--r-- 1 root root   118356 2024-05-24 04:59 NotoSerifBengali-Regular.ttf
+-rw-r--r-- 1 root root 24757472 2024-05-24 04:59 NotoSerifCJK-Regular.ttc
+-rw-r--r-- 1 root root    79112 2024-05-24 04:59 NotoSerifDevanagari-Bold.ttf
+-rw-r--r-- 1 root root    78420 2024-05-24 04:59 NotoSerifDevanagari-Regular.ttf
+-rw-r--r-- 1 root root   128612 2024-05-24 04:59 NotoSerifEthiopic-Bold.otf
+-rw-r--r-- 1 root root   112600 2024-05-24 04:59 NotoSerifEthiopic-Regular.otf
+-rw-r--r-- 1 root root    22244 2024-05-24 04:59 NotoSerifGeorgian-Bold.ttf
+-rw-r--r-- 1 root root    22496 2024-05-24 04:59 NotoSerifGeorgian-Regular.ttf
+-rw-r--r-- 1 root root    63944 2024-05-24 04:59 NotoSerifGujarati-Bold.ttf
+-rw-r--r-- 1 root root    65156 2024-05-24 04:59 NotoSerifGujarati-Regular.ttf
+-rw-r--r-- 1 root root    29564 2024-05-24 04:59 NotoSerifGurmukhi-Bold.otf
+-rw-r--r-- 1 root root    27584 2024-05-24 04:59 NotoSerifGurmukhi-Regular.otf
+-rw-r--r-- 1 root root    17208 2024-05-24 04:59 NotoSerifHebrew-Bold.ttf
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 NotoSerifHebrew-Regular.ttf
+-rw-r--r-- 1 root root    90792 2024-05-24 04:59 NotoSerifKannada-Bold.ttf
+-rw-r--r-- 1 root root    92644 2024-05-24 04:59 NotoSerifKannada-Regular.ttf
+-rw-r--r-- 1 root root    48076 2024-05-24 04:59 NotoSerifKhmer-Bold.otf
+-rw-r--r-- 1 root root    40688 2024-05-24 04:59 NotoSerifKhmer-Regular.otf
+-rw-r--r-- 1 root root    30164 2024-05-24 04:59 NotoSerifLao-Bold.ttf
+-rw-r--r-- 1 root root    30632 2024-05-24 04:59 NotoSerifLao-Regular.ttf
+-rw-r--r-- 1 root root    49964 2024-05-24 04:59 NotoSerifMalayalam-Bold.ttf
+-rw-r--r-- 1 root root    49636 2024-05-24 04:59 NotoSerifMalayalam-Regular.ttf
+-rw-r--r-- 1 root root   136260 2024-05-24 04:59 NotoSerifMyanmar-Bold.otf
+-rw-r--r-- 1 root root   137544 2024-05-24 04:59 NotoSerifMyanmar-Regular.otf
+-rw-r--r-- 1 root root    85456 2024-05-24 04:59 NotoSerifSinhala-Bold.otf
+-rw-r--r-- 1 root root    74676 2024-05-24 04:59 NotoSerifSinhala-Regular.otf
+-rw-r--r-- 1 root root    33588 2024-05-24 04:59 NotoSerifTamil-Bold.ttf
+-rw-r--r-- 1 root root    33480 2024-05-24 04:59 NotoSerifTamil-Regular.ttf
+-rw-r--r-- 1 root root   150100 2024-05-24 04:59 NotoSerifTelugu-Bold.ttf
+-rw-r--r-- 1 root root   151200 2024-05-24 04:59 NotoSerifTelugu-Regular.ttf
+-rw-r--r-- 1 root root    18648 2024-05-24 04:59 NotoSerifThai-Bold.ttf
+-rw-r--r-- 1 root root    19300 2024-05-24 04:59 NotoSerifThai-Regular.ttf
+-rw-r--r-- 1 root root   306428 2024-05-24 04:59 Roboto-Black.ttf
+-rw-r--r-- 1 root root   330448 2024-05-24 04:59 Roboto-BlackItalic.ttf
+-rw-r--r-- 1 root root   306940 2024-05-24 04:59 Roboto-Bold.ttf
+-rw-r--r-- 1 root root   332160 2024-05-24 04:59 Roboto-BoldItalic.ttf
+-rw-r--r-- 1 root root   328640 2024-05-24 04:59 Roboto-Italic.ttf
+-rw-r--r-- 1 root root   307192 2024-05-24 04:59 Roboto-Light.ttf
+-rw-r--r-- 1 root root   332172 2024-05-24 04:59 Roboto-LightItalic.ttf
+-rw-r--r-- 1 root root   306536 2024-05-24 04:59 Roboto-Medium.ttf
+-rw-r--r-- 1 root root   330796 2024-05-24 04:59 Roboto-MediumItalic.ttf
+-rw-r--r-- 1 root root   305608 2024-05-24 04:59 Roboto-Regular.ttf
+-rw-r--r-- 1 root root   307664 2024-05-24 04:59 Roboto-Thin.ttf
+-rw-r--r-- 1 root root   329700 2024-05-24 04:59 Roboto-ThinItalic.ttf
+-rw-r--r-- 1 root root   303944 2024-05-24 04:59 RobotoCondensed-Bold.ttf
+-rw-r--r-- 1 root root   330504 2024-05-24 04:59 RobotoCondensed-BoldItalic.ttf
+-rw-r--r-- 1 root root   329372 2024-05-24 04:59 RobotoCondensed-Italic.ttf
+-rw-r--r-- 1 root root   302300 2024-05-24 04:59 RobotoCondensed-Light.ttf
+-rw-r--r-- 1 root root   332504 2024-05-24 04:59 RobotoCondensed-LightItalic.ttf
+-rw-r--r-- 1 root root   303604 2024-05-24 04:59 RobotoCondensed-Medium.ttf
+-rw-r--r-- 1 root root   330348 2024-05-24 04:59 RobotoCondensed-MediumItalic.ttf
+-rw-r--r-- 1 root root   300664 2024-05-24 04:59 RobotoCondensed-Regular.ttf
+
+/system/framework:
+total 69112
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 am.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 android.hidl.base-V1.0-java.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 android.hidl.manager-V1.0-java.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 android.test.base.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 android.test.mock.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 android.test.runner.jar
+-rw-r--r-- 1 root root    17706 2024-05-24 04:59 apache-xml.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 appwidget.jar
+drwxr-xr-x 2 root root     4096 2024-05-24 04:59 arm
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 bmgr.jar
+-rw-r--r-- 1 root root    27252 2024-05-24 04:59 boot-android.hidl.base-V1.0-java.vdex
+-rw-r--r-- 1 root root    44228 2024-05-24 04:59 boot-android.hidl.manager-V1.0-java.vdex
+-rw-r--r-- 1 root root    32476 2024-05-24 04:59 boot-android.test.base.vdex
+-rw-r--r-- 1 root root  1187464 2024-05-24 04:59 boot-apache-xml.vdex
+-rw-r--r-- 1 root root  1315572 2024-05-24 04:59 boot-bouncycastle.vdex
+-rw-r--r-- 1 root root   396764 2024-05-24 04:59 boot-conscrypt.vdex
+-rw-r--r-- 1 root root  3111664 2024-05-24 04:59 boot-core-libart.vdex
+-rw-r--r-- 1 root root   959728 2024-05-24 04:59 boot-ext.vdex
+-rw-r--r-- 1 root root     1160 2024-05-24 04:59 boot-framework-oahl-backward-compatibility.vdex
+-rw-r--r-- 1 root root 20650388 2024-05-24 04:59 boot-framework.vdex
+-rw-r--r-- 1 root root   133756 2024-05-24 04:59 boot-ims-common.vdex
+-rw-r--r-- 1 root root   387660 2024-05-24 04:59 boot-okhttp.vdex
+-rw-r--r-- 1 root root  2955428 2024-05-24 04:59 boot-telephony-common.vdex
+-rw-r--r-- 1 root root   149716 2024-05-24 04:59 boot-voip-common.vdex
+-rw-r--r-- 1 root root  4709328 2024-05-24 04:59 boot.vdex
+-rw-r--r-- 1 root root      185 2024-05-24 04:59 bouncycastle.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 bu.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 com.android.future.usb.accessory.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 com.android.location.provider.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 com.android.media.remotedisplay.jar
+-rw-r--r-- 1 root root     2664 2024-05-24 04:59 com.android.media.tv.remoteprovider.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 com.android.mediadrm.signer.jar
+-rw-r--r-- 1 root root    54424 2024-05-24 04:59 com.sdmc.coress.jar
+-rw-r--r-- 1 root root      185 2024-05-24 04:59 conscrypt.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 content.jar
+-rw-r--r-- 1 root root    18667 2024-05-24 04:59 core-libart.jar
+-rw-r--r-- 1 root root   126391 2024-05-24 04:59 core-oj.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 dpm.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 ethernet-service.jar
+-rw-r--r-- 1 root root  1958901 2024-05-24 04:59 ext.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 framework-oahl-backward-compatibility.jar
+-rw-r--r-- 1 root root 32311646 2024-05-24 04:59 framework-res.apk
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 framework.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 hid.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 ims-common.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 input.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 javax.obex.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 locksettings.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 media_cmd.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 monkey.jar
+drwxr-xr-x 3 root root     4096 2024-05-24 04:59 oat
+-rw-r--r-- 1 root root      185 2024-05-24 04:59 okhttp.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 org.apache.http.legacy.boot.jar
+-rw-r--r-- 1 root root     1369 2024-05-24 04:59 org.apache.http.legacy.boot.jar.prof
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 requestsync.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 services.jar
+-rw-r--r-- 1 root root     2872 2024-05-24 04:59 services.jar.prof
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 sm.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 svc.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 telecom.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 telephony-common.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 uiautomator.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 vendor.amlogic.hardware.droidvold-V1.0-java.jar
+-rw-r--r-- 1 root root      183 2024-05-24 04:59 voip-common.jar
+-rw-r--r-- 1 root root      200 2024-05-24 04:59 wifi-service.jar
+-rw-r--r-- 1 root root     1138 2024-05-24 04:59 wifi-service.jar.prof
+
+/system/framework/arm:
+total 37436
+-rw-r--r-- 1 root root    16384 2024-05-24 04:59 boot-android.hidl.base-V1.0-java.art
+-rw-r--r-- 1 root root      532 2024-05-24 04:59 boot-android.hidl.base-V1.0-java.art.rel
+-rw-r--r-- 1 root root    25424 2024-05-24 04:59 boot-android.hidl.base-V1.0-java.oat
+lrw-r--r-- 1 root root       55 2024-05-24 04:59 boot-android.hidl.base-V1.0-java.vdex -> /system/framework/boot-android.hidl.base-V1.0-java.vdex
+-rw-r--r-- 1 root root    28672 2024-05-24 04:59 boot-android.hidl.manager-V1.0-java.art
+-rw-r--r-- 1 root root     1110 2024-05-24 04:59 boot-android.hidl.manager-V1.0-java.art.rel
+-rw-r--r-- 1 root root    25908 2024-05-24 04:59 boot-android.hidl.manager-V1.0-java.oat
+lrw-r--r-- 1 root root       58 2024-05-24 04:59 boot-android.hidl.manager-V1.0-java.vdex -> /system/framework/boot-android.hidl.manager-V1.0-java.vdex
+-rw-r--r-- 1 root root    24576 2024-05-24 04:59 boot-android.test.base.art
+-rw-r--r-- 1 root root      631 2024-05-24 04:59 boot-android.test.base.art.rel
+-rw-r--r-- 1 root root    25624 2024-05-24 04:59 boot-android.test.base.oat
+lrw-r--r-- 1 root root       45 2024-05-24 04:59 boot-android.test.base.vdex -> /system/framework/boot-android.test.base.vdex
+-rw-r--r-- 1 root root   380928 2024-05-24 04:59 boot-apache-xml.art
+-rw-r--r-- 1 root root    17750 2024-05-24 04:59 boot-apache-xml.art.rel
+-rw-r--r-- 1 root root   149160 2024-05-24 04:59 boot-apache-xml.oat
+lrw-r--r-- 1 root root       38 2024-05-24 04:59 boot-apache-xml.vdex -> /system/framework/boot-apache-xml.vdex
+-rw-r--r-- 1 root root   385024 2024-05-24 04:59 boot-bouncycastle.art
+-rw-r--r-- 1 root root    25516 2024-05-24 04:59 boot-bouncycastle.art.rel
+-rw-r--r-- 1 root root   321228 2024-05-24 04:59 boot-bouncycastle.oat
+lrw-r--r-- 1 root root       40 2024-05-24 04:59 boot-bouncycastle.vdex -> /system/framework/boot-bouncycastle.vdex
+-rw-r--r-- 1 root root   217088 2024-05-24 04:59 boot-conscrypt.art
+-rw-r--r-- 1 root root    16649 2024-05-24 04:59 boot-conscrypt.art.rel
+-rw-r--r-- 1 root root   266044 2024-05-24 04:59 boot-conscrypt.oat
+lrw-r--r-- 1 root root       37 2024-05-24 04:59 boot-conscrypt.vdex -> /system/framework/boot-conscrypt.vdex
+-rw-r--r-- 1 root root  1097728 2024-05-24 04:59 boot-core-libart.art
+-rw-r--r-- 1 root root    88144 2024-05-24 04:59 boot-core-libart.art.rel
+-rw-r--r-- 1 root root  1638720 2024-05-24 04:59 boot-core-libart.oat
+lrw-r--r-- 1 root root       39 2024-05-24 04:59 boot-core-libart.vdex -> /system/framework/boot-core-libart.vdex
+-rw-r--r-- 1 root root   290816 2024-05-24 04:59 boot-ext.art
+-rw-r--r-- 1 root root    16165 2024-05-24 04:59 boot-ext.art.rel
+-rw-r--r-- 1 root root   158396 2024-05-24 04:59 boot-ext.oat
+lrw-r--r-- 1 root root       31 2024-05-24 04:59 boot-ext.vdex -> /system/framework/boot-ext.vdex
+-rw-r--r-- 1 root root    12288 2024-05-24 04:59 boot-framework-oahl-backward-compatibility.art
+-rw-r--r-- 1 root root       99 2024-05-24 04:59 boot-framework-oahl-backward-compatibility.art.rel
+-rw-r--r-- 1 root root    25644 2024-05-24 04:59 boot-framework-oahl-backward-compatibility.oat
+lrw-r--r-- 1 root root       65 2024-05-24 04:59 boot-framework-oahl-backward-compatibility.vdex -> /system/framework/boot-framework-oahl-backward-compatibility.vdex
+-rw-r--r-- 1 root root  8863744 2024-05-24 04:59 boot-framework.art
+-rw-r--r-- 1 root root   808667 2024-05-24 04:59 boot-framework.art.rel
+-rw-r--r-- 1 root root 13138184 2024-05-24 04:59 boot-framework.oat
+lrw-r--r-- 1 root root       37 2024-05-24 04:59 boot-framework.vdex -> /system/framework/boot-framework.vdex
+-rw-r--r-- 1 root root    98304 2024-05-24 04:59 boot-ims-common.art
+-rw-r--r-- 1 root root     6832 2024-05-24 04:59 boot-ims-common.art.rel
+-rw-r--r-- 1 root root    98944 2024-05-24 04:59 boot-ims-common.oat
+lrw-r--r-- 1 root root       38 2024-05-24 04:59 boot-ims-common.vdex -> /system/framework/boot-ims-common.vdex
+-rw-r--r-- 1 root root   200704 2024-05-24 04:59 boot-okhttp.art
+-rw-r--r-- 1 root root    16259 2024-05-24 04:59 boot-okhttp.art.rel
+-rw-r--r-- 1 root root   344008 2024-05-24 04:59 boot-okhttp.oat
+lrw-r--r-- 1 root root       34 2024-05-24 04:59 boot-okhttp.vdex -> /system/framework/boot-okhttp.vdex
+-rw-r--r-- 1 root root  1007616 2024-05-24 04:59 boot-telephony-common.art
+-rw-r--r-- 1 root root    78509 2024-05-24 04:59 boot-telephony-common.art.rel
+-rw-r--r-- 1 root root  1768856 2024-05-24 04:59 boot-telephony-common.oat
+lrw-r--r-- 1 root root       44 2024-05-24 04:59 boot-telephony-common.vdex -> /system/framework/boot-telephony-common.vdex
+-rw-r--r-- 1 root root    57344 2024-05-24 04:59 boot-voip-common.art
+-rw-r--r-- 1 root root     2333 2024-05-24 04:59 boot-voip-common.art.rel
+-rw-r--r-- 1 root root    26084 2024-05-24 04:59 boot-voip-common.oat
+lrw-r--r-- 1 root root       39 2024-05-24 04:59 boot-voip-common.vdex -> /system/framework/boot-voip-common.vdex
+-rw-r--r-- 1 root root  2359296 2024-05-24 04:59 boot.art
+-rw-r--r-- 1 root root   221000 2024-05-24 04:59 boot.art.rel
+-rw-r--r-- 1 root root  4004296 2024-05-24 04:59 boot.oat
+lrw-r--r-- 1 root root       27 2024-05-24 04:59 boot.vdex -> /system/framework/boot.vdex
+
+/system/framework/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/framework/oat/arm:
+total 39508
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 am.odex
+-rw-r--r-- 1 root root    20604 2024-05-24 04:59 am.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 android.test.mock.odex
+-rw-r--r-- 1 root root    43648 2024-05-24 04:59 android.test.mock.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 android.test.runner.odex
+-rw-r--r-- 1 root root   106224 2024-05-24 04:59 android.test.runner.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 appwidget.odex
+-rw-r--r-- 1 root root     5544 2024-05-24 04:59 appwidget.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 bmgr.odex
+-rw-r--r-- 1 root root    24660 2024-05-24 04:59 bmgr.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 bu.odex
+-rw-r--r-- 1 root root     6356 2024-05-24 04:59 bu.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 com.android.future.usb.accessory.odex
+-rw-r--r-- 1 root root     5244 2024-05-24 04:59 com.android.future.usb.accessory.vdex
+-rw-r--r-- 1 root root    35184 2024-05-24 04:59 com.android.location.provider.odex
+-rw-r--r-- 1 root root    17684 2024-05-24 04:59 com.android.location.provider.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 com.android.media.remotedisplay.odex
+-rw-r--r-- 1 root root     9020 2024-05-24 04:59 com.android.media.remotedisplay.vdex
+-rw-r--r-- 1 root root    17116 2024-05-24 04:59 com.android.mediadrm.signer.odex
+-rw-r--r-- 1 root root     2664 2024-05-24 04:59 com.android.mediadrm.signer.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 content.odex
+-rw-r--r-- 1 root root    19552 2024-05-24 04:59 content.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 dpm.odex
+-rw-r--r-- 1 root root     8396 2024-05-24 04:59 dpm.vdex
+-rw-r--r-- 1 root root    73788 2024-05-24 04:59 ethernet-service.odex
+-rw-r--r-- 1 root root    34632 2024-05-24 04:59 ethernet-service.vdex
+-rw-r--r-- 1 root root    21576 2024-05-24 04:59 hid.odex
+-rw-r--r-- 1 root root    15108 2024-05-24 04:59 hid.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 input.odex
+-rw-r--r-- 1 root root     9764 2024-05-24 04:59 input.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 javax.obex.odex
+-rw-r--r-- 1 root root    56392 2024-05-24 04:59 javax.obex.vdex
+-rw-r--r-- 1 root root    17116 2024-05-24 04:59 locksettings.odex
+-rw-r--r-- 1 root root     3532 2024-05-24 04:59 locksettings.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 media_cmd.odex
+-rw-r--r-- 1 root root    15772 2024-05-24 04:59 media_cmd.vdex
+-rw-r--r-- 1 root root    21216 2024-05-24 04:59 monkey.odex
+-rw-r--r-- 1 root root   118036 2024-05-24 04:59 monkey.vdex
+-rw-r--r-- 1 root root   344572 2024-05-24 04:59 org.apache.http.legacy.boot.odex
+-rw-r--r-- 1 root root   477384 2024-05-24 04:59 org.apache.http.legacy.boot.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 requestsync.odex
+-rw-r--r-- 1 root root    12668 2024-05-24 04:59 requestsync.vdex
+-rw-r--r-- 1 root root   913408 2024-05-24 04:59 services.art
+-rw-r--r-- 1 root root 21056304 2024-05-24 04:59 services.odex
+-rw-r--r-- 1 root root  9717748 2024-05-24 04:59 services.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 sm.odex
+-rw-r--r-- 1 root root     9796 2024-05-24 04:59 sm.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 svc.odex
+-rw-r--r-- 1 root root    10596 2024-05-24 04:59 svc.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 telecom.odex
+-rw-r--r-- 1 root root     8420 2024-05-24 04:59 telecom.vdex
+-rw-r--r-- 1 root root    25312 2024-05-24 04:59 uiautomator.odex
+-rw-r--r-- 1 root root   356776 2024-05-24 04:59 uiautomator.vdex
+-rw-r--r-- 1 root root    17120 2024-05-24 04:59 vendor.amlogic.hardware.droidvold-V1.0-java.odex
+-rw-r--r-- 1 root root    40792 2024-05-24 04:59 vendor.amlogic.hardware.droidvold-V1.0-java.vdex
+-rw-r--r-- 1 root root  4120892 2024-05-24 04:59 wifi-service.odex
+-rw-r--r-- 1 root root  2191456 2024-05-24 04:59 wifi-service.vdex
+
+/system/lib:
+total 133844
+-rw-r--r-- 1 root root   135576 2024-05-24 04:59 android.frameworks.displayservice@1.0.so
+-rw-r--r-- 1 root root    71512 2024-05-24 04:59 android.frameworks.schedulerservice@1.0.so
+-rw-r--r-- 1 root root   170808 2024-05-24 04:59 android.frameworks.sensorservice@1.0.so
+-rw-r--r-- 1 root root   102100 2024-05-24 04:59 android.frameworks.vr.composer@1.0.so
+-rw-r--r-- 1 root root    20236 2024-05-24 04:59 android.hardware.audio.common-util.so
+-rw-r--r-- 1 root root    20056 2024-05-24 04:59 android.hardware.audio.common@2.0-util.so
+-rw-r--r-- 1 root root    15864 2024-05-24 04:59 android.hardware.audio.common@2.0.so
+-rw-r--r-- 1 root root    20056 2024-05-24 04:59 android.hardware.audio.common@4.0-util.so
+-rw-r--r-- 1 root root    15864 2024-05-24 04:59 android.hardware.audio.common@4.0.so
+-rw-r--r-- 1 root root   897692 2024-05-24 04:59 android.hardware.audio.effect@2.0.so
+-rw-r--r-- 1 root root   893456 2024-05-24 04:59 android.hardware.audio.effect@4.0.so
+-rw-r--r-- 1 root root   448744 2024-05-24 04:59 android.hardware.audio@2.0.so
+-rw-r--r-- 1 root root   482900 2024-05-24 04:59 android.hardware.audio@4.0.so
+-rw-r--r-- 1 root root   106192 2024-05-24 04:59 android.hardware.bluetooth.a2dp@1.0.so
+-rw-r--r-- 1 root root   105716 2024-05-24 04:59 android.hardware.bluetooth@1.0.so
+-rw-r--r-- 1 root root   192140 2024-05-24 04:59 android.hardware.broadcastradio@1.0.so
+-rw-r--r-- 1 root root   222404 2024-05-24 04:59 android.hardware.broadcastradio@1.1.so
+-rw-r--r-- 1 root root    15892 2024-05-24 04:59 android.hardware.camera.common@1.0.so
+-rw-r--r-- 1 root root   215644 2024-05-24 04:59 android.hardware.camera.device@1.0.so
+-rw-r--r-- 1 root root   161900 2024-05-24 04:59 android.hardware.camera.device@3.2.so
+-rw-r--r-- 1 root root    84796 2024-05-24 04:59 android.hardware.camera.device@3.3.so
+-rw-r--r-- 1 root root   127456 2024-05-24 04:59 android.hardware.camera.device@3.4.so
+-rw-r--r-- 1 root root   118980 2024-05-24 04:59 android.hardware.camera.provider@2.4.so
+-rw-r--r-- 1 root root    80116 2024-05-24 04:59 android.hardware.cas.native@1.0.so
+-rw-r--r-- 1 root root   174084 2024-05-24 04:59 android.hardware.cas@1.0.so
+-rw-r--r-- 1 root root    15976 2024-05-24 04:59 android.hardware.configstore-utils.so
+-rw-r--r-- 1 root root   101820 2024-05-24 04:59 android.hardware.configstore@1.0.so
+-rw-r--r-- 1 root root    93256 2024-05-24 04:59 android.hardware.configstore@1.1.so
+-rw-r--r-- 1 root root   101520 2024-05-24 04:59 android.hardware.confirmationui@1.0.so
+-rw-r--r-- 1 root root   118484 2024-05-24 04:59 android.hardware.contexthub@1.0.so
+-rw-r--r-- 1 root root   273412 2024-05-24 04:59 android.hardware.drm@1.0.so
+-rw-r--r-- 1 root root   192492 2024-05-24 04:59 android.hardware.drm@1.1.so
+-rw-r--r-- 1 root root    67332 2024-05-24 04:59 android.hardware.dumpstate@1.0.so
+-rw-r--r-- 1 root root    80300 2024-05-24 04:59 android.hardware.gatekeeper@1.0.so
+-rw-r--r-- 1 root root   674900 2024-05-24 04:59 android.hardware.gnss@1.0.so
+-rw-r--r-- 1 root root   232820 2024-05-24 04:59 android.hardware.gnss@1.1.so
+-rw-r--r-- 1 root root    71868 2024-05-24 04:59 android.hardware.graphics.allocator@2.0.so
+-rw-r--r-- 1 root root   161688 2024-05-24 04:59 android.hardware.graphics.bufferqueue@1.0.so
+-rw-r--r-- 1 root root    15844 2024-05-24 04:59 android.hardware.graphics.common@1.0.so
+-rw-r--r-- 1 root root    15836 2024-05-24 04:59 android.hardware.graphics.common@1.1.so
+-rw-r--r-- 1 root root   196384 2024-05-24 04:59 android.hardware.graphics.composer@2.1.so
+-rw-r--r-- 1 root root   170856 2024-05-24 04:59 android.hardware.graphics.composer@2.2.so
+-rw-r--r-- 1 root root    80544 2024-05-24 04:59 android.hardware.graphics.mapper@2.0.so
+-rw-r--r-- 1 root root    84852 2024-05-24 04:59 android.hardware.graphics.mapper@2.1.so
+-rw-r--r-- 1 root root    76124 2024-05-24 04:59 android.hardware.health@1.0.so
+-rw-r--r-- 1 root root   127828 2024-05-24 04:59 android.hardware.health@2.0.so
+-rw-r--r-- 1 root root    71692 2024-05-24 04:59 android.hardware.ir@1.0.so
+-rw-r--r-- 1 root root   114772 2024-05-24 04:59 android.hardware.keymaster@3.0.so
+-rw-r--r-- 1 root root   131948 2024-05-24 04:59 android.hardware.keymaster@4.0.so
+-rw-r--r-- 1 root root    67536 2024-05-24 04:59 android.hardware.light@2.0.so
+-rw-r--r-- 1 root root   298888 2024-05-24 04:59 android.hardware.media.omx@1.0.so
+-rw-r--r-- 1 root root    15868 2024-05-24 04:59 android.hardware.media@1.0.so
+-rw-r--r-- 1 root root    67568 2024-05-24 04:59 android.hardware.memtrack@1.0.so
+-rw-r--r-- 1 root root   161772 2024-05-24 04:59 android.hardware.neuralnetworks@1.0.so
+-rw-r--r-- 1 root root    88760 2024-05-24 04:59 android.hardware.neuralnetworks@1.1.so
+-rw-r--r-- 1 root root    75900 2024-05-24 04:59 android.hardware.power@1.0.so
+-rw-r--r-- 1 root root    80284 2024-05-24 04:59 android.hardware.power@1.1.so
+-rw-r--r-- 1 root root    80296 2024-05-24 04:59 android.hardware.power@1.2.so
+-rw-r--r-- 1 root root    88620 2024-05-24 04:59 android.hardware.power@1.3.so
+-rw-r--r-- 1 root root   248936 2024-05-24 04:59 android.hardware.renderscript@1.0.so
+-rw-r--r-- 1 root root    93024 2024-05-24 04:59 android.hardware.sensors@1.0.so
+-rw-r--r-- 1 root root   122848 2024-05-24 04:59 android.hardware.soundtrigger@2.0.so
+-rw-r--r-- 1 root root   135344 2024-05-24 04:59 android.hardware.soundtrigger@2.1.so
+-rw-r--r-- 1 root root    71628 2024-05-24 04:59 android.hardware.tetheroffload.config@1.0.so
+-rw-r--r-- 1 root root    76080 2024-05-24 04:59 android.hardware.thermal@1.0.so
+-rw-r--r-- 1 root root   101896 2024-05-24 04:59 android.hardware.thermal@1.1.so
+-rw-r--r-- 1 root root   118852 2024-05-24 04:59 android.hardware.tv.cec@1.0.so
+-rw-r--r-- 1 root root   101936 2024-05-24 04:59 android.hardware.tv.input@1.0.so
+-rw-r--r-- 1 root root   101840 2024-05-24 04:59 android.hardware.usb.gadget@1.0.so
+-rw-r--r-- 1 root root    75908 2024-05-24 04:59 android.hardware.vibrator@1.0.so
+-rw-r--r-- 1 root root    76064 2024-05-24 04:59 android.hardware.vibrator@1.1.so
+-rw-r--r-- 1 root root    84400 2024-05-24 04:59 android.hardware.vibrator@1.2.so
+-rw-r--r-- 1 root root    67332 2024-05-24 04:59 android.hardware.vr@1.0.so
+-rw-r--r-- 1 root root   110732 2024-05-24 04:59 android.hardware.wifi.offload@1.0.so
+-rw-r--r-- 1 root root    71868 2024-05-24 04:59 android.hidl.allocator@1.0.so
+-rw-r--r-- 1 root root    67520 2024-05-24 04:59 android.hidl.memory.token@1.0.so
+-rw-r--r-- 1 root root   101540 2024-05-24 04:59 android.hidl.memory@1.0.so
+-rw-r--r-- 1 root root    20436 2024-05-24 04:59 android.hidl.token@1.0-utils.so
+-rw-r--r-- 1 root root    75820 2024-05-24 04:59 android.hidl.token@1.0.so
+-rw-r--r-- 1 root root    71680 2024-05-24 04:59 android.system.net.netd@1.0.so
+-rw-r--r-- 1 root root    84176 2024-05-24 04:59 android.system.net.netd@1.1.so
+-rw-r--r-- 1 root root    76108 2024-05-24 04:59 android.system.wifi.keystore@1.0.so
+drwxr-xr-x 2 root root     4096 2024-05-24 04:59 extractors
+drwxr-xr-x 2 root root     4096 2024-05-24 04:59 hw
+-rw-r--r-- 1 root root     5408 2024-05-24 04:59 ld-android.so
+-rw-r--r-- 1 root root   136172 2024-05-24 04:59 libEGL.so
+-rw-r--r-- 1 root root    20164 2024-05-24 04:59 libETC1.so
+-rw-r--r-- 1 root root   258900 2024-05-24 04:59 libFFTEm.so
+-rw-r--r-- 1 root root    36812 2024-05-24 04:59 libGLESv1_CM.so
+-rw-r--r-- 1 root root    78484 2024-05-24 04:59 libGLESv2.so
+-rw-r--r-- 1 root root    78484 2024-05-24 04:59 libGLESv3.so
+-rw-r--r-- 1 root root 13039604 2024-05-24 04:59 libLLVM_android.so
+-rw-r--r-- 1 root root    20008 2024-05-24 04:59 libOpenMAXAL.so
+-rw-r--r-- 1 root root    20000 2024-05-24 04:59 libOpenSLES.so
+-rw-r--r-- 1 root root    60480 2024-05-24 04:59 libRS.so
+-rw-r--r-- 1 root root    15916 2024-05-24 04:59 libRSCacheDir.so
+-rw-r--r-- 1 root root  1201076 2024-05-24 04:59 libRSCpuRef.so
+-rw-r--r-- 1 root root   166216 2024-05-24 04:59 libRSDriver.so
+-rw-r--r-- 1 root root   247272 2024-05-24 04:59 libRS_internal.so
+-rw-r--r-- 1 root root   243880 2024-05-24 04:59 libRScpp.so
+-rw-r--r-- 1 root root  1203272 2024-05-24 04:59 libWnnEngDic.so
+-rw-r--r-- 1 root root  1352156 2024-05-24 04:59 libWnnJpnDic.so
+-rw-r--r-- 1 root root   159964 2024-05-24 04:59 libaaudio.so
+-rw-r--r-- 1 root root   130464 2024-05-24 04:59 libaaudioservice.so
+-rw-r--r-- 1 root root    49152 2024-05-24 04:59 libadbconnection.so
+-rw-r--r-- 1 root root 12638168 2024-05-24 04:59 libamffmpeg.so
+-rw-r--r-- 1 root root   120256 2024-05-24 04:59 libamffmpegadapter.so
+-rw-r--r-- 1 root root    20124 2024-05-24 04:59 libammediaext.so
+-rw-r--r-- 1 root root   772556 2024-05-24 04:59 libamnuplayer.so
+-rw-r--r-- 1 root root   101032 2024-05-24 04:59 libandroid.so
+-rw-r--r-- 1 root root    15872 2024-05-24 04:59 libandroid_net.so
+-rw-r--r-- 1 root root  1528672 2024-05-24 04:59 libandroid_runtime.so
+-rw-r--r-- 1 root root   400736 2024-05-24 04:59 libandroid_servers.so
+-rw-r--r-- 1 root root   276000 2024-05-24 04:59 libandroidfw.so
+-rw-r--r-- 1 root root    45572 2024-05-24 04:59 libappfuse.so
+-rw-r--r-- 1 root root  1912720 2024-05-24 04:59 libart-compiler.so
+-rw-r--r-- 1 root root   206144 2024-05-24 04:59 libart-dexlayout.so
+-rw-r--r-- 1 root root    87652 2024-05-24 04:59 libart-disassembler.so
+-rw-r--r-- 1 root root  5986984 2024-05-24 04:59 libart.so
+-rw-r--r-- 1 root root    15872 2024-05-24 04:59 libasyncio.so
+-rw-r--r-- 1 root root   372956 2024-05-24 04:59 libaudioclient.so
+-rw-r--r-- 1 root root    33380 2024-05-24 04:59 libaudioeffect_jni.so
+-rw-r--r-- 1 root root   340288 2024-05-24 04:59 libaudioflinger.so
+-rw-r--r-- 1 root root    15880 2024-05-24 04:59 libaudiohal.so
+-rw-r--r-- 1 root root   136116 2024-05-24 04:59 libaudiohal@2.0.so
+-rw-r--r-- 1 root root   157536 2024-05-24 04:59 libaudiohal@4.0.so
+-rw-r--r-- 1 root root    24396 2024-05-24 04:59 libaudiohal_deathhandler.so
+-rw-r--r-- 1 root root    24536 2024-05-24 04:59 libaudiomanager.so
+-rw-r--r-- 1 root root   101284 2024-05-24 04:59 libaudiopolicyenginedefault.so
+-rw-r--r-- 1 root root    15864 2024-05-24 04:59 libaudiopolicymanager.so
+-rw-r--r-- 1 root root   313212 2024-05-24 04:59 libaudiopolicymanagerdefault.so
+-rw-r--r-- 1 root root    89020 2024-05-24 04:59 libaudiopolicyservice.so
+-rw-r--r-- 1 root root   260700 2024-05-24 04:59 libaudioprocessing.so
+-rw-r--r-- 1 root root    24444 2024-05-24 04:59 libaudiospdif.so
+-rw-r--r-- 1 root root    66616 2024-05-24 04:59 libaudioutils.so
+-rw-r--r-- 1 root root    32588 2024-05-24 04:59 libavenhancements.so
+-rw-r--r-- 1 root root    20088 2024-05-24 04:59 libavservices_minijail.so
+-rw-r--r-- 1 root root    87348 2024-05-24 04:59 libbacktrace.so
+-rw-r--r-- 1 root root    62988 2024-05-24 04:59 libbase.so
+-rw-r--r-- 1 root root   364472 2024-05-24 04:59 libbcc.so
+-rw-r--r-- 1 root root   928420 2024-05-24 04:59 libbcinfo.so
+-rw-r--r-- 1 root root   421956 2024-05-24 04:59 libbinder.so
+-rw-r--r-- 1 root root   852452 2024-05-24 04:59 libblas.so
+-rw-r--r-- 1 root root    41408 2024-05-24 04:59 libbluetooth-binder.so
+-rw-r--r-- 1 root root  3308140 2024-05-24 04:59 libbluetooth.so
+-rw-r--r-- 1 root root   270048 2024-05-24 04:59 libbluetooth_jni.so
+-rw-r--r-- 1 root root    57844 2024-05-24 04:59 libbootanimation.so
+-rw-r--r-- 1 root root    46480 2024-05-24 04:59 libbpf.so
+-rw-r--r-- 1 root root   649132 2024-05-24 04:59 libbrotli.so
+-rw-r--r-- 1 root root   101652 2024-05-24 04:59 libbufferhubqueue.so
+-rw-r--r-- 1 root root    88488 2024-05-24 04:59 libbz.so
+-rw-r--r-- 1 root root   636324 2024-05-24 04:59 libc++.so
+-rw-r--r-- 1 root root   832712 2024-05-24 04:59 libc.so
+-rw-r--r-- 1 root root   189972 2024-05-24 04:59 libc_malloc_debug.so
+-rw-r--r-- 1 root root    16016 2024-05-24 04:59 libc_malloc_hooks.so
+-rw-r--r-- 1 root root   109860 2024-05-24 04:59 libcamera2ndk.so
+-rw-r--r-- 1 root root   248388 2024-05-24 04:59 libcamera_client.so
+-rw-r--r-- 1 root root    43104 2024-05-24 04:59 libcamera_metadata.so
+-rw-r--r-- 1 root root  1046824 2024-05-24 04:59 libcameraservice.so
+-rw-r--r-- 1 root root    24484 2024-05-24 04:59 libcap.so
+-rw-r--r-- 1 root root  1040620 2024-05-24 04:59 libchrome.so
+-rw-r--r-- 1 root root  2112004 2024-05-24 04:59 libclang_rt.asan-arm-android.so
+-rw-r--r-- 1 root root   297820 2024-05-24 04:59 libclcore.bc
+-rw-r--r-- 1 root root   323452 2024-05-24 04:59 libclcore_debug.bc
+-rw-r--r-- 1 root root   941408 2024-05-24 04:59 libclcore_debug_g.bc
+-rw-r--r-- 1 root root  1067372 2024-05-24 04:59 libclcore_g.bc
+-rw-r--r-- 1 root root   301196 2024-05-24 04:59 libclcore_neon.bc
+-rw-r--r-- 1 root root    36276 2024-05-24 04:59 libcompiler_rt.so
+-rw-r--r-- 1 root root   840648 2024-05-24 04:59 libcrypto.so
+-rw-r--r-- 1 root root    15920 2024-05-24 04:59 libcrypto_utils.so
+-rw-r--r-- 1 root root    67468 2024-05-24 04:59 libcutils.so
+-rw-r--r-- 1 root root    28508 2024-05-24 04:59 libdebuggerd_client.so
+-rw-r--r-- 1 root root    15932 2024-05-24 04:59 libdefcontainer_jni.so
+-rw-r--r-- 1 root root   250732 2024-05-24 04:59 libdexfile.so
+-rw-r--r-- 1 root root    28496 2024-05-24 04:59 libdiskconfig.so
+-rw-r--r-- 1 root root    37064 2024-05-24 04:59 libdisplayservicehidl.so
+-rw-r--r-- 1 root root     5940 2024-05-24 04:59 libdl.so
+-rw-r--r-- 1 root root   630928 2024-05-24 04:59 libdng_sdk.so
+-rw-r--r-- 1 root root   109080 2024-05-24 04:59 libdrmframework.so
+-rw-r--r-- 1 root root    37608 2024-05-24 04:59 libdrmframework_jni.so
+-rw-r--r-- 1 root root    33352 2024-05-24 04:59 libdt_fd_forward.so
+-rw-r--r-- 1 root root    24524 2024-05-24 04:59 libdt_socket.so
+-rw-r--r-- 1 root root    45788 2024-05-24 04:59 libdumpstateaidl.so
+-rw-r--r-- 1 root root    36816 2024-05-24 04:59 libdumpstateutil.so
+-rw-r--r-- 1 root root    20216 2024-05-24 04:59 libdumputils.so
+-rw-r--r-- 1 root root    28396 2024-05-24 04:59 libeffectsconfig.so
+-rw-r--r-- 1 root root   292780 2024-05-24 04:59 libevent.so
+-rw-r--r-- 1 root root   186300 2024-05-24 04:59 libexif.so
+-rw-r--r-- 1 root root   112532 2024-05-24 04:59 libexpat.so
+-rw-r--r-- 1 root root    48220 2024-05-24 04:59 libext2_blkid.so
+-rw-r--r-- 1 root root    20140 2024-05-24 04:59 libext2_com_err.so
+-rw-r--r-- 1 root root    36788 2024-05-24 04:59 libext2_e2p.so
+-rw-r--r-- 1 root root    24180 2024-05-24 04:59 libext2_misc.so
+-rw-r--r-- 1 root root    54020 2024-05-24 04:59 libext2_quota.so
+-rw-r--r-- 1 root root    24340 2024-05-24 04:59 libext2_uuid.so
+-rw-r--r-- 1 root root   227368 2024-05-24 04:59 libext2fs.so
+-rw-r--r-- 1 root root    28532 2024-05-24 04:59 libext4_utils.so
+-rw-r--r-- 1 root root    28356 2024-05-24 04:59 libf2fs_sparseblock.so
+-rw-r--r-- 1 root root   146428 2024-05-24 04:59 libfilterfw.so
+-rw-r--r-- 1 root root    15932 2024-05-24 04:59 libfilterpack_imageproc.so
+-rw-r--r-- 1 root root    24348 2024-05-24 04:59 libfmq.so
+-rw-r--r-- 1 root root   603924 2024-05-24 04:59 libft2.so
+-rw-r--r-- 1 root root    28456 2024-05-24 04:59 libgatekeeper.so
+-rw-r--r-- 1 root root  3385988 2024-05-24 04:59 libgoogle_tagger_aah_jni.so
+-rw-r--r-- 1 root root    16020 2024-05-24 04:59 libgraphicsenv.so
+-rw-r--r-- 1 root root    15848 2024-05-24 04:59 libgtest_prod.so
+-rw-r--r-- 1 root root   478060 2024-05-24 04:59 libgui.so
+-rw-r--r-- 1 root root    15908 2024-05-24 04:59 libhardware.so
+-rw-r--r-- 1 root root    15956 2024-05-24 04:59 libhardware_legacy.so
+-rw-r--r-- 1 root root   379436 2024-05-24 04:59 libharfbuzz_ng.so
+-rw-r--r-- 1 root root    36960 2024-05-24 04:59 libheif.so
+-rw-r--r-- 1 root root    20296 2024-05-24 04:59 libhidcommand_jni.so
+-rw-r--r-- 1 root root   229200 2024-05-24 04:59 libhidl-gen-hash.so
+-rw-r--r-- 1 root root   291444 2024-05-24 04:59 libhidl-gen-utils.so
+-rw-r--r-- 1 root root    15860 2024-05-24 04:59 libhidlallocatorutils.so
+-rw-r--r-- 1 root root    58532 2024-05-24 04:59 libhidlbase.so
+-rw-r--r-- 1 root root    28732 2024-05-24 04:59 libhidlmemory.so
+-rw-r--r-- 1 root root   288704 2024-05-24 04:59 libhidltransport.so
+-rw-r--r-- 1 root root   131156 2024-05-24 04:59 libhwbinder.so
+-rw-r--r-- 1 root root  5911776 2024-05-24 04:59 libhwui.so
+-rw-r--r-- 1 root root  1789776 2024-05-24 04:59 libicui18n.so
+-rw-r--r-- 1 root root  1273140 2024-05-24 04:59 libicuuc.so
+-rw-r--r-- 1 root root    67252 2024-05-24 04:59 libimg_utils.so
+-rw-r--r-- 1 root root    83784 2024-05-24 04:59 libincident.so
+-rw-r--r-- 1 root root   154912 2024-05-24 04:59 libinput.so
+-rw-r--r-- 1 root root   321208 2024-05-24 04:59 libinputflinger.so
+-rw-r--r-- 1 root root    62452 2024-05-24 04:59 libinputservice.so
+-rw-r--r-- 1 root root    20052 2024-05-24 04:59 libion.so
+-rw-r--r-- 1 root root    90356 2024-05-24 04:59 libiprouteutil.so
+-rw-r--r-- 1 root root   226716 2024-05-24 04:59 libjavacore.so
+-rw-r--r-- 1 root root   224048 2024-05-24 04:59 libjavacrypto.so
+-rw-r--r-- 1 root root   226844 2024-05-24 04:59 libjdwp.so
+-rw-r--r-- 1 root root    15180 2024-05-24 04:59 libjni_eglfence.so
+-rw-r--r-- 1 root root    48436 2024-05-24 04:59 libjni_filtershow_filters.so
+-rw-r--r-- 1 root root   449956 2024-05-24 04:59 libjni_jpegstream.so
+-rw-r--r-- 1 root root   288024 2024-05-24 04:59 libjni_jpegutil.so
+-rw-r--r-- 1 root root    20264 2024-05-24 04:59 libjni_pacprocessor.so
+-rw-r--r-- 1 root root    15120 2024-05-24 04:59 libjni_tinyplanet.so
+-rw-r--r-- 1 root root    15936 2024-05-24 04:59 libjnigraphics.so
+-rw-r--r-- 1 root root   307352 2024-05-24 04:59 libjpeg.so
+-rw-r--r-- 1 root root   131972 2024-05-24 04:59 libkeymaster4support.so
+-rw-r--r-- 1 root root    61940 2024-05-24 04:59 libkeymaster_messages.so
+-rw-r--r-- 1 root root   181084 2024-05-24 04:59 libkeymaster_portable.so
+-rw-r--r-- 1 root root    20452 2024-05-24 04:59 libkeystore-engine.so
+-rw-r--r-- 1 root root    66280 2024-05-24 04:59 libkeystore_aidl.so
+-rw-r--r-- 1 root root    58660 2024-05-24 04:59 libkeystore_binder.so
+-rw-r--r-- 1 root root    46356 2024-05-24 04:59 libkeystore_parcelables.so
+-rw-r--r-- 1 root root    15024 2024-05-24 04:59 libkeyutils.so
+-rw-r--r-- 1 root root   150052 2024-05-24 04:59 liblayers_proto.so
+-rw-r--r-- 1 root root    15928 2024-05-24 04:59 libldacBT_abr.so
+-rw-r--r-- 1 root root    57264 2024-05-24 04:59 libldacBT_enc.so
+-rw-r--r-- 1 root root    89020 2024-05-24 04:59 liblog.so
+-rw-r--r-- 1 root root    53288 2024-05-24 04:59 liblogcat.so
+-rw-r--r-- 1 root root    20060 2024-05-24 04:59 liblogwrap.so
+-rw-r--r-- 1 root root   194260 2024-05-24 04:59 liblshal.so
+-rw-r--r-- 1 root root    70064 2024-05-24 04:59 liblz4.so
+-rw-r--r-- 1 root root   120344 2024-05-24 04:59 liblzma.so
+-rw-r--r-- 1 root root   136680 2024-05-24 04:59 libm.so
+-rw-r--r-- 1 root root    36916 2024-05-24 04:59 libmdnssd.so
+-rw-r--r-- 1 root root   370156 2024-05-24 04:59 libmedia.so
+-rw-r--r-- 1 root root  1162568 2024-05-24 04:59 libmedia2_jni.so
+-rw-r--r-- 1 root root    86836 2024-05-24 04:59 libmedia_helper.so
+-rw-r--r-- 1 root root   351960 2024-05-24 04:59 libmedia_jni.so
+-rw-r--r-- 1 root root   183164 2024-05-24 04:59 libmedia_omx.so
+-rw-r--r-- 1 root root   158116 2024-05-24 04:59 libmediadrm.so
+-rw-r--r-- 1 root root   126696 2024-05-24 04:59 libmediadrmmetrics_lite.so
+-rw-r--r-- 1 root root    54308 2024-05-24 04:59 libmediaextractor.so
+-rw-r--r-- 1 root root    32892 2024-05-24 04:59 libmediaextractorservice.so
+-rw-r--r-- 1 root root    41352 2024-05-24 04:59 libmedialogservice.so
+-rw-r--r-- 1 root root    50336 2024-05-24 04:59 libmediametrics.so
+-rw-r--r-- 1 root root   105804 2024-05-24 04:59 libmediandk.so
+-rw-r--r-- 1 root root   649044 2024-05-24 04:59 libmediaplayerservice.so
+-rw-r--r-- 1 root root    49956 2024-05-24 04:59 libmediautils.so
+-rw-r--r-- 1 root root    20344 2024-05-24 04:59 libmemtrack.so
+-rw-r--r-- 1 root root   118260 2024-05-24 04:59 libmemunreachable.so
+-rw-r--r-- 1 root root    20108 2024-05-24 04:59 libmetricslogger.so
+-rw-r--r-- 1 root root    59260 2024-05-24 04:59 libmidi.so
+-rw-r--r-- 1 root root    94868 2024-05-24 04:59 libminijail.so
+-rw-r--r-- 1 root root   117752 2024-05-24 04:59 libminikin.so
+-rw-r--r-- 1 root root   141528 2024-05-24 04:59 libmtp.so
+-rw-r--r-- 1 root root    24248 2024-05-24 04:59 libnativebridge.so
+-rw-r--r-- 1 root root    32768 2024-05-24 04:59 libnativehelper.so
+-rw-r--r-- 1 root root    33272 2024-05-24 04:59 libnativeloader.so
+-rw-r--r-- 1 root root    24240 2024-05-24 04:59 libnativewindow.so
+-rw-r--r-- 1 root root    37220 2024-05-24 04:59 libnbaio.so
+-rw-r--r-- 1 root root    95600 2024-05-24 04:59 libnblog.so
+-rw-r--r-- 1 root root    20216 2024-05-24 04:59 libnetd_client.so
+-rw-r--r-- 1 root root    61876 2024-05-24 04:59 libnetdaidl.so
+-rw-r--r-- 1 root root    41884 2024-05-24 04:59 libnetdutils.so
+-rw-r--r-- 1 root root    28544 2024-05-24 04:59 libnetlink.so
+-rw-r--r-- 1 root root    32736 2024-05-24 04:59 libnetutils.so
+-rw-r--r-- 1 root root   764292 2024-05-24 04:59 libneuralnetworks.so
+-rw-r--r-- 1 root root    20096 2024-05-24 04:59 libnpt.so
+-rw-r--r-- 1 root root   174072 2024-05-24 04:59 libopenjdk.so
+-rw-r--r-- 1 root root    36908 2024-05-24 04:59 libopenjdkjvm.so
+-rw-r--r-- 1 root root   496176 2024-05-24 04:59 libopenjdkjvmti.so
+-rw-r--r-- 1 root root   285852 2024-05-24 04:59 libopus.so
+-rw-r--r-- 1 root root  7373488 2024-05-24 04:59 libpac.so
+-rw-r--r-- 1 root root    20588 2024-05-24 04:59 libpackagelistparser.so
+-rw-r--r-- 1 root root    24376 2024-05-24 04:59 libpagemap.so
+-rw-r--r-- 1 root root  1177196 2024-05-24 04:59 libparameter.so
+-rw-r--r-- 1 root root   257176 2024-05-24 04:59 libpcap.so
+-rw-r--r-- 1 root root   102816 2024-05-24 04:59 libpcre2.so
+-rw-r--r-- 1 root root    36996 2024-05-24 04:59 libpcrecpp.so
+-rw-r--r-- 1 root root  4877464 2024-05-24 04:59 libpdfium.so
+-rw-r--r-- 1 root root   306660 2024-05-24 04:59 libpdx_default_transport.so
+-rw-r--r-- 1 root root    79648 2024-05-24 04:59 libpiex.so
+-rw-r--r-- 1 root root   155472 2024-05-24 04:59 libpixelflinger.so
+-rw-r--r-- 1 root root   166628 2024-05-24 04:59 libpng.so
+-rw-r--r-- 1 root root    15888 2024-05-24 04:59 libpower.so
+-rw-r--r-- 1 root root    24604 2024-05-24 04:59 libpowermanager.so
+-rw-r--r-- 1 root root    15984 2024-05-24 04:59 libprintspooler_jni.so
+-rw-r--r-- 1 root root    32748 2024-05-24 04:59 libprocessgroup.so
+-rw-r--r-- 1 root root    20092 2024-05-24 04:59 libprocinfo.so
+-rw-r--r-- 1 root root  1402592 2024-05-24 04:59 libprotobuf-cpp-full.so
+-rw-r--r-- 1 root root   200772 2024-05-24 04:59 libprotobuf-cpp-lite.so
+-rw-r--r-- 1 root root    40936 2024-05-24 04:59 libprotoutil.so
+-rw-r--r-- 1 root root    20628 2024-05-24 04:59 libqtaguid.so
+-rw-r--r-- 1 root root    20096 2024-05-24 04:59 libradio_metadata.so
+-rw-r--r-- 1 root root    45568 2024-05-24 04:59 libremote-processor-no-networking.so
+-rw-r--r-- 1 root root    49908 2024-05-24 04:59 libresourcemanagerservice.so
+-rw-r--r-- 1 root root    59548 2024-05-24 04:59 librs_jni.so
+-rw-r--r-- 1 root root   166680 2024-05-24 04:59 librtp_jni.so
+-rw-r--r-- 1 root root    20196 2024-05-24 04:59 libschedulerservicehidl.so
+-rw-r--r-- 1 root root    15904 2024-05-24 04:59 libsdi2_audio_cb.so
+-rw-r--r-- 1 root root    80960 2024-05-24 04:59 libselinux.so
+-rw-r--r-- 1 root root    75392 2024-05-24 04:59 libsensor.so
+-rw-r--r-- 1 root root   153876 2024-05-24 04:59 libsensorservice.so
+-rw-r--r-- 1 root root    53780 2024-05-24 04:59 libsensorservicehidl.so
+-rw-r--r-- 1 root root   565760 2024-05-24 04:59 libsepol.so
+-rw-r--r-- 1 root root    45436 2024-05-24 04:59 libservices.so
+-rw-r--r-- 1 root root    20284 2024-05-24 04:59 libserviceutility.so
+-rw-r--r-- 1 root root    15892 2024-05-24 04:59 libsigchain.so
+-rw-r--r-- 1 root root   151872 2024-05-24 04:59 libsoftkeymasterdevice.so
+-rw-r--r-- 1 root root    24360 2024-05-24 04:59 libsonic.so
+-rw-r--r-- 1 root root   355188 2024-05-24 04:59 libsonivox.so
+-rw-r--r-- 1 root root    45892 2024-05-24 04:59 libsoundpool.so
+-rw-r--r-- 1 root root    54532 2024-05-24 04:59 libsoundtrigger.so
+-rw-r--r-- 1 root root   105004 2024-05-24 04:59 libsoundtriggerservice.so
+-rw-r--r-- 1 root root    33220 2024-05-24 04:59 libsparse.so
+-rw-r--r-- 1 root root    29848 2024-05-24 04:59 libspeexresampler.so
+-rw-r--r-- 1 root root   894192 2024-05-24 04:59 libsqlite.so
+-rw-r--r-- 1 root root   228292 2024-05-24 04:59 libssl.so
+-rw-r--r-- 1 root root   966956 2024-05-24 04:59 libstagefright.so
+-rw-r--r-- 1 root root    73888 2024-05-24 04:59 libstagefright_amrnb_common.so
+-rw-r--r-- 1 root root   104876 2024-05-24 04:59 libstagefright_bufferqueue_helper.so
+-rw-r--r-- 1 root root    28900 2024-05-24 04:59 libstagefright_codecbase.so
+-rw-r--r-- 1 root root    15868 2024-05-24 04:59 libstagefright_enc_common.so
+-rw-r--r-- 1 root root    99844 2024-05-24 04:59 libstagefright_flacdec.so
+-rw-r--r-- 1 root root   142920 2024-05-24 04:59 libstagefright_foundation.so
+-rw-r--r-- 1 root root    15944 2024-05-24 04:59 libstagefright_http_support.so
+-rw-r--r-- 1 root root   289600 2024-05-24 04:59 libstagefright_httplive.so
+-rw-r--r-- 1 root root   290888 2024-05-24 04:59 libstagefright_omx.so
+-rw-r--r-- 1 root root    28848 2024-05-24 04:59 libstagefright_omx_utils.so
+-rw-r--r-- 1 root root   649200 2024-05-24 04:59 libstagefright_soft_aacdec.so
+-rw-r--r-- 1 root root   465740 2024-05-24 04:59 libstagefright_soft_aacenc.so
+-rw-r--r-- 1 root root   134784 2024-05-24 04:59 libstagefright_soft_amrdec.so
+-rw-r--r-- 1 root root    95156 2024-05-24 04:59 libstagefright_soft_amrnbenc.so
+-rw-r--r-- 1 root root   150284 2024-05-24 04:59 libstagefright_soft_amrwbenc.so
+-rw-r--r-- 1 root root   343948 2024-05-24 04:59 libstagefright_soft_avcdec.so
+-rw-r--r-- 1 root root   316668 2024-05-24 04:59 libstagefright_soft_avcenc.so
+-rw-r--r-- 1 root root    33648 2024-05-24 04:59 libstagefright_soft_flacdec.so
+-rw-r--r-- 1 root root   130432 2024-05-24 04:59 libstagefright_soft_flacenc.so
+-rw-r--r-- 1 root root    29436 2024-05-24 04:59 libstagefright_soft_g711dec.so
+-rw-r--r-- 1 root root    38108 2024-05-24 04:59 libstagefright_soft_gsmdec.so
+-rw-r--r-- 1 root root   432092 2024-05-24 04:59 libstagefright_soft_hevcdec.so
+-rw-r--r-- 1 root root    84368 2024-05-24 04:59 libstagefright_soft_mp3dec.so
+-rw-r--r-- 1 root root   122832 2024-05-24 04:59 libstagefright_soft_mpeg2dec.so
+-rw-r--r-- 1 root root   128704 2024-05-24 04:59 libstagefright_soft_mpeg4dec.so
+-rw-r--r-- 1 root root   170364 2024-05-24 04:59 libstagefright_soft_mpeg4enc.so
+-rw-r--r-- 1 root root    38144 2024-05-24 04:59 libstagefright_soft_opusdec.so
+-rw-r--r-- 1 root root    24724 2024-05-24 04:59 libstagefright_soft_rawdec.so
+-rw-r--r-- 1 root root    33896 2024-05-24 04:59 libstagefright_soft_vorbisdec.so
+-rw-r--r-- 1 root root   522172 2024-05-24 04:59 libstagefright_soft_vpxdec.so
+-rw-r--r-- 1 root root  1742168 2024-05-24 04:59 libstagefright_soft_vpxenc.so
+-rw-r--r-- 1 root root    58196 2024-05-24 04:59 libstagefright_xmlparser.so
+-rw-r--r-- 1 root root    74248 2024-05-24 04:59 libstatslog.so
+-rw-r--r-- 1 root root    20016 2024-05-24 04:59 libstdc++.so
+-rw-r--r-- 1 root root  1053700 2024-05-24 04:59 libsurfaceflinger.so
+-rw-r--r-- 1 root root    15944 2024-05-24 04:59 libsurfaceflinger_ddmconnection.so
+-rw-r--r-- 1 root root    24368 2024-05-24 04:59 libsuspend.so
+-rw-r--r-- 1 root root    15928 2024-05-24 04:59 libsync.so
+-rw-r--r-- 1 root root    41116 2024-05-24 04:59 libsysutils.so
+-rw-r--r-- 1 root root   166256 2024-05-24 04:59 libtextclassifier.so
+-rw-r--r-- 1 root root    28280 2024-05-24 04:59 libtextclassifier_hash.so
+-rw-r--r-- 1 root root   760400 2024-05-24 04:59 libtflite.so
+-rw-r--r-- 1 root root    20204 2024-05-24 04:59 libthermalcallback.so
+-rw-r--r-- 1 root root    41332 2024-05-24 04:59 libthermalservice.so
+-rw-r--r-- 1 root root    66668 2024-05-24 04:59 libtimestats_proto.so
+-rw-r--r-- 1 root root    32928 2024-05-24 04:59 libtinyalsa.so
+-rw-r--r-- 1 root root    71148 2024-05-24 04:59 libtinyxml2.so
+-rw-r--r-- 1 root root    24400 2024-05-24 04:59 libtombstoned_client.so
+-rw-r--r-- 1 root root   489220 2024-05-24 04:59 libtraced_shared.so
+-rw-r--r-- 1 root root   122692 2024-05-24 04:59 libui.so
+-rw-r--r-- 1 root root    95676 2024-05-24 04:59 libunwind.so
+-rw-r--r-- 1 root root   250696 2024-05-24 04:59 libunwindstack.so
+-rw-r--r-- 1 root root    24388 2024-05-24 04:59 libusbhost.so
+-rw-r--r-- 1 root root    96908 2024-05-24 04:59 libutils.so
+-rw-r--r-- 1 root root    29116 2024-05-24 04:59 libutilscallstack.so
+-rw-r--r-- 1 root root   354180 2024-05-24 04:59 libvintf.so
+-rw-r--r-- 1 root root   836304 2024-05-24 04:59 libvixl-arm.so
+-rw-r--r-- 1 root root   692936 2024-05-24 04:59 libvixl-arm64.so
+-rw-r--r-- 1 root root    15868 2024-05-24 04:59 libvndksupport.so
+-rw-r--r-- 1 root root   133492 2024-05-24 04:59 libvorbisidec.so
+-rw-r--r-- 1 root root   127052 2024-05-24 04:59 libvulkan.so
+-rw-r--r-- 1 root root    20132 2024-05-24 04:59 libwebviewchromium_loader.so
+-rw-r--r-- 1 root root    20308 2024-05-24 04:59 libwebviewchromium_plat_support.so
+-rw-r--r-- 1 root root    15976 2024-05-24 04:59 libwifi-service.so
+-rw-r--r-- 1 root root    20168 2024-05-24 04:59 libwifi-system-iface.so
+-rw-r--r-- 1 root root    20232 2024-05-24 04:59 libwifi-system.so
+-rw-r--r-- 1 root root    24292 2024-05-24 04:59 libwifikeystorehal.so
+-rw-r--r-- 1 root root   206508 2024-05-24 04:59 libwilhelm.so
+-rw-r--r-- 1 root root    57864 2024-05-24 04:59 libwnndict.so
+-rw-r--r-- 1 root root   985552 2024-05-24 04:59 libxml2.so
+-rw-r--r-- 1 root root   106440 2024-05-24 04:59 libz.so
+-rw-r--r-- 1 root root    45512 2024-05-24 04:59 libziparchive.so
+-rw-r--r-- 1 root root   110028 2024-05-24 04:59 vendor.amlogic.hardware.droidvold@1.0.so
+-rw-r--r-- 1 root root    71496 2024-05-24 04:59 vendor.amlogic.hardware.remotecontrol@1.0.so
+drwxr-xr-x 2 root root     8192 2024-05-24 04:59 vndk-28
+drwxr-xr-x 3 root root     4096 2024-05-24 04:59 vndk-sp-28
+
+/system/lib/extractors:
+total 1088
+-rw-r--r-- 1 root root  45012 2024-05-24 04:59 libaacextractor.so
+-rw-r--r-- 1 root root  15924 2024-05-24 04:59 libamextractor.so
+-rw-r--r-- 1 root root  33912 2024-05-24 04:59 libamrextractor.so
+-rw-r--r-- 1 root root  72260 2024-05-24 04:59 libflacextractor.so
+-rw-r--r-- 1 root root 332764 2024-05-24 04:59 libmidiextractor.so
+-rw-r--r-- 1 root root 165948 2024-05-24 04:59 libmkvextractor.so
+-rw-r--r-- 1 root root  52448 2024-05-24 04:59 libmp3extractor.so
+-rw-r--r-- 1 root root 162244 2024-05-24 04:59 libmp4extractor.so
+-rw-r--r-- 1 root root 120304 2024-05-24 04:59 libmpeg2extractor.so
+-rw-r--r-- 1 root root  57420 2024-05-24 04:59 liboggextractor.so
+-rw-r--r-- 1 root root  34252 2024-05-24 04:59 libwavextractor.so
+
+/system/lib/hw:
+total 76
+-rw-r--r-- 1 root root 28572 2024-05-24 04:59 android.hidl.memory@1.0-impl.so
+-rw-r--r-- 1 root root 47072 2024-05-24 04:59 audio.a2dp.default.so
+
+/system/lib/vndk-28:
+total 35556
+-rw-r--r-- 1 root root  126444 2024-05-24 04:59 android.frameworks.displayservice@1.0.so
+-rw-r--r-- 1 root root   62380 2024-05-24 04:59 android.frameworks.schedulerservice@1.0.so
+-rw-r--r-- 1 root root  161656 2024-05-24 04:59 android.frameworks.sensorservice@1.0.so
+-rw-r--r-- 1 root root   92976 2024-05-24 04:59 android.frameworks.vr.composer@1.0.so
+-rw-r--r-- 1 root root   11032 2024-05-24 04:59 android.hardware.audio.common-util.so
+-rw-r--r-- 1 root root   14796 2024-05-24 04:59 android.hardware.audio.common@2.0-util.so
+-rw-r--r-- 1 root root    6444 2024-05-24 04:59 android.hardware.audio.common@2.0.so
+-rw-r--r-- 1 root root   14796 2024-05-24 04:59 android.hardware.audio.common@4.0-util.so
+-rw-r--r-- 1 root root    6444 2024-05-24 04:59 android.hardware.audio.common@4.0.so
+-rw-r--r-- 1 root root  888684 2024-05-24 04:59 android.hardware.audio.effect@2.0.so
+-rw-r--r-- 1 root root  884364 2024-05-24 04:59 android.hardware.audio.effect@4.0.so
+-rw-r--r-- 1 root root  439716 2024-05-24 04:59 android.hardware.audio@2.0.so
+-rw-r--r-- 1 root root  473692 2024-05-24 04:59 android.hardware.audio@4.0.so
+-rw-r--r-- 1 root root   58324 2024-05-24 04:59 android.hardware.authsecret@1.0.so
+-rw-r--r-- 1 root root   62596 2024-05-24 04:59 android.hardware.automotive.audiocontrol@1.0.so
+-rw-r--r-- 1 root root  173788 2024-05-24 04:59 android.hardware.automotive.evs@1.0.so
+-rw-r--r-- 1 root root  114356 2024-05-24 04:59 android.hardware.automotive.vehicle@2.0.so
+-rw-r--r-- 1 root root  122112 2024-05-24 04:59 android.hardware.biometrics.fingerprint@2.1.so
+-rw-r--r-- 1 root root   97064 2024-05-24 04:59 android.hardware.bluetooth.a2dp@1.0.so
+-rw-r--r-- 1 root root   96556 2024-05-24 04:59 android.hardware.bluetooth@1.0.so
+-rw-r--r-- 1 root root   75352 2024-05-24 04:59 android.hardware.boot@1.0.so
+-rw-r--r-- 1 root root  183008 2024-05-24 04:59 android.hardware.broadcastradio@1.0.so
+-rw-r--r-- 1 root root  213244 2024-05-24 04:59 android.hardware.broadcastradio@1.1.so
+-rw-r--r-- 1 root root  234324 2024-05-24 04:59 android.hardware.broadcastradio@2.0.so
+-rw-r--r-- 1 root root    6468 2024-05-24 04:59 android.hardware.camera.common@1.0.so
+-rw-r--r-- 1 root root  206484 2024-05-24 04:59 android.hardware.camera.device@1.0.so
+-rw-r--r-- 1 root root  152744 2024-05-24 04:59 android.hardware.camera.device@3.2.so
+-rw-r--r-- 1 root root   75644 2024-05-24 04:59 android.hardware.camera.device@3.3.so
+-rw-r--r-- 1 root root  122416 2024-05-24 04:59 android.hardware.camera.device@3.4.so
+-rw-r--r-- 1 root root    6424 2024-05-24 04:59 android.hardware.camera.metadata@3.2.so
+-rw-r--r-- 1 root root    6424 2024-05-24 04:59 android.hardware.camera.metadata@3.3.so
+-rw-r--r-- 1 root root  109840 2024-05-24 04:59 android.hardware.camera.provider@2.4.so
+-rw-r--r-- 1 root root   70980 2024-05-24 04:59 android.hardware.cas.native@1.0.so
+-rw-r--r-- 1 root root  169064 2024-05-24 04:59 android.hardware.cas@1.0.so
+-rw-r--r-- 1 root root   10728 2024-05-24 04:59 android.hardware.configstore-utils.so
+-rw-r--r-- 1 root root   92672 2024-05-24 04:59 android.hardware.configstore@1.0.so
+-rw-r--r-- 1 root root   84088 2024-05-24 04:59 android.hardware.configstore@1.1.so
+-rw-r--r-- 1 root root    6456 2024-05-24 04:59 android.hardware.confirmationui-support-lib.so
+-rw-r--r-- 1 root root   96500 2024-05-24 04:59 android.hardware.confirmationui@1.0.so
+-rw-r--r-- 1 root root  109360 2024-05-24 04:59 android.hardware.contexthub@1.0.so
+-rw-r--r-- 1 root root  264268 2024-05-24 04:59 android.hardware.drm@1.0.so
+-rw-r--r-- 1 root root  187432 2024-05-24 04:59 android.hardware.drm@1.1.so
+-rw-r--r-- 1 root root   58180 2024-05-24 04:59 android.hardware.dumpstate@1.0.so
+-rw-r--r-- 1 root root   71176 2024-05-24 04:59 android.hardware.gatekeeper@1.0.so
+-rw-r--r-- 1 root root  665656 2024-05-24 04:59 android.hardware.gnss@1.0.so
+-rw-r--r-- 1 root root  223696 2024-05-24 04:59 android.hardware.gnss@1.1.so
+-rw-r--r-- 1 root root   62712 2024-05-24 04:59 android.hardware.graphics.allocator@2.0.so
+-rw-r--r-- 1 root root  152496 2024-05-24 04:59 android.hardware.graphics.bufferqueue@1.0.so
+-rw-r--r-- 1 root root  187236 2024-05-24 04:59 android.hardware.graphics.composer@2.1.so
+-rw-r--r-- 1 root root  161712 2024-05-24 04:59 android.hardware.graphics.composer@2.2.so
+-rw-r--r-- 1 root root   66992 2024-05-24 04:59 android.hardware.health@1.0.so
+-rw-r--r-- 1 root root  118692 2024-05-24 04:59 android.hardware.health@2.0.so
+-rw-r--r-- 1 root root   62544 2024-05-24 04:59 android.hardware.ir@1.0.so
+-rw-r--r-- 1 root root  105644 2024-05-24 04:59 android.hardware.keymaster@3.0.so
+-rw-r--r-- 1 root root  122796 2024-05-24 04:59 android.hardware.keymaster@4.0.so
+-rw-r--r-- 1 root root   62504 2024-05-24 04:59 android.hardware.light@2.0.so
+-rw-r--r-- 1 root root  118616 2024-05-24 04:59 android.hardware.media.bufferpool@1.0.so
+-rw-r--r-- 1 root root  289748 2024-05-24 04:59 android.hardware.media.omx@1.0.so
+-rw-r--r-- 1 root root    6444 2024-05-24 04:59 android.hardware.media@1.0.so
+-rw-r--r-- 1 root root   58444 2024-05-24 04:59 android.hardware.memtrack@1.0.so
+-rw-r--r-- 1 root root  152620 2024-05-24 04:59 android.hardware.neuralnetworks@1.0.so
+-rw-r--r-- 1 root root   79624 2024-05-24 04:59 android.hardware.neuralnetworks@1.1.so
+-rw-r--r-- 1 root root   96512 2024-05-24 04:59 android.hardware.nfc@1.0.so
+-rw-r--r-- 1 root root  105156 2024-05-24 04:59 android.hardware.nfc@1.1.so
+-rw-r--r-- 1 root root   71112 2024-05-24 04:59 android.hardware.oemlock@1.0.so
+-rw-r--r-- 1 root root   66756 2024-05-24 04:59 android.hardware.power@1.0.so
+-rw-r--r-- 1 root root   71172 2024-05-24 04:59 android.hardware.power@1.1.so
+-rw-r--r-- 1 root root   71156 2024-05-24 04:59 android.hardware.power@1.2.so
+-rw-r--r-- 1 root root  126904 2024-05-24 04:59 android.hardware.radio.config@1.0.so
+-rw-r--r-- 1 root root  126912 2024-05-24 04:59 android.hardware.radio.deprecated@1.0.so
+-rw-r--r-- 1 root root  964024 2024-05-24 04:59 android.hardware.radio@1.0.so
+-rw-r--r-- 1 root root  687032 2024-05-24 04:59 android.hardware.radio@1.1.so
+-rw-r--r-- 1 root root  763388 2024-05-24 04:59 android.hardware.radio@1.2.so
+-rw-r--r-- 1 root root  105488 2024-05-24 04:59 android.hardware.secure_element@1.0.so
+-rw-r--r-- 1 root root   83896 2024-05-24 04:59 android.hardware.sensors@1.0.so
+-rw-r--r-- 1 root root   23440 2024-05-24 04:59 android.hardware.soundtrigger@2.0-core.so
+-rw-r--r-- 1 root root  113704 2024-05-24 04:59 android.hardware.soundtrigger@2.0.so
+-rw-r--r-- 1 root root  126216 2024-05-24 04:59 android.hardware.soundtrigger@2.1.so
+-rw-r--r-- 1 root root   62496 2024-05-24 04:59 android.hardware.tetheroffload.config@1.0.so
+-rw-r--r-- 1 root root  118552 2024-05-24 04:59 android.hardware.tetheroffload.control@1.0.so
+-rw-r--r-- 1 root root   66948 2024-05-24 04:59 android.hardware.thermal@1.0.so
+-rw-r--r-- 1 root root   92756 2024-05-24 04:59 android.hardware.thermal@1.1.so
+-rw-r--r-- 1 root root  109708 2024-05-24 04:59 android.hardware.tv.cec@1.0.so
+-rw-r--r-- 1 root root   92812 2024-05-24 04:59 android.hardware.tv.input@1.0.so
+-rw-r--r-- 1 root root   92708 2024-05-24 04:59 android.hardware.usb.gadget@1.0.so
+-rw-r--r-- 1 root root   92920 2024-05-24 04:59 android.hardware.usb@1.0.so
+-rw-r--r-- 1 root root   97224 2024-05-24 04:59 android.hardware.usb@1.1.so
+-rw-r--r-- 1 root root   66760 2024-05-24 04:59 android.hardware.vibrator@1.0.so
+-rw-r--r-- 1 root root   66896 2024-05-24 04:59 android.hardware.vibrator@1.1.so
+-rw-r--r-- 1 root root   75216 2024-05-24 04:59 android.hardware.vibrator@1.2.so
+-rw-r--r-- 1 root root   58168 2024-05-24 04:59 android.hardware.vr@1.0.so
+-rw-r--r-- 1 root root   66864 2024-05-24 04:59 android.hardware.weaver@1.0.so
+-rw-r--r-- 1 root root   66936 2024-05-24 04:59 android.hardware.wifi.hostapd@1.0.so
+-rw-r--r-- 1 root root  101556 2024-05-24 04:59 android.hardware.wifi.offload@1.0.so
+-rw-r--r-- 1 root root  989512 2024-05-24 04:59 android.hardware.wifi.supplicant@1.0.so
+-rw-r--r-- 1 root root  386592 2024-05-24 04:59 android.hardware.wifi.supplicant@1.1.so
+-rw-r--r-- 1 root root  753908 2024-05-24 04:59 android.hardware.wifi@1.0.so
+-rw-r--r-- 1 root root  145516 2024-05-24 04:59 android.hardware.wifi@1.1.so
+-rw-r--r-- 1 root root  417024 2024-05-24 04:59 android.hardware.wifi@1.2.so
+-rw-r--r-- 1 root root   62716 2024-05-24 04:59 android.hidl.allocator@1.0.so
+-rw-r--r-- 1 root root    6424 2024-05-24 04:59 android.hidl.memory.block@1.0.so
+-rw-r--r-- 1 root root   11256 2024-05-24 04:59 android.hidl.token@1.0-utils.so
+-rw-r--r-- 1 root root   66676 2024-05-24 04:59 android.hidl.token@1.0.so
+-rw-r--r-- 1 root root   62560 2024-05-24 04:59 android.system.net.netd@1.0.so
+-rw-r--r-- 1 root root   75016 2024-05-24 04:59 android.system.net.netd@1.1.so
+-rw-r--r-- 1 root root   66988 2024-05-24 04:59 android.system.wifi.keystore@1.0.so
+-rw-r--r-- 1 root root   15112 2024-05-24 04:59 libadf.so
+-rw-r--r-- 1 root root   14872 2024-05-24 04:59 libaudioroute.so
+-rw-r--r-- 1 root root   57504 2024-05-24 04:59 libaudioutils.so
+-rw-r--r-- 1 root root  335408 2024-05-24 04:59 libbinder.so
+-rw-r--r-- 1 root root   33964 2024-05-24 04:59 libcamera_metadata.so
+-rw-r--r-- 1 root root   15240 2024-05-24 04:59 libcap.so
+-rw-r--r-- 1 root root 1995676 2024-05-24 04:59 libclang_rt.ubsan_standalone-arm-android.so
+-rw-r--r-- 1 root root   10792 2024-05-24 04:59 libcn-cbor.so
+-rw-r--r-- 1 root root  782656 2024-05-24 04:59 libcrypto.so
+-rw-r--r-- 1 root root    6460 2024-05-24 04:59 libcrypto_utils.so
+-rw-r--r-- 1 root root  271412 2024-05-24 04:59 libcurl.so
+-rw-r--r-- 1 root root   19264 2024-05-24 04:59 libdiskconfig.so
+-rw-r--r-- 1 root root   27624 2024-05-24 04:59 libdumpstateutil.so
+-rw-r--r-- 1 root root  283728 2024-05-24 04:59 libevent.so
+-rw-r--r-- 1 root root  177244 2024-05-24 04:59 libexif.so
+-rw-r--r-- 1 root root  103976 2024-05-24 04:59 libexpat.so
+-rw-r--r-- 1 root root   15088 2024-05-24 04:59 libfmq.so
+-rw-r--r-- 1 root root   19148 2024-05-24 04:59 libgatekeeper.so
+-rw-r--r-- 1 root root  443916 2024-05-24 04:59 libgui.so
+-rw-r--r-- 1 root root   10820 2024-05-24 04:59 libhardware_legacy.so
+-rw-r--r-- 1 root root    6516 2024-05-24 04:59 libhidlallocatorutils.so
+-rw-r--r-- 1 root root   41148 2024-05-24 04:59 libhidlcache.so
+-rw-r--r-- 1 root root  298292 2024-05-24 04:59 libjpeg.so
+-rw-r--r-- 1 root root   61916 2024-05-24 04:59 libkeymaster_messages.so
+-rw-r--r-- 1 root root  181024 2024-05-24 04:59 libkeymaster_portable.so
+-rw-r--r-- 1 root root    6644 2024-05-24 04:59 libldacBT_abr.so
+-rw-r--r-- 1 root root   48140 2024-05-24 04:59 libldacBT_enc.so
+-rw-r--r-- 1 root root   60880 2024-05-24 04:59 liblz4.so
+-rw-r--r-- 1 root root   77748 2024-05-24 04:59 libmedia_helper.so
+-rw-r--r-- 1 root root  174092 2024-05-24 04:59 libmedia_omx.so
+-rw-r--r-- 1 root root   11144 2024-05-24 04:59 libmemtrack.so
+-rw-r--r-- 1 root root   89896 2024-05-24 04:59 libminijail.so
+-rw-r--r-- 1 root root    6428 2024-05-24 04:59 libmkbootimg_abi_check.so
+-rw-r--r-- 1 root root   23644 2024-05-24 04:59 libnetutils.so
+-rw-r--r-- 1 root root   92704 2024-05-24 04:59 libnl.so
+-rw-r--r-- 1 root root  276744 2024-05-24 04:59 libopus.so
+-rw-r--r-- 1 root root   15156 2024-05-24 04:59 libpagemap.so
+-rw-r--r-- 1 root root   97744 2024-05-24 04:59 libpcre2.so
+-rw-r--r-- 1 root root   70508 2024-05-24 04:59 libpiex.so
+-rw-r--r-- 1 root root  166604 2024-05-24 04:59 libpng.so
+-rw-r--r-- 1 root root    6660 2024-05-24 04:59 libpower.so
+-rw-r--r-- 1 root root   10856 2024-05-24 04:59 libprocinfo.so
+-rw-r--r-- 1 root root 1402580 2024-05-24 04:59 libprotobuf-cpp-full.so
+-rw-r--r-- 1 root root  191744 2024-05-24 04:59 libprotobuf-cpp-lite.so
+-rw-r--r-- 1 root root   45564 2024-05-24 04:59 libpuresoftkeymasterdevice.so
+-rw-r--r-- 1 root root   10832 2024-05-24 04:59 libradio_metadata.so
+-rw-r--r-- 1 root root   46696 2024-05-24 04:59 libselinux.so
+-rw-r--r-- 1 root root  151800 2024-05-24 04:59 libsoftkeymasterdevice.so
+-rw-r--r-- 1 root root   20668 2024-05-24 04:59 libspeexresampler.so
+-rw-r--r-- 1 root root  876664 2024-05-24 04:59 libsqlite.so
+-rw-r--r-- 1 root root  211000 2024-05-24 04:59 libssl.so
+-rw-r--r-- 1 root root   64724 2024-05-24 04:59 libstagefright_amrnb_common.so
+-rw-r--r-- 1 root root   95800 2024-05-24 04:59 libstagefright_bufferqueue_helper.so
+-rw-r--r-- 1 root root    6468 2024-05-24 04:59 libstagefright_enc_common.so
+-rw-r--r-- 1 root root   90780 2024-05-24 04:59 libstagefright_flacdec.so
+-rw-r--r-- 1 root root  133872 2024-05-24 04:59 libstagefright_foundation.so
+-rw-r--r-- 1 root root  281824 2024-05-24 04:59 libstagefright_omx.so
+-rw-r--r-- 1 root root   19580 2024-05-24 04:59 libstagefright_omx_utils.so
+-rw-r--r-- 1 root root  640156 2024-05-24 04:59 libstagefright_soft_aacdec.so
+-rw-r--r-- 1 root root  456756 2024-05-24 04:59 libstagefright_soft_aacenc.so
+-rw-r--r-- 1 root root  125624 2024-05-24 04:59 libstagefright_soft_amrdec.so
+-rw-r--r-- 1 root root   85996 2024-05-24 04:59 libstagefright_soft_amrnbenc.so
+-rw-r--r-- 1 root root  141232 2024-05-24 04:59 libstagefright_soft_amrwbenc.so
+-rw-r--r-- 1 root root  335208 2024-05-24 04:59 libstagefright_soft_avcdec.so
+-rw-r--r-- 1 root root  307684 2024-05-24 04:59 libstagefright_soft_avcenc.so
+-rw-r--r-- 1 root root   24560 2024-05-24 04:59 libstagefright_soft_flacdec.so
+-rw-r--r-- 1 root root  121384 2024-05-24 04:59 libstagefright_soft_flacenc.so
+-rw-r--r-- 1 root root   20352 2024-05-24 04:59 libstagefright_soft_g711dec.so
+-rw-r--r-- 1 root root   29032 2024-05-24 04:59 libstagefright_soft_gsmdec.so
+-rw-r--r-- 1 root root  423092 2024-05-24 04:59 libstagefright_soft_hevcdec.so
+-rw-r--r-- 1 root root   75280 2024-05-24 04:59 libstagefright_soft_mp3dec.so
+-rw-r--r-- 1 root root  117880 2024-05-24 04:59 libstagefright_soft_mpeg2dec.so
+-rw-r--r-- 1 root root  119616 2024-05-24 04:59 libstagefright_soft_mpeg4dec.so
+-rw-r--r-- 1 root root  161292 2024-05-24 04:59 libstagefright_soft_mpeg4enc.so
+-rw-r--r-- 1 root root   29064 2024-05-24 04:59 libstagefright_soft_opusdec.so
+-rw-r--r-- 1 root root   15584 2024-05-24 04:59 libstagefright_soft_rawdec.so
+-rw-r--r-- 1 root root   24820 2024-05-24 04:59 libstagefright_soft_vorbisdec.so
+-rw-r--r-- 1 root root  513116 2024-05-24 04:59 libstagefright_soft_vpxdec.so
+-rw-r--r-- 1 root root 1732968 2024-05-24 04:59 libstagefright_soft_vpxenc.so
+-rw-r--r-- 1 root root   49084 2024-05-24 04:59 libstagefright_xmlparser.so
+-rw-r--r-- 1 root root   15104 2024-05-24 04:59 libsuspend.so
+-rw-r--r-- 1 root root   32032 2024-05-24 04:59 libsysutils.so
+-rw-r--r-- 1 root root   23800 2024-05-24 04:59 libtinyalsa.so
+-rw-r--r-- 1 root root   66128 2024-05-24 04:59 libtinyxml2.so
+-rw-r--r-- 1 root root  113656 2024-05-24 04:59 libui.so
+-rw-r--r-- 1 root root   15096 2024-05-24 04:59 libusbhost.so
+-rw-r--r-- 1 root root  831340 2024-05-24 04:59 libvixl-arm.so
+-rw-r--r-- 1 root root  687960 2024-05-24 04:59 libvixl-arm64.so
+-rw-r--r-- 1 root root  124312 2024-05-24 04:59 libvorbisidec.so
+-rw-r--r-- 1 root root   10924 2024-05-24 04:59 libwifi-system-iface.so
+-rw-r--r-- 1 root root  989080 2024-05-24 04:59 libxml2.so
+-rw-r--r-- 1 root root  220600 2024-05-24 04:59 libyuv.so
+-rw-r--r-- 1 root root   45480 2024-05-24 04:59 libziparchive.so
+
+/system/lib/vndk-sp-28:
+total 5976
+-rw-r--r-- 1 root root    6424 2024-05-24 04:59 android.hardware.graphics.common@1.0.so
+-rw-r--r-- 1 root root    6424 2024-05-24 04:59 android.hardware.graphics.common@1.1.so
+-rw-r--r-- 1 root root   71404 2024-05-24 04:59 android.hardware.graphics.mapper@2.0.so
+-rw-r--r-- 1 root root   75716 2024-05-24 04:59 android.hardware.graphics.mapper@2.1.so
+-rw-r--r-- 1 root root  239836 2024-05-24 04:59 android.hardware.renderscript@1.0.so
+-rw-r--r-- 1 root root   58384 2024-05-24 04:59 android.hidl.memory.token@1.0.so
+-rw-r--r-- 1 root root   92416 2024-05-24 04:59 android.hidl.memory@1.0.so
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 hw
+-rw-r--r-- 1 root root 1201104 2024-05-24 04:59 libRSCpuRef.so
+-rw-r--r-- 1 root root  157116 2024-05-24 04:59 libRSDriver.so
+-rw-r--r-- 1 root root  238224 2024-05-24 04:59 libRS_internal.so
+-rw-r--r-- 1 root root   87304 2024-05-24 04:59 libbacktrace.so
+-rw-r--r-- 1 root root   58028 2024-05-24 04:59 libbase.so
+-rw-r--r-- 1 root root  919304 2024-05-24 04:59 libbcinfo.so
+-rw-r--r-- 1 root root  843424 2024-05-24 04:59 libblas.so
+-rw-r--r-- 1 root root  636356 2024-05-24 04:59 libc++.so
+-rw-r--r-- 1 root root   36164 2024-05-24 04:59 libcompiler_rt.so
+-rw-r--r-- 1 root root   54248 2024-05-24 04:59 libcutils.so
+-rw-r--r-- 1 root root    6648 2024-05-24 04:59 libhardware.so
+-rw-r--r-- 1 root root   49460 2024-05-24 04:59 libhidlbase.so
+-rw-r--r-- 1 root root   19536 2024-05-24 04:59 libhidlmemory.so
+-rw-r--r-- 1 root root  279572 2024-05-24 04:59 libhidltransport.so
+-rw-r--r-- 1 root root  122096 2024-05-24 04:59 libhwbinder.so
+-rw-r--r-- 1 root root  117224 2024-05-24 04:59 libhwbinder_noltopgo.so
+-rw-r--r-- 1 root root   10748 2024-05-24 04:59 libion.so
+-rw-r--r-- 1 root root  116192 2024-05-24 04:59 liblzma.so
+-rw-r--r-- 1 root root   91460 2024-05-24 04:59 libunwind.so
+-rw-r--r-- 1 root root  242244 2024-05-24 04:59 libunwindstack.so
+-rw-r--r-- 1 root root   87864 2024-05-24 04:59 libutils.so
+-rw-r--r-- 1 root root   20068 2024-05-24 04:59 libutilscallstack.so
+-rw-r--r-- 1 root root  106412 2024-05-24 04:59 libz.so
+
+/system/lib/vndk-sp-28/hw:
+total 20
+-rw-r--r-- 1 root root 19388 2024-05-24 04:59 android.hidl.memory@1.0-impl.so
+
+/system/lib64:
+total 0
+
+/system/media:
+total 3584
+drwxr-xr-x 6 root root    4096 2024-05-24 04:59 audio
+-rw-r--r-- 1 root root 3016144 2024-05-24 04:59 bootanimation.zip
+-rw-r--r-- 1 root root  644440 2024-05-24 04:59 tutorial-library-google.zip
+
+/system/media/audio:
+total 16
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 alarms
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 notifications
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 ringtones
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 ui
+
+/system/media/audio/alarms:
+total 1796
+-rw-r--r-- 1 root root  16130 2024-05-24 04:59 Alarm_Beep_01.ogg
+-rw-r--r-- 1 root root   5898 2024-05-24 04:59 Alarm_Beep_02.ogg
+-rw-r--r-- 1 root root  21153 2024-05-24 04:59 Alarm_Beep_03.ogg
+-rw-r--r-- 1 root root  11368 2024-05-24 04:59 Alarm_Buzzer.ogg
+-rw-r--r-- 1 root root  27052 2024-05-24 04:59 Alarm_Classic.ogg
+-rw-r--r-- 1 root root  11160 2024-05-24 04:59 Alarm_Rooster_02.ogg
+-rw-r--r-- 1 root root 117225 2024-05-24 04:59 Argon.ogg
+-rw-r--r-- 1 root root  51499 2024-05-24 04:59 Barium.ogg
+-rw-r--r-- 1 root root  97611 2024-05-24 04:59 Carbon.ogg
+-rw-r--r-- 1 root root  27025 2024-05-24 04:59 Cesium.ogg
+-rw-r--r-- 1 root root 117227 2024-05-24 04:59 Fermium.ogg
+-rw-r--r-- 1 root root 147068 2024-05-24 04:59 Hassium.ogg
+-rw-r--r-- 1 root root 147067 2024-05-24 04:59 Helium.ogg
+-rw-r--r-- 1 root root 103196 2024-05-24 04:59 Krypton.ogg
+-rw-r--r-- 1 root root 176788 2024-05-24 04:59 Neon.ogg
+-rw-r--r-- 1 root root  97614 2024-05-24 04:59 Neptunium.ogg
+-rw-r--r-- 1 root root 176792 2024-05-24 04:59 Nobelium.ogg
+-rw-r--r-- 1 root root  42488 2024-05-24 04:59 Osmium.ogg
+-rw-r--r-- 1 root root  27025 2024-05-24 04:59 Oxygen.ogg
+-rw-r--r-- 1 root root 112676 2024-05-24 04:59 Platinum.ogg
+-rw-r--r-- 1 root root 103252 2024-05-24 04:59 Plutonium.ogg
+-rw-r--r-- 1 root root 112676 2024-05-24 04:59 Promethium.ogg
+-rw-r--r-- 1 root root  47812 2024-05-24 04:59 Scandium.ogg
+
+/system/media/audio/notifications:
+total 1484
+-rw-r--r-- 1 root root 10414 2024-05-24 04:59 Adara.ogg
+-rw-r--r-- 1 root root  7593 2024-05-24 04:59 Aldebaran.ogg
+-rw-r--r-- 1 root root  7021 2024-05-24 04:59 Altair.ogg
+-rw-r--r-- 1 root root  8927 2024-05-24 04:59 Alya.ogg
+-rw-r--r-- 1 root root 10375 2024-05-24 04:59 Antares.ogg
+-rw-r--r-- 1 root root 27849 2024-05-24 04:59 Antimony.ogg
+-rw-r--r-- 1 root root  7933 2024-05-24 04:59 Arcturus.ogg
+-rw-r--r-- 1 root root 15851 2024-05-24 04:59 Argon.ogg
+-rw-r--r-- 1 root root 34601 2024-05-24 04:59 Beat_Box_Android.ogg
+-rw-r--r-- 1 root root 15714 2024-05-24 04:59 Bellatrix.ogg
+-rw-r--r-- 1 root root 19381 2024-05-24 04:59 Beryllium.ogg
+-rw-r--r-- 1 root root 16108 2024-05-24 04:59 Betelgeuse.ogg
+-rw-r--r-- 1 root root 19121 2024-05-24 04:59 CaffeineSnake.ogg
+-rw-r--r-- 1 root root 11948 2024-05-24 04:59 Canopus.ogg
+-rw-r--r-- 1 root root 13126 2024-05-24 04:59 Capella.ogg
+-rw-r--r-- 1 root root 14648 2024-05-24 04:59 Castor.ogg
+-rw-r--r-- 1 root root 26158 2024-05-24 04:59 CetiAlpha.ogg
+-rw-r--r-- 1 root root 18121 2024-05-24 04:59 Cobalt.ogg
+-rw-r--r-- 1 root root 10936 2024-05-24 04:59 Cricket.ogg
+-rw-r--r-- 1 root root 18659 2024-05-24 04:59 DearDeer.ogg
+-rw-r--r-- 1 root root 14416 2024-05-24 04:59 Deneb.ogg
+-rw-r--r-- 1 root root  8911 2024-05-24 04:59 Doink.ogg
+-rw-r--r-- 1 root root 16985 2024-05-24 04:59 DontPanic.ogg
+-rw-r--r-- 1 root root 13244 2024-05-24 04:59 Drip.ogg
+-rw-r--r-- 1 root root 15199 2024-05-24 04:59 Electra.ogg
+-rw-r--r-- 1 root root 11950 2024-05-24 04:59 F1_MissedCall.ogg
+-rw-r--r-- 1 root root 20983 2024-05-24 04:59 F1_New_MMS.ogg
+-rw-r--r-- 1 root root 11941 2024-05-24 04:59 F1_New_SMS.ogg
+-rw-r--r-- 1 root root 18674 2024-05-24 04:59 Fluorine.ogg
+-rw-r--r-- 1 root root 22003 2024-05-24 04:59 Fomalhaut.ogg
+-rw-r--r-- 1 root root 12214 2024-05-24 04:59 Gallium.ogg
+-rw-r--r-- 1 root root 38517 2024-05-24 04:59 Heaven.ogg
+-rw-r--r-- 1 root root  7445 2024-05-24 04:59 Helium.ogg
+-rw-r--r-- 1 root root 18442 2024-05-24 04:59 Highwire.ogg
+-rw-r--r-- 1 root root 13986 2024-05-24 04:59 Hojus.ogg
+-rw-r--r-- 1 root root 58227 2024-05-24 04:59 Iridium.ogg
+-rw-r--r-- 1 root root 11566 2024-05-24 04:59 Krypton.ogg
+-rw-r--r-- 1 root root 15619 2024-05-24 04:59 KzurbSonar.ogg
+-rw-r--r-- 1 root root 18138 2024-05-24 04:59 Lalande.ogg
+-rw-r--r-- 1 root root 18854 2024-05-24 04:59 Merope.ogg
+-rw-r--r-- 1 root root 17711 2024-05-24 04:59 Mira.ogg
+-rw-r--r-- 1 root root 20052 2024-05-24 04:59 OnTheHunt.ogg
+-rw-r--r-- 1 root root 14645 2024-05-24 04:59 Palladium.ogg
+-rw-r--r-- 1 root root  6652 2024-05-24 04:59 Plastic_Pipe.ogg
+-rw-r--r-- 1 root root 20531 2024-05-24 04:59 Polaris.ogg
+-rw-r--r-- 1 root root 23463 2024-05-24 04:59 Pollux.ogg
+-rw-r--r-- 1 root root 22344 2024-05-24 04:59 Procyon.ogg
+-rw-r--r-- 1 root root 13244 2024-05-24 04:59 Proxima.ogg
+-rw-r--r-- 1 root root 25356 2024-05-24 04:59 Radon.ogg
+-rw-r--r-- 1 root root 21191 2024-05-24 04:59 Rubidium.ogg
+-rw-r--r-- 1 root root 10893 2024-05-24 04:59 Selenium.ogg
+-rw-r--r-- 1 root root 24298 2024-05-24 04:59 Shaula.ogg
+-rw-r--r-- 1 root root 20976 2024-05-24 04:59 Sirrah.ogg
+-rw-r--r-- 1 root root 26180 2024-05-24 04:59 SpaceSeed.ogg
+-rw-r--r-- 1 root root  9069 2024-05-24 04:59 Spica.ogg
+-rw-r--r-- 1 root root 39203 2024-05-24 04:59 Strontium.ogg
+-rw-r--r-- 1 root root  8479 2024-05-24 04:59 Syrma.ogg
+-rw-r--r-- 1 root root 43522 2024-05-24 04:59 TaDa.ogg
+-rw-r--r-- 1 root root 10435 2024-05-24 04:59 Talitha.ogg
+-rw-r--r-- 1 root root 15866 2024-05-24 04:59 Tejat.ogg
+-rw-r--r-- 1 root root 18235 2024-05-24 04:59 Thallium.ogg
+-rw-r--r-- 1 root root 18858 2024-05-24 04:59 Tinkerbell.ogg
+-rw-r--r-- 1 root root 24040 2024-05-24 04:59 Upsilon.ogg
+-rw-r--r-- 1 root root 29310 2024-05-24 04:59 Vega.ogg
+-rw-r--r-- 1 root root 16487 2024-05-24 04:59 Voila.ogg
+-rw-r--r-- 1 root root 27860 2024-05-24 04:59 Xenon.ogg
+-rw-r--r-- 1 root root 12697 2024-05-24 04:59 Zirconium.ogg
+-rw-r--r-- 1 root root  7908 2024-05-24 04:59 arcturus.ogg
+-rw-r--r-- 1 root root 16243 2024-05-24 04:59 moonbeam.ogg
+-rw-r--r-- 1 root root 16905 2024-05-24 04:59 pixiedust.ogg
+-rw-r--r-- 1 root root 18884 2024-05-24 04:59 pizzicato.ogg
+-rw-r--r-- 1 root root 27852 2024-05-24 04:59 regulus.ogg
+-rw-r--r-- 1 root root 26612 2024-05-24 04:59 sirius.ogg
+-rw-r--r-- 1 root root 10421 2024-05-24 04:59 tweeters.ogg
+-rw-r--r-- 1 root root 29476 2024-05-24 04:59 vega.ogg
+
+/system/media/audio/ringtones:
+total 5940
+-rw-r--r-- 1 root root  25014 2024-05-24 04:59 ANDROMEDA.ogg
+-rw-r--r-- 1 root root  24973 2024-05-24 04:59 Andromeda.ogg
+-rw-r--r-- 1 root root  21457 2024-05-24 04:59 Aquila.ogg
+-rw-r--r-- 1 root root 225891 2024-05-24 04:59 ArgoNavis.ogg
+-rw-r--r-- 1 root root  89684 2024-05-24 04:59 Atria.ogg
+-rw-r--r-- 1 root root  26310 2024-05-24 04:59 BOOTES.ogg
+-rw-r--r-- 1 root root  36049 2024-05-24 04:59 Backroad.ogg
+-rw-r--r-- 1 root root  28433 2024-05-24 04:59 BeatPlucker.ogg
+-rw-r--r-- 1 root root  30759 2024-05-24 04:59 BentleyDubs.ogg
+-rw-r--r-- 1 root root  46673 2024-05-24 04:59 Big_Easy.ogg
+-rw-r--r-- 1 root root  41828 2024-05-24 04:59 BirdLoop.ogg
+-rw-r--r-- 1 root root  39174 2024-05-24 04:59 Bollywood.ogg
+-rw-r--r-- 1 root root  48968 2024-05-24 04:59 BussaMove.ogg
+-rw-r--r-- 1 root root  31170 2024-05-24 04:59 CANISMAJOR.ogg
+-rw-r--r-- 1 root root  31941 2024-05-24 04:59 CASSIOPEIA.ogg
+-rw-r--r-- 1 root root  37672 2024-05-24 04:59 Cairo.ogg
+-rw-r--r-- 1 root root  38875 2024-05-24 04:59 Calypso_Steel.ogg
+-rw-r--r-- 1 root root  31133 2024-05-24 04:59 CanisMajor.ogg
+-rw-r--r-- 1 root root  30615 2024-05-24 04:59 CaribbeanIce.ogg
+-rw-r--r-- 1 root root  15384 2024-05-24 04:59 Carina.ogg
+-rw-r--r-- 1 root root  27644 2024-05-24 04:59 Centaurus.ogg
+-rw-r--r-- 1 root root  39921 2024-05-24 04:59 Champagne_Edition.ogg
+-rw-r--r-- 1 root root  37179 2024-05-24 04:59 Club_Cubano.ogg
+-rw-r--r-- 1 root root  37952 2024-05-24 04:59 CrayonRock.ogg
+-rw-r--r-- 1 root root 206809 2024-05-24 04:59 CrazyDream.ogg
+-rw-r--r-- 1 root root  30925 2024-05-24 04:59 CurveBall.ogg
+-rw-r--r-- 1 root root  29807 2024-05-24 04:59 Cygnus.ogg
+-rw-r--r-- 1 root root  61434 2024-05-24 04:59 DancinFool.ogg
+-rw-r--r-- 1 root root  15476 2024-05-24 04:59 Ding.ogg
+-rw-r--r-- 1 root root  50545 2024-05-24 04:59 DonMessWivIt.ogg
+-rw-r--r-- 1 root root  31778 2024-05-24 04:59 Draco.ogg
+-rw-r--r-- 1 root root 175423 2024-05-24 04:59 DreamTheme.ogg
+-rw-r--r-- 1 root root  50578 2024-05-24 04:59 Eastern_Sky.ogg
+-rw-r--r-- 1 root root  61699 2024-05-24 04:59 Enter_the_Nexus.ogg
+-rw-r--r-- 1 root root  36585 2024-05-24 04:59 Eridani.ogg
+-rw-r--r-- 1 root root  31563 2024-05-24 04:59 EtherShake.ogg
+-rw-r--r-- 1 root root 113055 2024-05-24 04:59 FreeFlight.ogg
+-rw-r--r-- 1 root root  46425 2024-05-24 04:59 FriendlyGhost.ogg
+-rw-r--r-- 1 root root  39738 2024-05-24 04:59 Funk_Yall.ogg
+-rw-r--r-- 1 root root  49978 2024-05-24 04:59 GameOverGuitar.ogg
+-rw-r--r-- 1 root root  38688 2024-05-24 04:59 Gimme_Mo_Town.ogg
+-rw-r--r-- 1 root root  44376 2024-05-24 04:59 Girtab.ogg
+-rw-r--r-- 1 root root  54923 2024-05-24 04:59 Glacial_Groove.ogg
+-rw-r--r-- 1 root root  41094 2024-05-24 04:59 Growl.ogg
+-rw-r--r-- 1 root root  68588 2024-05-24 04:59 HalfwayHome.ogg
+-rw-r--r-- 1 root root  22924 2024-05-24 04:59 Hydra.ogg
+-rw-r--r-- 1 root root  15146 2024-05-24 04:59 InsertCoin.ogg
+-rw-r--r-- 1 root root 164867 2024-05-24 04:59 Kuma.ogg
+-rw-r--r-- 1 root root  38307 2024-05-24 04:59 LoopyLounge.ogg
+-rw-r--r-- 1 root root  34627 2024-05-24 04:59 LoveFlute.ogg
+-rw-r--r-- 1 root root  42540 2024-05-24 04:59 Lyra.ogg
+-rw-r--r-- 1 root root  38054 2024-05-24 04:59 Machina.ogg
+-rw-r--r-- 1 root root  28124 2024-05-24 04:59 MidEvilJaunt.ogg
+-rw-r--r-- 1 root root  34864 2024-05-24 04:59 MildlyAlarming.ogg
+-rw-r--r-- 1 root root  41355 2024-05-24 04:59 Nairobi.ogg
+-rw-r--r-- 1 root root  44104 2024-05-24 04:59 Nassau.ogg
+-rw-r--r-- 1 root root  15563 2024-05-24 04:59 NewPlayer.ogg
+-rw-r--r-- 1 root root  32933 2024-05-24 04:59 No_Limits.ogg
+-rw-r--r-- 1 root root  36287 2024-05-24 04:59 Noises1.ogg
+-rw-r--r-- 1 root root  39025 2024-05-24 04:59 Noises2.ogg
+-rw-r--r-- 1 root root  26662 2024-05-24 04:59 Noises3.ogg
+-rw-r--r-- 1 root root  32640 2024-05-24 04:59 OrganDub.ogg
+-rw-r--r-- 1 root root  54419 2024-05-24 04:59 Orion.ogg
+-rw-r--r-- 1 root root 112981 2024-05-24 04:59 PERSEUS.ogg
+-rw-r--r-- 1 root root  39199 2024-05-24 04:59 Paradise_Island.ogg
+-rw-r--r-- 1 root root  86694 2024-05-24 04:59 Pegasus.ogg
+-rw-r--r-- 1 root root 236343 2024-05-24 04:59 Perseus.ogg
+-rw-r--r-- 1 root root  56616 2024-05-24 04:59 Playa.ogg
+-rw-r--r-- 1 root root  16639 2024-05-24 04:59 Pyxis.ogg
+-rw-r--r-- 1 root root 178685 2024-05-24 04:59 Rasalas.ogg
+-rw-r--r-- 1 root root  52536 2024-05-24 04:59 Revelation.ogg
+-rw-r--r-- 1 root root  57764 2024-05-24 04:59 Rigel.ogg
+-rw-r--r-- 1 root root  59024 2024-05-24 04:59 Ring_Classic_02.ogg
+-rw-r--r-- 1 root root  21007 2024-05-24 04:59 Ring_Digital_02.ogg
+-rw-r--r-- 1 root root  52809 2024-05-24 04:59 Ring_Synth_02.ogg
+-rw-r--r-- 1 root root  43965 2024-05-24 04:59 Ring_Synth_04.ogg
+-rw-r--r-- 1 root root  49108 2024-05-24 04:59 Road_Trip.ogg
+-rw-r--r-- 1 root root  31641 2024-05-24 04:59 RomancingTheTone.ogg
+-rw-r--r-- 1 root root  42220 2024-05-24 04:59 Safari.ogg
+-rw-r--r-- 1 root root  39138 2024-05-24 04:59 Savannah.ogg
+-rw-r--r-- 1 root root 108945 2024-05-24 04:59 Scarabaeus.ogg
+-rw-r--r-- 1 root root 316370 2024-05-24 04:59 Sceptrum.ogg
+-rw-r--r-- 1 root root  44422 2024-05-24 04:59 Seville.ogg
+-rw-r--r-- 1 root root  39413 2024-05-24 04:59 Shes_All_That.ogg
+-rw-r--r-- 1 root root  44186 2024-05-24 04:59 SilkyWay.ogg
+-rw-r--r-- 1 root root  28898 2024-05-24 04:59 SitarVsSitar.ogg
+-rw-r--r-- 1 root root  89515 2024-05-24 04:59 Solarium.ogg
+-rw-r--r-- 1 root root  26144 2024-05-24 04:59 SpringyJalopy.ogg
+-rw-r--r-- 1 root root  37847 2024-05-24 04:59 Steppin_Out.ogg
+-rw-r--r-- 1 root root  36620 2024-05-24 04:59 Terminated.ogg
+-rw-r--r-- 1 root root  72078 2024-05-24 04:59 Testudo.ogg
+-rw-r--r-- 1 root root 175478 2024-05-24 04:59 Themos.ogg
+-rw-r--r-- 1 root root  36539 2024-05-24 04:59 Third_Eye.ogg
+-rw-r--r-- 1 root root  46049 2024-05-24 04:59 Thunderfoot.ogg
+-rw-r--r-- 1 root root  26298 2024-05-24 04:59 TwirlAway.ogg
+-rw-r--r-- 1 root root 144112 2024-05-24 04:59 URSAMINOR.ogg
+-rw-r--r-- 1 root root 185005 2024-05-24 04:59 UrsaMinor.ogg
+-rw-r--r-- 1 root root  28691 2024-05-24 04:59 VeryAlarmed.ogg
+-rw-r--r-- 1 root root  18043 2024-05-24 04:59 Vespa.ogg
+-rw-r--r-- 1 root root  31136 2024-05-24 04:59 World.ogg
+-rw-r--r-- 1 root root  77919 2024-05-24 04:59 Zeta.ogg
+-rw-r--r-- 1 root root  22962 2024-05-24 04:59 hydra.ogg
+
+/system/media/audio/ui:
+total 300
+-rw-r--r-- 1 root root  6327 2024-05-24 04:59 Dock.ogg
+-rw-r--r-- 1 root root  5136 2024-05-24 04:59 Effect_Tick.ogg
+-rw-r--r-- 1 root root  5832 2024-05-24 04:59 KeypressDelete.ogg
+-rw-r--r-- 1 root root  9847 2024-05-24 04:59 KeypressInvalid.ogg
+-rw-r--r-- 1 root root  6246 2024-05-24 04:59 KeypressReturn.ogg
+-rw-r--r-- 1 root root  5952 2024-05-24 04:59 KeypressSpacebar.ogg
+-rw-r--r-- 1 root root  5837 2024-05-24 04:59 KeypressStandard.ogg
+-rw-r--r-- 1 root root  8308 2024-05-24 04:59 Lock.ogg
+-rw-r--r-- 1 root root 12401 2024-05-24 04:59 LowBattery.ogg
+-rw-r--r-- 1 root root  5713 2024-05-24 04:59 Trusted.ogg
+-rw-r--r-- 1 root root  8240 2024-05-24 04:59 Undock.ogg
+-rw-r--r-- 1 root root  7853 2024-05-24 04:59 Unlock.ogg
+-rw-r--r-- 1 root root  6483 2024-05-24 04:59 VideoRecord.ogg
+-rw-r--r-- 1 root root  6528 2024-05-24 04:59 VideoStop.ogg
+-rw-r--r-- 1 root root 12025 2024-05-24 04:59 WirelessChargingStarted.ogg
+-rw-r--r-- 1 root root 18240 2024-05-24 04:59 android_TV_error.ogg
+-rw-r--r-- 1 root root 21634 2024-05-24 04:59 android_TV_scroll_down.ogg
+-rw-r--r-- 1 root root 23017 2024-05-24 04:59 android_TV_scroll_left.ogg
+-rw-r--r-- 1 root root 23056 2024-05-24 04:59 android_TV_scroll_right.ogg
+-rw-r--r-- 1 root root 21187 2024-05-24 04:59 android_TV_scroll_up.ogg
+-rw-r--r-- 1 root root 19559 2024-05-24 04:59 android_TV_select.ogg
+-rw-r--r-- 1 root root  5951 2024-05-24 04:59 camera_click.ogg
+-rw-r--r-- 1 root root  9376 2024-05-24 04:59 camera_focus.ogg
+
+/system/priv-app:
+total 168
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 AndroidMediaShell
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 AtvRemoteService
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 Backdrop
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 BackupRestoreConfirmation
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 CalendarProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 ContactsProvider
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 CtsShimPrivPrebuilt
+drwxr-xr-x 4 root root 4096 2024-05-24 04:59 DefaultContainerService
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 DownloadProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 ExternalStorageProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 FusedLocation
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GoogleBackupTransport
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GoogleExtServices
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GoogleFeedback
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GoogleOneTimeInitializer
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GooglePackageInstaller
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GooglePartnerSetup
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 GoogleServicesFramework
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 InputDevices
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 Katniss
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 LeanbackLauncher
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 MediaProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 OneTimeInitializer
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 PrebuiltGmsCorePano
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 ProxyHandler
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 RecommendationsService
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 SettingsIntelligence
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 SettingsProvider
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 SetupWraithPrebuilt
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 SharedStorageBackup
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 Shell
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 SssAuthbridgePrebuilt
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 StatementService
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 SystemUI
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 TVLauncher
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 TVRecommendations
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 Tubesky
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 TvProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 TvSettings
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 UserDictionaryProvider
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 VpnDialogs
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 WallpaperCropper
+
+/system/priv-app/AndroidMediaShell:
+total 76164
+-rw-r--r-- 1 root root 78008585 2024-05-24 04:59 AndroidMediaShell.apk
+
+/system/priv-app/AtvRemoteService:
+total 3736
+-rw-r--r-- 1 root root 3821874 2024-05-24 04:59 AtvRemoteService.apk
+
+/system/priv-app/Backdrop:
+total 5488
+-rw-r--r-- 1 root root 5615646 2024-05-24 04:59 Backdrop.apk
+
+/system/priv-app/BackupRestoreConfirmation:
+total 228
+-rw-r--r-- 1 root root 225845 2024-05-24 04:59 BackupRestoreConfirmation.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/BackupRestoreConfirmation/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/BackupRestoreConfirmation/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 BackupRestoreConfirmation.odex
+-rw-r--r-- 1 root root   347 2024-05-24 04:59 BackupRestoreConfirmation.vdex
+
+/system/priv-app/CalendarProvider:
+total 684
+-rw-r--r-- 1 root root 692870 2024-05-24 04:59 CalendarProvider.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/CalendarProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/CalendarProvider/oat/arm:
+total 36
+-rw-r--r-- 1 root root 25056 2024-05-24 04:59 CalendarProvider.odex
+-rw-r--r-- 1 root root  5109 2024-05-24 04:59 CalendarProvider.vdex
+
+/system/priv-app/ContactsProvider:
+total 1124
+-rw-r--r-- 1 root root 1143369 2024-05-24 04:59 ContactsProvider.apk
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 oat
+
+/system/priv-app/ContactsProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/ContactsProvider/oat/arm:
+total 40
+-rw-r--r-- 1 root root 29152 2024-05-24 04:59 ContactsProvider.odex
+-rw-r--r-- 1 root root  7995 2024-05-24 04:59 ContactsProvider.vdex
+
+/system/priv-app/CtsShimPrivPrebuilt:
+total 24
+-rw-r--r-- 1 root root 22744 2024-05-24 04:59 CtsShimPrivPrebuilt.apk
+
+/system/priv-app/DefaultContainerService:
+total 40
+-rw-r--r-- 1 root root 29086 2024-05-24 04:59 DefaultContainerService.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 lib
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/DefaultContainerService/lib:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/DefaultContainerService/lib/arm:
+total 0
+lrw-r--r-- 1 root root 34 2024-05-24 04:59 libdefcontainer_jni.so -> /system/lib/libdefcontainer_jni.so
+
+/system/priv-app/DefaultContainerService/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/DefaultContainerService/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 DefaultContainerService.odex
+-rw-r--r-- 1 root root   326 2024-05-24 04:59 DefaultContainerService.vdex
+
+/system/priv-app/DownloadProvider:
+total 816
+-rw-r--r-- 1 root root 828296 2024-05-24 04:59 DownloadProvider.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/DownloadProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/DownloadProvider/oat/arm:
+total 36
+-rw-r--r-- 1 root root 25056 2024-05-24 04:59 DownloadProvider.odex
+-rw-r--r-- 1 root root  5120 2024-05-24 04:59 DownloadProvider.vdex
+
+/system/priv-app/ExternalStorageProvider:
+total 64
+-rw-r--r-- 1 root root 57758 2024-05-24 04:59 ExternalStorageProvider.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/ExternalStorageProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/ExternalStorageProvider/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 ExternalStorageProvider.odex
+-rw-r--r-- 1 root root  1036 2024-05-24 04:59 ExternalStorageProvider.vdex
+
+/system/priv-app/FusedLocation:
+total 36
+-rw-r--r-- 1 root root 29086 2024-05-24 04:59 FusedLocation.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/FusedLocation/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/FusedLocation/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 FusedLocation.odex
+-rw-r--r-- 1 root root   303 2024-05-24 04:59 FusedLocation.vdex
+
+/system/priv-app/GoogleBackupTransport:
+total 36
+-rw-r--r-- 1 root root 33182 2024-05-24 04:59 GoogleBackupTransport.apk
+
+/system/priv-app/GoogleExtServices:
+total 48
+-rw-r--r-- 1 root root 45470 2024-05-24 04:59 GoogleExtServices.apk
+
+/system/priv-app/GoogleFeedback:
+total 788
+-rw-r--r-- 1 root root 806002 2024-05-24 04:59 GoogleFeedback.apk
+
+/system/priv-app/GoogleOneTimeInitializer:
+total 584
+-rw-r--r-- 1 root root 594334 2024-05-24 04:59 GoogleOneTimeInitializer.apk
+
+/system/priv-app/GooglePackageInstaller:
+total 8824
+-rw-r--r-- 1 root root 9034278 2024-05-24 04:59 GooglePackageInstaller.apk
+
+/system/priv-app/GooglePartnerSetup:
+total 1436
+-rw-r--r-- 1 root root 1468217 2024-05-24 04:59 GooglePartnerSetup.apk
+
+/system/priv-app/GoogleServicesFramework:
+total 4780
+-rw-r--r-- 1 root root 4894611 2024-05-24 04:59 GoogleServicesFramework.apk
+
+/system/priv-app/InputDevices:
+total 224
+-rw-r--r-- 1 root root 225014 2024-05-24 04:59 InputDevices.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/InputDevices/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/InputDevices/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 InputDevices.odex
+-rw-r--r-- 1 root root    40 2024-05-24 04:59 InputDevices.vdex
+
+/system/priv-app/Katniss:
+total 21940
+-rw-r--r-- 1 root root 22465024 2024-05-24 04:59 Katniss.apk
+
+/system/priv-app/LeanbackLauncher:
+total 604
+-rw-r--r-- 1 root root 617523 2024-05-24 04:59 LeanbackLauncher.apk
+
+/system/priv-app/MediaProvider:
+total 300
+-rw-r--r-- 1 root root 300519 2024-05-24 04:59 MediaProvider.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/MediaProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/MediaProvider/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 MediaProvider.odex
+-rw-r--r-- 1 root root  3869 2024-05-24 04:59 MediaProvider.vdex
+
+/system/priv-app/OneTimeInitializer:
+total 48
+-rw-r--r-- 1 root root 41306 2024-05-24 04:59 OneTimeInitializer.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/OneTimeInitializer/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/OneTimeInitializer/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 OneTimeInitializer.odex
+-rw-r--r-- 1 root root   874 2024-05-24 04:59 OneTimeInitializer.vdex
+
+/system/priv-app/PrebuiltGmsCorePano:
+total 48564
+-rw-r--r-- 1 root root 49773700 2024-05-24 04:59 PrebuiltGmsCorePano.apk
+
+/system/priv-app/ProxyHandler:
+total 28
+-rw-r--r-- 1 root root 20894 2024-05-24 04:59 ProxyHandler.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/ProxyHandler/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/ProxyHandler/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 ProxyHandler.odex
+-rw-r--r-- 1 root root   368 2024-05-24 04:59 ProxyHandler.vdex
+
+/system/priv-app/RecommendationsService:
+total 4
+-rw-r--r-- 1 root root 3167 2024-05-24 04:59 RecommendationsService.apk
+
+/system/priv-app/SettingsIntelligence:
+total 2192
+-rw-r--r-- 1 root root 2237288 2024-05-24 04:59 SettingsIntelligence.apk
+drwxr-xr-x 3 root root    4096 2024-05-24 04:59 oat
+
+/system/priv-app/SettingsIntelligence/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/SettingsIntelligence/oat/arm:
+total 68
+-rw-r--r-- 1 root root 41440 2024-05-24 04:59 SettingsIntelligence.odex
+-rw-r--r-- 1 root root 22282 2024-05-24 04:59 SettingsIntelligence.vdex
+
+/system/priv-app/SettingsProvider:
+total 308
+-rw-r--r-- 1 root root 308169 2024-05-24 04:59 SettingsProvider.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/SettingsProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/SettingsProvider/oat/arm:
+total 352
+-rw-r--r-- 1 root root 352832 2024-05-24 04:59 SettingsProvider.odex
+-rw-r--r-- 1 root root   3841 2024-05-24 04:59 SettingsProvider.vdex
+
+/system/priv-app/SetupWraithPrebuilt:
+total 30724
+-rw-r--r-- 1 root root 31457881 2024-05-24 04:59 SetupWraithPrebuilt.apk
+
+/system/priv-app/SharedStorageBackup:
+total 24
+-rw-r--r-- 1 root root 16730 2024-05-24 04:59 SharedStorageBackup.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/SharedStorageBackup/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/SharedStorageBackup/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 SharedStorageBackup.odex
+-rw-r--r-- 1 root root   344 2024-05-24 04:59 SharedStorageBackup.vdex
+
+/system/priv-app/Shell:
+total 780
+-rw-r--r-- 1 root root 791263 2024-05-24 04:59 Shell.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/Shell/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/Shell/oat/arm:
+total 40
+-rw-r--r-- 1 root root 25056 2024-05-24 04:59 Shell.odex
+-rw-r--r-- 1 root root  8351 2024-05-24 04:59 Shell.vdex
+
+/system/priv-app/SssAuthbridgePrebuilt:
+total 464
+-rw-r--r-- 1 root root 472779 2024-05-24 04:59 SssAuthbridgePrebuilt.apk
+
+/system/priv-app/StatementService:
+total 80
+-rw-r--r-- 1 root root 74142 2024-05-24 04:59 StatementService.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/StatementService/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/StatementService/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 StatementService.odex
+-rw-r--r-- 1 root root  1898 2024-05-24 04:59 StatementService.vdex
+
+/system/priv-app/SystemUI:
+total 18360
+-rw-r--r-- 1 root root 18795048 2024-05-24 04:59 SystemUI.apk
+drwxr-xr-x 3 root root     4096 2024-05-24 04:59 oat
+
+/system/priv-app/SystemUI/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/SystemUI/oat/arm:
+total 196
+-rw-r--r-- 1 root root 127456 2024-05-24 04:59 SystemUI.odex
+-rw-r--r-- 1 root root  68151 2024-05-24 04:59 SystemUI.vdex
+
+/system/priv-app/TVLauncher:
+total 7276
+-rw-r--r-- 1 root root 7449432 2024-05-24 04:59 TVLauncher.apk
+
+/system/priv-app/TVRecommendations:
+total 4068
+-rw-r--r-- 1 root root 4164862 2024-05-24 04:59 TVRecommendations.apk
+
+/system/priv-app/Tubesky:
+total 40960
+-rw-r--r-- 1 root root 41955568 2024-05-24 04:59 Tubesky.apk
+
+/system/priv-app/TvProvider:
+total 124
+-rw-r--r-- 1 root root 119198 2024-05-24 04:59 TvProvider.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/TvProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/TvProvider/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 TvProvider.odex
+-rw-r--r-- 1 root root  1405 2024-05-24 04:59 TvProvider.vdex
+
+/system/priv-app/TvSettings:
+total 10524
+-rw-r--r-- 1 root root 10771125 2024-05-24 04:59 TvSettings.apk
+drwxr-xr-x 3 root root     4096 2024-05-24 04:59 oat
+
+/system/priv-app/TvSettings/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/TvSettings/oat/arm:
+total 108
+-rw-r--r-- 1 root root 70112 2024-05-24 04:59 TvSettings.odex
+-rw-r--r-- 1 root root 36411 2024-05-24 04:59 TvSettings.vdex
+
+/system/priv-app/UserDictionaryProvider:
+total 44
+-rw-r--r-- 1 root root 37278 2024-05-24 04:59 UserDictionaryProvider.apk
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 oat
+
+/system/priv-app/UserDictionaryProvider/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/UserDictionaryProvider/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 UserDictionaryProvider.odex
+-rw-r--r-- 1 root root   744 2024-05-24 04:59 UserDictionaryProvider.vdex
+
+/system/priv-app/VpnDialogs:
+total 156
+-rw-r--r-- 1 root root 152274 2024-05-24 04:59 VpnDialogs.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/VpnDialogs/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/VpnDialogs/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 VpnDialogs.odex
+-rw-r--r-- 1 root root   537 2024-05-24 04:59 VpnDialogs.vdex
+
+/system/priv-app/WallpaperCropper:
+total 144
+-rw-r--r-- 1 root root 139935 2024-05-24 04:59 WallpaperCropper.apk
+drwxr-xr-x 3 root root   4096 2024-05-24 04:59 oat
+
+/system/priv-app/WallpaperCropper/oat:
+total 4
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 arm
+
+/system/priv-app/WallpaperCropper/oat/arm:
+total 24
+-rw-r--r-- 1 root root 16864 2024-05-24 04:59 WallpaperCropper.odex
+-rw-r--r-- 1 root root  2163 2024-05-24 04:59 WallpaperCropper.vdex
+
+/system/usr:
+total 24
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 hyphen-data
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 icu
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 idc
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 keychars
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 keylayout
+drwxr-xr-x 4 root root 4096 2024-05-24 04:59 share
+
+/system/usr/hyphen-data:
+total 1504
+-rw-r--r-- 1 root root    703 2024-05-24 04:59 hyph-as.hyb
+-rw-r--r-- 1 root root   1329 2024-05-24 04:59 hyph-as.lic.txt
+-rw-r--r-- 1 root root   6098 2024-05-24 04:59 hyph-be.hyb
+-rw-r--r-- 1 root root   2981 2024-05-24 04:59 hyph-be.lic.txt
+-rw-r--r-- 1 root root   3467 2024-05-24 04:59 hyph-bg.hyb
+-rw-r--r-- 1 root root   2927 2024-05-24 04:59 hyph-bg.lic.txt
+-rw-r--r-- 1 root root    703 2024-05-24 04:59 hyph-bn.hyb
+-rw-r--r-- 1 root root   1328 2024-05-24 04:59 hyph-bn.lic.txt
+-rw-r--r-- 1 root root  52842 2024-05-24 04:59 hyph-cu.hyb
+-rw-r--r-- 1 root root   1538 2024-05-24 04:59 hyph-cu.lic.txt
+-rw-r--r-- 1 root root  35913 2024-05-24 04:59 hyph-cy.hyb
+-rw-r--r-- 1 root root   1871 2024-05-24 04:59 hyph-cy.lic.txt
+-rw-r--r-- 1 root root   6967 2024-05-24 04:59 hyph-da.hyb
+-rw-r--r-- 1 root root   1728 2024-05-24 04:59 hyph-da.lic.txt
+-rw-r--r-- 1 root root 121393 2024-05-24 04:59 hyph-de-1901.hyb
+-rw-r--r-- 1 root root   2387 2024-05-24 04:59 hyph-de-1901.lic.txt
+-rw-r--r-- 1 root root 120412 2024-05-24 04:59 hyph-de-1996.hyb
+-rw-r--r-- 1 root root   2396 2024-05-24 04:59 hyph-de-1996.lic.txt
+-rw-r--r-- 1 root root 120218 2024-05-24 04:59 hyph-de-ch-1901.hyb
+-rw-r--r-- 1 root root   2421 2024-05-24 04:59 hyph-de-ch-1901.lic.txt
+-rw-r--r-- 1 root root  46607 2024-05-24 04:59 hyph-en-gb.hyb
+-rw-r--r-- 1 root root   3948 2024-05-24 04:59 hyph-en-gb.lic.txt
+-rw-r--r-- 1 root root  59802 2024-05-24 04:59 hyph-en-us.hyb
+-rw-r--r-- 1 root root   1772 2024-05-24 04:59 hyph-en-us.lic.txt
+-rw-r--r-- 1 root root  14995 2024-05-24 04:59 hyph-es.hyb
+-rw-r--r-- 1 root root   1855 2024-05-24 04:59 hyph-es.lic.txt
+-rw-r--r-- 1 root root  21421 2024-05-24 04:59 hyph-et.hyb
+-rw-r--r-- 1 root root   1575 2024-05-24 04:59 hyph-et.lic.txt
+-rw-r--r-- 1 root root    665 2024-05-24 04:59 hyph-eu.hyb
+-rw-r--r-- 1 root root   2856 2024-05-24 04:59 hyph-eu.lic.txt
+-rw-r--r-- 1 root root   8165 2024-05-24 04:59 hyph-fr.hyb
+-rw-r--r-- 1 root root   2450 2024-05-24 04:59 hyph-fr.lic.txt
+-rw-r--r-- 1 root root  35824 2024-05-24 04:59 hyph-ga.hyb
+-rw-r--r-- 1 root root   1804 2024-05-24 04:59 hyph-ga.lic.txt
+-rw-r--r-- 1 root root    655 2024-05-24 04:59 hyph-gu.hyb
+-rw-r--r-- 1 root root   1329 2024-05-24 04:59 hyph-gu.lic.txt
+-rw-r--r-- 1 root root    687 2024-05-24 04:59 hyph-hi.hyb
+-rw-r--r-- 1 root root   1326 2024-05-24 04:59 hyph-hi.lic.txt
+-rw-r--r-- 1 root root   3031 2024-05-24 04:59 hyph-hr.hyb
+-rw-r--r-- 1 root root   2578 2024-05-24 04:59 hyph-hr.lic.txt
+-rw-r--r-- 1 root root 317251 2024-05-24 04:59 hyph-hu.hyb
+-rw-r--r-- 1 root root   2022 2024-05-24 04:59 hyph-hu.lic.txt
+-rw-r--r-- 1 root root    605 2024-05-24 04:59 hyph-hy.hyb
+-rw-r--r-- 1 root root    754 2024-05-24 04:59 hyph-hy.lic.txt
+-rw-r--r-- 1 root root    711 2024-05-24 04:59 hyph-kn.hyb
+-rw-r--r-- 1 root root   1328 2024-05-24 04:59 hyph-kn.lic.txt
+-rw-r--r-- 1 root root   1839 2024-05-24 04:59 hyph-la.hyb
+-rw-r--r-- 1 root root   6802 2024-05-24 04:59 hyph-la.lic.txt
+-rw-r--r-- 1 root root    776 2024-05-24 04:59 hyph-ml.hyb
+-rw-r--r-- 1 root root   1330 2024-05-24 04:59 hyph-ml.lic.txt
+-rw-r--r-- 1 root root   5142 2024-05-24 04:59 hyph-mn-cyrl.hyb
+-rw-r--r-- 1 root root   2532 2024-05-24 04:59 hyph-mn-cyrl.lic.txt
+-rw-r--r-- 1 root root    687 2024-05-24 04:59 hyph-mr.hyb
+-rw-r--r-- 1 root root   1328 2024-05-24 04:59 hyph-mr.lic.txt
+-rw-r--r-- 1 root root 145263 2024-05-24 04:59 hyph-nb.hyb
+-rw-r--r-- 1 root root   1114 2024-05-24 04:59 hyph-nb.lic.txt
+-rw-r--r-- 1 root root 145263 2024-05-24 04:59 hyph-nn.hyb
+-rw-r--r-- 1 root root   1117 2024-05-24 04:59 hyph-nn.lic.txt
+-rw-r--r-- 1 root root    647 2024-05-24 04:59 hyph-or.hyb
+-rw-r--r-- 1 root root   1326 2024-05-24 04:59 hyph-or.lic.txt
+-rw-r--r-- 1 root root    607 2024-05-24 04:59 hyph-pa.hyb
+-rw-r--r-- 1 root root   1328 2024-05-24 04:59 hyph-pa.lic.txt
+-rw-r--r-- 1 root root   1414 2024-05-24 04:59 hyph-pt.hyb
+-rw-r--r-- 1 root root   5068 2024-05-24 04:59 hyph-pt.lic.txt
+-rw-r--r-- 1 root root   6631 2024-05-24 04:59 hyph-sl.hyb
+-rw-r--r-- 1 root root   2395 2024-05-24 04:59 hyph-sl.lic.txt
+-rw-r--r-- 1 root root    554 2024-05-24 04:59 hyph-ta.hyb
+-rw-r--r-- 1 root root   1326 2024-05-24 04:59 hyph-ta.lic.txt
+-rw-r--r-- 1 root root    703 2024-05-24 04:59 hyph-te.hyb
+-rw-r--r-- 1 root root   1327 2024-05-24 04:59 hyph-te.lic.txt
+-rw-r--r-- 1 root root   2712 2024-05-24 04:59 hyph-tk.hyb
+-rw-r--r-- 1 root root   1540 2024-05-24 04:59 hyph-tk.lic.txt
+-rw-r--r-- 1 root root   3484 2024-05-24 04:59 hyph-und-ethi.hyb
+-rw-r--r-- 1 root root   1082 2024-05-24 04:59 hyph-und-ethi.lic.txt
+
+/system/usr/icu:
+total 23512
+-rw-r--r-- 1 root root 24075152 2024-05-24 04:59 icudt60l.dat
+
+/system/usr/idc:
+total 16
+-rw-r--r-- 1 root root 634 2024-05-24 04:59 AVRCP.idc
+-rw-r--r-- 1 root root 869 2024-05-24 04:59 qwerty.idc
+-rw-r--r-- 1 root root 870 2024-05-24 04:59 qwerty2.idc
+-rw-r--r-- 1 root root 728 2024-05-24 04:59 virtual-remote.idc
+
+/system/usr/keychars:
+total 92
+-rw-r--r-- 1 root root 14747 2024-05-24 04:59 Generic.kcm
+-rw-r--r-- 1 root root  8318 2024-05-24 04:59 Vendor_18d1_Product_5018.kcm
+-rw-r--r-- 1 root root 14522 2024-05-24 04:59 Virtual.kcm
+-rw-r--r-- 1 root root 15840 2024-05-24 04:59 qwerty.kcm
+-rw-r--r-- 1 root root 15959 2024-05-24 04:59 qwerty2.kcm
+-rw-r--r-- 1 root root 15755 2024-05-24 04:59 virtual-remote.kcm
+
+/system/usr/keylayout:
+total 164
+-rw-r--r-- 1 root root  811 2024-05-24 04:59 AVRCP.kl
+-rw-r--r-- 1 root root 9167 2024-05-24 04:59 Generic.kl
+-rw-r--r-- 1 root root  810 2024-05-24 04:59 Vendor_0079_Product_0011.kl
+-rw-r--r-- 1 root root 1277 2024-05-24 04:59 Vendor_045e_Product_028e.kl
+-rw-r--r-- 1 root root 1277 2024-05-24 04:59 Vendor_045e_Product_02d1.kl
+-rw-r--r-- 1 root root 1395 2024-05-24 04:59 Vendor_045e_Product_02e0.kl
+-rw-r--r-- 1 root root 1416 2024-05-24 04:59 Vendor_046d_Product_b501.kl
+-rw-r--r-- 1 root root 1027 2024-05-24 04:59 Vendor_046d_Product_c216.kl
+-rw-r--r-- 1 root root  943 2024-05-24 04:59 Vendor_046d_Product_c219.kl
+-rw-r--r-- 1 root root  925 2024-05-24 04:59 Vendor_046d_Product_c21d.kl
+-rw-r--r-- 1 root root  950 2024-05-24 04:59 Vendor_046d_Product_c21f.kl
+-rw-r--r-- 1 root root 1325 2024-05-24 04:59 Vendor_046d_Product_c294.kl
+-rw-r--r-- 1 root root 1392 2024-05-24 04:59 Vendor_046d_Product_c299.kl
+-rw-r--r-- 1 root root 2793 2024-05-24 04:59 Vendor_046d_Product_c532.kl
+-rw-r--r-- 1 root root 1454 2024-05-24 04:59 Vendor_054c_Product_0268.kl
+-rw-r--r-- 1 root root 1746 2024-05-24 04:59 Vendor_054c_Product_05c4.kl
+-rw-r--r-- 1 root root 1746 2024-05-24 04:59 Vendor_054c_Product_09cc.kl
+-rw-r--r-- 1 root root  788 2024-05-24 04:59 Vendor_0583_Product_2060.kl
+-rw-r--r-- 1 root root 2399 2024-05-24 04:59 Vendor_05ac_Product_0239.kl
+-rw-r--r-- 1 root root 1021 2024-05-24 04:59 Vendor_0b05_Product_4500.kl
+-rw-r--r-- 1 root root  850 2024-05-24 04:59 Vendor_1038_Product_1412.kl
+-rw-r--r-- 1 root root  805 2024-05-24 04:59 Vendor_12bd_Product_d015.kl
+-rw-r--r-- 1 root root 1021 2024-05-24 04:59 Vendor_1532_Product_0900.kl
+-rw-r--r-- 1 root root  988 2024-05-24 04:59 Vendor_1689_Product_fd00.kl
+-rw-r--r-- 1 root root  942 2024-05-24 04:59 Vendor_1689_Product_fd01.kl
+-rw-r--r-- 1 root root  942 2024-05-24 04:59 Vendor_1689_Product_fe00.kl
+-rw-r--r-- 1 root root 1013 2024-05-24 04:59 Vendor_18d1_Product_2c40.kl
+-rw-r--r-- 1 root root 1544 2024-05-24 04:59 Vendor_18d1_Product_5018.kl
+-rw-r--r-- 1 root root  831 2024-05-24 04:59 Vendor_1949_Product_0401.kl
+-rw-r--r-- 1 root root  935 2024-05-24 04:59 Vendor_1bad_Product_f016.kl
+-rw-r--r-- 1 root root  940 2024-05-24 04:59 Vendor_1bad_Product_f023.kl
+-rw-r--r-- 1 root root  935 2024-05-24 04:59 Vendor_1bad_Product_f027.kl
+-rw-r--r-- 1 root root  951 2024-05-24 04:59 Vendor_1bad_Product_f036.kl
+-rw-r--r-- 1 root root 1017 2024-05-24 04:59 Vendor_1d79_Product_0009.kl
+-rw-r--r-- 1 root root 1994 2024-05-24 04:59 Vendor_22b8_Product_093d.kl
+-rw-r--r-- 1 root root  968 2024-05-24 04:59 Vendor_2378_Product_1008.kl
+-rw-r--r-- 1 root root  955 2024-05-24 04:59 Vendor_2378_Product_100a.kl
+-rw-r--r-- 1 root root 2410 2024-05-24 04:59 qwerty.kl
+-rw-r--r-- 1 root root 2549 2024-05-24 04:59 virtual-remote.kl
+
+/system/usr/share:
+total 8
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 bmd
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 zoneinfo
+
+/system/usr/share/bmd:
+total 36
+-rw-r--r-- 1 root root 12862 2024-05-24 04:59 RFFspeed_501.bmd
+-rw-r--r-- 1 root root 19586 2024-05-24 04:59 RFFstd_501.bmd
+
+/system/usr/share/zoneinfo:
+total 524
+-rw-r--r-- 1 root root 500578 2024-05-24 04:59 tzdata
+-rw-r--r-- 1 root root  32363 2024-05-24 04:59 tzlookup.xml

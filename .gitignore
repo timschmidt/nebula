@@ -1,0 +1,9 @@
+# Large or sensitive binary artifacts stay out of git (see docs/backup.md for where they live)
+backup/
+work/
+*.img
+*.bin
+*.apk
+*.ko
+*.tar*
+*.zst

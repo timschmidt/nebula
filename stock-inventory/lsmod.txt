@@ -1,0 +1,28 @@
+Module                  Size  Used by
+dwc_otg               335872  0 [permanent]
+dhd                  2052096  0 
+gpioctrl               20480  0 
+btusb                  81920  0 
+mali                  294912  21 
+encoder                45056  0 
+amvdec_avs2           176128  0 
+amvdec_vp9            139264  0 
+amvdec_vc1             49152  0 
+amvdec_real            32768  0 
+amvdec_mmpeg4          36864  0 
+amvdec_mpeg4           49152  0 
+amvdec_mmpeg12         32768  0 
+amvdec_mpeg12          81920  0 
+amvdec_mmjpeg          24576  0 
+amvdec_mjpeg           32768  0 
+amvdec_h265           122880  0 
+amvdec_h264mvc         49152  0 
+amvdec_mh264          151552  0 
+amvdec_h264           102400  0 
+amvdec_avs             57344  0 
+stream_input          155648  9 amvdec_avs2,amvdec_vp9,amvdec_real,amvdec_mpeg12,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264,amvdec_avs
+decoder_common        126976  17 encoder,amvdec_avs2,amvdec_vp9,amvdec_vc1,amvdec_real,amvdec_mmpeg4,amvdec_mpeg4,amvdec_mmpeg12,amvdec_mpeg12,amvdec_mmjpeg,amvdec_mjpeg,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264,amvdec_avs,stream_input
+firmware               24576  18 encoder,amvdec_avs2,amvdec_vp9,amvdec_vc1,amvdec_real,amvdec_mmpeg4,amvdec_mpeg4,amvdec_mmpeg12,amvdec_mpeg12,amvdec_mmjpeg,amvdec_mjpeg,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264,amvdec_avs,stream_input,decoder_common
+media_clock            36864  11 encoder,amvdec_avs2,amvdec_vp9,amvdec_mpeg12,amvdec_h265,amvdec_mh264,amvdec_h264,amvdec_avs,stream_input,decoder_common,firmware
+optee_armtz            24576  3 
+optee                  28672  5 optee_armtz

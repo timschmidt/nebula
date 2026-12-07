@@ -1,0 +1,420 @@
+/dev:
+total 4
+drwxr-xr-x 17 root       root          5380 2016-12-31 19:00 .
+drwxr-xr-x 20 root       root          4096 2024-05-24 04:59 ..
+drwx--x--x  2 root       root          2100 2016-12-31 19:00 __properties__
+crw-------  1 root       root      266,  10 2016-12-31 19:00 amaudio
+crw-rw----  1 media      system    266,   0 2016-12-31 19:00 amaudio_ctl
+crw-rw----  1 media      system    266,   1 2016-12-31 19:00 amaudio_utils
+crw-------  1 root       root      246,   0 2016-12-31 19:00 amhdmitx0
+crw-------  1 root       root      238,   0 2016-12-31 19:00 amremote
+crw-rw-rw-  1 media      system    255,   3 2016-12-31 19:00 amstream_abuf
+crw-rw-rw-  1 media      system    255,  14 2016-12-31 19:00 amstream_dves_avc
+crw-rw-rw-  1 media      system    255,  15 2016-12-31 19:00 amstream_dves_hevc
+crw-rw-rw-  1 media      system    255,  11 2016-12-31 19:00 amstream_hevc
+crw-rw-rw-  1 media      system    255,  12 2016-12-31 19:00 amstream_hevc_frame
+crw-rw-rw-  1 media      system    255,  13 2016-12-31 19:00 amstream_hevc_sched
+crw-rw-rw-  1 media      system    255,   6 2016-12-31 19:00 amstream_mpps
+crw-rw-rw-  1 media      system    255,   4 2016-12-31 19:00 amstream_mpts
+crw-rw-rw-  1 media      system    255,   5 2016-12-31 19:00 amstream_mpts_sched
+crw-rw-rw-  1 media      system    255,   7 2016-12-31 19:00 amstream_rm
+crw-rw-rw-  1 media      system    255,   8 2016-12-31 19:00 amstream_sub
+crw-rw-rw-  1 media      system    255,   9 2016-12-31 19:00 amstream_sub_read
+crw-rw-rw-  1 root       root      255,  10 2016-12-31 19:00 amstream_userdata
+crw-rw-rw-  1 media      system    255,   0 2016-12-31 19:00 amstream_vbuf
+crw-rw-rw-  1 media      system    255,   1 2016-12-31 19:00 amstream_vbuf_sched
+crw-rw-rw-  1 media      system    255,   2 2016-12-31 19:00 amstream_vframe
+crw-rw----  1 media      system    496,   0 2016-12-31 19:00 amsubtitle
+crw-------  1 root       root      252,   0 2016-12-31 19:00 amvdac
+crw-------  1 root       root      504,   0 2016-12-31 19:00 amvecm
+crw-rw----  1 mediacodec system    495,   0 2016-12-31 19:00 amvenc_avc
+crw-rw-rw-  1 media      system    264,   0 2016-12-31 19:00 amvideo
+crw-------  1 root       root      235,   0 2016-12-31 19:00 amvideo_poll
+crw-rw-rw-  1 root       root       10,  61 2016-12-31 19:00 ashmem
+crw-rw----  1 mediacodec audio     499,   0 2016-12-31 19:00 audio_data_debug
+crw-rw----  1 media      system    257,   0 2016-12-31 19:00 audiodsp0
+crw-------  1 root       root       10, 235 2016-12-31 19:00 autofs
+crw-rw-rw-  1 root       root       10,  60 2016-12-31 19:00 binder
+drwxr-xr-x  4 root       root           800 2016-12-31 19:00 block
+crw-rw----  1 bluetooth  bluetooth 494, 194 2016-12-31 19:00 btusb0
+drwxr-xr-x  3 root       root            60 2016-12-31 19:00 bus
+crw-rw-rw-  1 root       root      501,   0 2016-12-31 19:00 cec
+drw-------  2 root       root             0 2016-12-31 19:00 cg2_bpf
+crw-------  1 root       root        5,   1 2016-12-31 19:00 console
+crw-------  1 root       root       10,  53 2016-12-31 19:00 cpu_dma_latency
+dr-xr-xr-x  2 system     system           0 2016-12-31 19:00 cpuctl
+dr-xr-xr-x  7 system     system           0 2016-12-31 19:00 cpuset
+crw-------  1 root       root      251,   0 2016-12-31 19:00 cvbs
+crw-------  1 root       root       10, 236 2016-12-31 19:00 device-mapper
+crw-------  1 root       root      511,   0 2016-12-31 19:00 di0
+crw-rw----  1 root       graphics  245,   0 2016-12-31 19:00 display
+crw-------  1 root       root      498,   0 2016-12-31 19:00 dtb
+crw-------  1 root       root       10,  55 2016-12-31 19:00 esm
+crw-------  1 root       root       10,  56 2016-12-31 19:00 esm_rx
+lrwxrwxrwx  1 root       root            13 2016-12-31 19:00 fd -> /proc/self/fd
+crw-------  1 root       root      255, 100 2016-12-31 19:00 firmware_vdec
+drwxrwx---  2 root       system          40 2024-05-24 04:59 fscklogs
+crw-rw-rw-  1 root       root        1,   7 2016-12-31 19:00 full
+crw-------  1 root       root       10, 229 2016-12-31 19:00 fuse
+crw-rw----  1 system     system    236,   0 2016-12-31 19:00 ge2d
+crw-------  1 root       root      254,   0 2016-12-31 19:00 gpiochip0
+crw-------  1 root       root      254,   1 2016-12-31 19:00 gpiochip1
+drwxr-xr-x  2 root       root            80 2016-12-31 19:00 graphics
+cr--r-----  1 root       system     10, 183 2016-12-31 19:00 hw_random
+crw-rw-rw-  1 root       root       10,  59 2016-12-31 19:00 hwbinder
+crw-------  1 root       root      247,   0 2016-12-31 19:00 iio:device0
+drwxr-xr-x  2 root       root           160 2024-05-24 04:59 input
+crw-rw-rw-  1 system     graphics   10,  57 2016-12-31 19:00 ion
+crw-rw-rw-  1 media      system    270,   0 2016-12-31 19:00 ionvideo
+crw-------  1 root       root        1,  11 2016-12-31 19:00 kmsg
+crw-------  1 root       root       10, 237 2016-12-31 19:00 loop-control
+crw-rw-rw-  1 system     graphics   10,  48 2016-12-31 19:00 mali
+crw-------  1 root       root      237,   0 2016-12-31 19:00 media
+crw-------  1 root       root      237,   4 2016-12-31 19:00 media.amports
+crw-------  1 root       root      237,   7 2016-12-31 19:00 media.audio
+crw-------  1 root       root      237,   6 2016-12-31 19:00 media.codec_mm
+crw-------  1 root       root      237,   1 2016-12-31 19:00 media.decoder
+crw-------  1 root       root      237,   2 2016-12-31 19:00 media.parser
+crw-------  1 root       root      237,   5 2016-12-31 19:00 media.tsync
+crw-------  1 root       root      237,   8 2016-12-31 19:00 media.vfm
+crw-------  1 root       root      237,   3 2016-12-31 19:00 media.video
+drwx------  4 root       system          80 2016-12-31 19:00 memcg
+crw-------  1 root       root       10,  50 2016-12-31 19:00 memory_bandwidth
+crw-rw----  1 root       mtp        10,  47 2016-12-31 19:00 mtp_usb
+crw-------  1 root       root       10,  52 2016-12-31 19:00 network_latency
+crw-------  1 root       root       10,  51 2016-12-31 19:00 network_throughput
+crw-rw-rw-  1 root       root        1,   3 2016-12-31 19:00 null
+crw-------  1 root       root      505,   0 2016-12-31 19:00 picdec
+c-w--w--w-  1 root       log       253,   0 2016-12-31 19:00 pmsg0
+crw-rw----  1 media      system    506,   0 2016-12-31 19:00 ppmgr
+crw-rw----  1 radio      vpn       108,   0 2016-12-31 19:00 ppp
+crw-------  1 root       root       10,   1 2016-12-31 19:00 psaux
+crw-rw-rw-  1 root       root        5,   2 2016-12-31 19:00 ptmx
+drwxr-xr-x  2 root       root             0 2016-12-31 19:00 pts
+crw-------  1 root       root        2,   0 2016-12-31 19:00 ptyp0
+crw-------  1 root       root        2,   1 2016-12-31 19:00 ptyp1
+crw-------  1 root       root        2,   2 2016-12-31 19:00 ptyp2
+crw-------  1 root       root        2,   3 2016-12-31 19:00 ptyp3
+crw-------  1 root       root        2,   4 2016-12-31 19:00 ptyp4
+crw-------  1 root       root        2,   5 2016-12-31 19:00 ptyp5
+crw-------  1 root       root        2,   6 2016-12-31 19:00 ptyp6
+crw-------  1 root       root        2,   7 2016-12-31 19:00 ptyp7
+crw-------  1 root       root        2,   8 2016-12-31 19:00 ptyp8
+crw-------  1 root       root        2,   9 2016-12-31 19:00 ptyp9
+crw-------  1 root       root        2,  10 2016-12-31 19:00 ptypa
+crw-------  1 root       root        2,  11 2016-12-31 19:00 ptypb
+crw-------  1 root       root        2,  12 2016-12-31 19:00 ptypc
+crw-------  1 root       root        2,  13 2016-12-31 19:00 ptypd
+crw-------  1 root       root        2,  14 2016-12-31 19:00 ptype
+crw-------  1 root       root        2,  15 2016-12-31 19:00 ptypf
+crw-------  1 root       root        2,  16 2016-12-31 19:00 ptyq0
+crw-------  1 root       root        2,  17 2016-12-31 19:00 ptyq1
+crw-------  1 root       root        2,  18 2016-12-31 19:00 ptyq2
+crw-------  1 root       root        2,  19 2016-12-31 19:00 ptyq3
+crw-------  1 root       root        2,  20 2016-12-31 19:00 ptyq4
+crw-------  1 root       root        2,  21 2016-12-31 19:00 ptyq5
+crw-------  1 root       root        2,  22 2016-12-31 19:00 ptyq6
+crw-------  1 root       root        2,  23 2016-12-31 19:00 ptyq7
+crw-------  1 root       root        2,  24 2016-12-31 19:00 ptyq8
+crw-------  1 root       root        2,  25 2016-12-31 19:00 ptyq9
+crw-------  1 root       root        2,  26 2016-12-31 19:00 ptyqa
+crw-------  1 root       root        2,  27 2016-12-31 19:00 ptyqb
+crw-------  1 root       root        2,  28 2016-12-31 19:00 ptyqc
+crw-------  1 root       root        2,  29 2016-12-31 19:00 ptyqd
+crw-------  1 root       root        2,  30 2016-12-31 19:00 ptyqe
+crw-------  1 root       root        2,  31 2016-12-31 19:00 ptyqf
+crw-rw-rw-  1 root       root        1,   8 2016-12-31 19:00 random
+crw-------  1 root       root       10,  62 2016-12-31 19:00 rfkill
+crw-r-----  1 system     system    250,   0 2016-12-31 19:00 rtc0
+drwxr-xr-x  2 root       root           200 2016-12-31 19:00 snd
+drwxr-xr-x  2 root       root           380 2026-12-07 03:13 socket
+drwxr-xr-x  6 system     system         120 2016-12-31 19:00 stune
+crw-rw-rw-  1 root       root        5,   0 2016-12-31 19:00 tty
+crw-rw----  1 root       system      4,   0 2016-12-31 19:00 tty0
+crw-------  1 root       root        4,   1 2016-12-31 19:00 tty1
+crw-------  1 root       root        4,  10 2016-12-31 19:00 tty10
+crw-------  1 root       root        4,  11 2016-12-31 19:00 tty11
+crw-------  1 root       root        4,  12 2016-12-31 19:00 tty12
+crw-------  1 root       root        4,  13 2016-12-31 19:00 tty13
+crw-------  1 root       root        4,  14 2016-12-31 19:00 tty14
+crw-------  1 root       root        4,  15 2016-12-31 19:00 tty15
+crw-------  1 root       root        4,  16 2016-12-31 19:00 tty16
+crw-------  1 root       root        4,  17 2016-12-31 19:00 tty17
+crw-------  1 root       root        4,  18 2016-12-31 19:00 tty18
+crw-------  1 root       root        4,  19 2016-12-31 19:00 tty19
+crw-------  1 root       root        4,   2 2016-12-31 19:00 tty2
+crw-------  1 root       root        4,  20 2016-12-31 19:00 tty20
+crw-------  1 root       root        4,  21 2016-12-31 19:00 tty21
+crw-------  1 root       root        4,  22 2016-12-31 19:00 tty22
+crw-------  1 root       root        4,  23 2016-12-31 19:00 tty23
+crw-------  1 root       root        4,  24 2016-12-31 19:00 tty24
+crw-------  1 root       root        4,  25 2016-12-31 19:00 tty25
+crw-------  1 root       root        4,  26 2016-12-31 19:00 tty26
+crw-------  1 root       root        4,  27 2016-12-31 19:00 tty27
+crw-------  1 root       root        4,  28 2016-12-31 19:00 tty28
+crw-------  1 root       root        4,  29 2016-12-31 19:00 tty29
+crw-------  1 root       root        4,   3 2016-12-31 19:00 tty3
+crw-------  1 root       root        4,  30 2016-12-31 19:00 tty30
+crw-------  1 root       root        4,  31 2016-12-31 19:00 tty31
+crw-------  1 root       root        4,  32 2016-12-31 19:00 tty32
+crw-------  1 root       root        4,  33 2016-12-31 19:00 tty33
+crw-------  1 root       root        4,  34 2016-12-31 19:00 tty34
+crw-------  1 root       root        4,  35 2016-12-31 19:00 tty35
+crw-------  1 root       root        4,  36 2016-12-31 19:00 tty36
+crw-------  1 root       root        4,  37 2016-12-31 19:00 tty37
+crw-------  1 root       root        4,  38 2016-12-31 19:00 tty38
+crw-------  1 root       root        4,  39 2016-12-31 19:00 tty39
+crw-------  1 root       root        4,   4 2016-12-31 19:00 tty4
+crw-------  1 root       root        4,  40 2016-12-31 19:00 tty40
+crw-------  1 root       root        4,  41 2016-12-31 19:00 tty41
+crw-------  1 root       root        4,  42 2016-12-31 19:00 tty42
+crw-------  1 root       root        4,  43 2016-12-31 19:00 tty43
+crw-------  1 root       root        4,  44 2016-12-31 19:00 tty44
+crw-------  1 root       root        4,  45 2016-12-31 19:00 tty45
+crw-------  1 root       root        4,  46 2016-12-31 19:00 tty46
+crw-------  1 root       root        4,  47 2016-12-31 19:00 tty47
+crw-------  1 root       root        4,  48 2016-12-31 19:00 tty48
+crw-------  1 root       root        4,  49 2016-12-31 19:00 tty49
+crw-------  1 root       root        4,   5 2016-12-31 19:00 tty5
+crw-------  1 root       root        4,  50 2016-12-31 19:00 tty50
+crw-------  1 root       root        4,  51 2016-12-31 19:00 tty51
+crw-------  1 root       root        4,  52 2016-12-31 19:00 tty52
+crw-------  1 root       root        4,  53 2016-12-31 19:00 tty53
+crw-------  1 root       root        4,  54 2016-12-31 19:00 tty54
+crw-------  1 root       root        4,  55 2016-12-31 19:00 tty55
+crw-------  1 root       root        4,  56 2016-12-31 19:00 tty56
+crw-------  1 root       root        4,  57 2016-12-31 19:00 tty57
+crw-------  1 root       root        4,  58 2016-12-31 19:00 tty58
+crw-------  1 root       root        4,  59 2016-12-31 19:00 tty59
+crw-------  1 root       root        4,   6 2016-12-31 19:00 tty6
+crw-------  1 root       root        4,  60 2016-12-31 19:00 tty60
+crw-------  1 root       root        4,  61 2016-12-31 19:00 tty61
+crw-------  1 root       root        4,  62 2016-12-31 19:00 tty62
+crw-------  1 root       root        4,  63 2016-12-31 19:00 tty63
+crw-------  1 root       root        4,   7 2016-12-31 19:00 tty7
+crw-------  1 root       root        4,   8 2016-12-31 19:00 tty8
+crw-------  1 root       root        4,   9 2016-12-31 19:00 tty9
+crw-------  1 root       root      239,   0 2016-12-31 19:00 ttyS0
+crw-rw----  1 bluetooth  bluetooth 239,   1 2026-12-07 03:07 ttyS1
+crw-rw-rw-  1 system     system    239,   2 2016-12-31 19:00 ttyS2
+crw-rw-rw-  1 system     system    239,   4 2026-12-07 03:25 ttyS4
+crw-------  1 root       root        3,   0 2016-12-31 19:00 ttyp0
+crw-------  1 root       root        3,   1 2016-12-31 19:00 ttyp1
+crw-------  1 root       root        3,   2 2016-12-31 19:00 ttyp2
+crw-------  1 root       root        3,   3 2016-12-31 19:00 ttyp3
+crw-------  1 root       root        3,   4 2016-12-31 19:00 ttyp4
+crw-------  1 root       root        3,   5 2016-12-31 19:00 ttyp5
+crw-------  1 root       root        3,   6 2016-12-31 19:00 ttyp6
+crw-------  1 root       root        3,   7 2016-12-31 19:00 ttyp7
+crw-------  1 root       root        3,   8 2016-12-31 19:00 ttyp8
+crw-------  1 root       root        3,   9 2016-12-31 19:00 ttyp9
+crw-------  1 root       root        3,  10 2016-12-31 19:00 ttypa
+crw-------  1 root       root        3,  11 2016-12-31 19:00 ttypb
+crw-------  1 root       root        3,  12 2016-12-31 19:00 ttypc
+crw-------  1 root       root        3,  13 2016-12-31 19:00 ttypd
+crw-------  1 root       root        3,  14 2016-12-31 19:00 ttype
+crw-------  1 root       root        3,  15 2016-12-31 19:00 ttypf
+crw-------  1 root       root        3,  16 2016-12-31 19:00 ttyq0
+crw-------  1 root       root        3,  17 2016-12-31 19:00 ttyq1
+crw-------  1 root       root        3,  18 2016-12-31 19:00 ttyq2
+crw-------  1 root       root        3,  19 2016-12-31 19:00 ttyq3
+crw-------  1 root       root        3,  20 2016-12-31 19:00 ttyq4
+crw-------  1 root       root        3,  21 2016-12-31 19:00 ttyq5
+crw-------  1 root       root        3,  22 2016-12-31 19:00 ttyq6
+crw-------  1 root       root        3,  23 2016-12-31 19:00 ttyq7
+crw-------  1 root       root        3,  24 2016-12-31 19:00 ttyq8
+crw-------  1 root       root        3,  25 2016-12-31 19:00 ttyq9
+crw-------  1 root       root        3,  26 2016-12-31 19:00 ttyqa
+crw-------  1 root       root        3,  27 2016-12-31 19:00 ttyqb
+crw-------  1 root       root        3,  28 2016-12-31 19:00 ttyqc
+crw-------  1 root       root        3,  29 2016-12-31 19:00 ttyqd
+crw-------  1 root       root        3,  30 2016-12-31 19:00 ttyqe
+crw-------  1 root       root        3,  31 2016-12-31 19:00 ttyqf
+crw-rw----  1 system     vpn        10, 200 2016-12-31 19:00 tun
+crw-------  1 root       root       10,  49 2016-12-31 19:00 ubi_ctrl
+crw-rw----  1 uhid       uhid       10, 239 2016-12-31 19:00 uhid
+crw-rw----  1 system     bluetooth  10, 223 2016-12-31 19:00 uinput
+crw-rw----  1 system     mediadrm  241,   0 2016-12-31 19:00 uio0
+crw-------  1 root       root      500,   0 2016-12-31 19:00 unifykeys
+crw-rw-rw-  1 root       root        1,   9 2016-12-31 19:00 urandom
+drwxrwx---  3 shell      shell           60 2016-12-31 19:00 usb-ffs
+crw-------  1 root       root      271,   0 2016-12-31 19:00 vad
+crw-------  1 root       root        7,   0 2016-12-31 19:00 vcs
+crw-------  1 root       root        7,   1 2016-12-31 19:00 vcs1
+crw-------  1 root       root        7, 128 2016-12-31 19:00 vcsa
+crw-------  1 root       root        7, 129 2016-12-31 19:00 vcsa1
+crw-rw----  1 system     system    510,   0 2016-12-31 19:00 vdin0
+crw-------  1 root       root      510,   1 2016-12-31 19:00 vdin1
+crw-------  1 root       root      269,   0 2016-12-31 19:00 vfm
+crw-------  1 root       root       10,  63 2016-12-31 19:00 vga_arbiter
+crw-rw----  1 system     mediadrm   81,   0 2016-12-31 19:00 video10
+crw-rw----  1 media      system     81,   1 2016-12-31 19:00 video11
+crw-------  1 root       root       81,   2 2016-12-31 19:00 video12
+crw-rw----  1 system     mediadrm   81,   3 2016-12-31 19:00 video13
+crw-rw----  1 system     mediadrm   81,   4 2016-12-31 19:00 video14
+crw-rw----  1 system     mediadrm   81,   5 2016-12-31 19:00 video15
+crw-rw----  1 system     mediadrm   81,   6 2016-12-31 19:00 video16
+crw-rw----  1 system     mediadrm   81,   7 2016-12-31 19:00 video17
+crw-rw----  1 system     mediadrm   81,   8 2016-12-31 19:00 video18
+crw-rw----  1 system     mediadrm   81,   9 2016-12-31 19:00 video19
+crw-rw----  1 system     mediadrm   81,  10 2016-12-31 19:00 video20
+crw-rw----  1 system     mediadrm   81,  11 2016-12-31 19:00 video21
+crw-rw-rw-  1 root       root       10,  58 2016-12-31 19:00 vndbinder
+crw-------  1 root       root       10, 130 2016-12-31 19:00 watchdog
+crw-------  1 root       root      244,   0 2016-12-31 19:00 watchdog0
+crw-rw-rw-  1 system     wifi      243,   0 2016-12-31 19:00 wifi_power
+crw-r--r--  1 root       root       10,  54 2016-12-31 19:00 xt_qtaguid
+crw-rw-rw-  1 root       root        1,   5 2016-12-31 19:00 zero
+
+/dev/block/:
+total 0
+drwxr-xr-x  4 root root      800 2016-12-31 19:00 .
+drwxr-xr-x 17 root root     5380 2016-12-31 19:00 ..
+brw-------  1 root root 179,  11 2016-12-31 19:00 boot
+brw-------  1 root root 179,   1 2016-12-31 19:00 bootloader
+brw-------  1 root root 179,   3 2016-12-31 19:00 cache
+brw-------  1 root root 179,   9 2016-12-31 19:00 cri_data
+brw-------  1 root root 179,  20 2016-12-31 19:00 data
+brw-------  1 root root 251,   0 2016-12-31 19:00 dm-0
+brw-------  1 root root 251,   1 2016-12-31 19:00 dm-1
+brw-------  1 root root 179,   8 2016-12-31 19:00 dtbo
+brw-------  1 root root 179,   4 2026-12-07 03:12 env
+brw-------  1 root root 179,   5 2016-12-31 19:00 logo
+brw-------  1 root root   7,   0 2016-12-31 19:00 loop0
+brw-------  1 root root   7,   8 2016-12-31 19:00 loop1
+brw-------  1 root root   7,  16 2016-12-31 19:00 loop2
+brw-------  1 root root   7,  24 2016-12-31 19:00 loop3
+brw-------  1 root root   7,  32 2016-12-31 19:00 loop4
+brw-------  1 root root   7,  40 2016-12-31 19:00 loop5
+brw-------  1 root root   7,  48 2016-12-31 19:00 loop6
+brw-------  1 root root   7,  56 2016-12-31 19:00 loop7
+brw-------  1 root root   9,   0 2016-12-31 19:00 md0
+brw-------  1 root root 179,  13 2016-12-31 19:00 metadata
+brw-------  1 root root 179,   7 2016-12-31 19:00 misc
+brw-------  1 root root 179,   0 2016-12-31 19:00 mmcblk0
+brw-------  1 root root 179,  32 2016-12-31 19:00 mmcblk0boot0
+brw-------  1 root root 179,  64 2016-12-31 19:00 mmcblk0boot1
+brw-------  1 root root 179,  96 2016-12-31 19:00 mmcblk0rpmb
+brw-------  1 root root 179,  17 2016-12-31 19:00 odm
+brw-------  1 root root 179,  10 2016-12-31 19:00 param
+drwxr-xr-x  3 root root       60 2016-12-31 19:00 platform
+brw-------  1 root root 179,  19 2016-12-31 19:00 product
+brw-------  1 root root 179,   6 2016-12-31 19:00 recovery
+brw-------  1 root root 179,   2 2016-12-31 19:00 reserved
+brw-------  1 root root 179,  12 2016-12-31 19:00 rsv
+brw-------  1 root root 179,  18 2016-12-31 19:00 system
+brw-------  1 root root 179,  15 2016-12-31 19:00 tee
+brw-------  1 root root 179,  14 2016-12-31 19:00 vbmeta
+brw-------  1 root root 179,  16 2016-12-31 19:00 vendor
+drwx------  2 root root       40 2016-12-31 19:00 vold
+brw-------  1 root root 252,   0 2016-12-31 19:00 zram0
+
+/dev/bus/:
+total 0
+drwxr-xr-x  3 root root   60 2016-12-31 19:00 .
+drwxr-xr-x 17 root root 5380 2016-12-31 19:00 ..
+drwxr-xr-x  4 root root   80 2016-12-31 19:00 usb
+
+/dev/cpuctl/:
+total 0
+dr-xr-xr-x  2 system system    0 2016-12-31 19:00 .
+drwxr-xr-x 17 root   root   5380 2016-12-31 19:00 ..
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cgroup.clone_children
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cgroup.procs
+-r--r--r--  1 root   root      0 2026-12-07 03:25 cgroup.sane_behavior
+-rw-r--r--  1 root   root      0 2016-12-31 19:00 cpu.rt_period_us
+-rw-r--r--  1 root   root      0 2016-12-31 19:00 cpu.rt_runtime_us
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cpu.shares
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 notify_on_release
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 release_agent
+-rw-rw-rw-  1 system system    0 2016-12-31 19:00 tasks
+
+/dev/cpuset/:
+total 0
+dr-xr-xr-x  7 system system    0 2016-12-31 19:00 .
+drwxr-xr-x 17 root   root   5380 2016-12-31 19:00 ..
+drwxr-xr-x  2 system system    0 2016-12-31 19:00 background
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cgroup.clone_children
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cgroup.procs
+-r--r--r--  1 root   root      0 2026-12-07 03:25 cgroup.sane_behavior
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 cpu_exclusive
+-rw-r--r--  1 root   root      0 2016-12-31 19:00 cpus
+-r--r--r--  1 root   root      0 2026-12-07 03:25 effective_cpus
+-r--r--r--  1 root   root      0 2026-12-07 03:25 effective_mems
+drwxr-xr-x  2 system system    0 2016-12-31 19:00 foreground
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 mem_exclusive
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 mem_hardwall
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 memory_migrate
+-r--r--r--  1 root   root      0 2026-12-07 03:25 memory_pressure
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 memory_pressure_enabled
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 memory_spread_page
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 memory_spread_slab
+-rw-r--r--  1 root   root      0 2016-12-31 19:00 mems
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 notify_on_release
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 release_agent
+drwxr-xr-x  2 system system    0 2016-12-31 19:00 restricted
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 sched_load_balance
+-rw-r--r--  1 root   root      0 2026-12-07 03:25 sched_relax_domain_level
+drwxrwxr-x  2 system system    0 2016-12-31 19:00 system-background
+-rw-rw-r--  1 system system    0 2016-12-31 19:00 tasks
+drwxr-xr-x  2 system system    0 2016-12-31 19:00 top-app
+
+/dev/fd/:
+total 0
+dr-x------ 2 shell shell  0 2026-12-07 03:25 .
+dr-xr-xr-x 9 shell shell  0 2026-12-07 03:25 ..
+lrwx------ 1 shell shell 64 2026-12-07 03:25 0 -> socket:[112394]
+lrwx------ 1 shell shell 64 2026-12-07 03:25 1 -> socket:[112394]
+lrwx------ 1 shell shell 64 2026-12-07 03:25 17 -> socket:[90364]
+l-wx------ 1 shell shell 64 2026-12-07 03:25 2 -> /dev/null
+lr-x------ 1 shell shell 64 2026-12-07 03:25 3 -> /proc/10936/fd
+lr-x------ 1 shell shell 64 2026-12-07 03:25 4 -> /proc/10936/fd
+
+/dev/graphics/:
+total 0
+drwxr-xr-x  2 root root   80 2016-12-31 19:00 .
+drwxr-xr-x 17 root root 5380 2016-12-31 19:00 ..
+
+/dev/input/:
+total 0
+drwxr-xr-x  2 root root      160 2024-05-24 04:59 .
+drwxr-xr-x 17 root root     5380 2016-12-31 19:00 ..
+crw-rw----  1 root input 13,  64 2016-12-31 19:00 event0
+crw-rw----  1 root input 13,  65 2016-12-31 19:00 event1
+crw-rw----  1 root input 13,  66 2016-12-31 19:00 event2
+crw-rw----  1 root input 13,  67 2024-05-24 04:59 event3
+crw-rw----  1 root input 13,  63 2016-12-31 19:00 mice
+crw-rw----  1 root input 13,  32 2016-12-31 19:00 mouse0
+
+/dev/snd/:
+total 0
+drwxr-xr-x  2 root   root       200 2016-12-31 19:00 .
+drwxr-xr-x 17 root   root      5380 2016-12-31 19:00 ..
+crw-rw-rw-  1 system audio 116,   0 2016-12-31 19:00 controlC0
+crw-rw-rw-  1 system audio 116,  24 2016-12-31 19:00 pcmC0D0c
+crw-rw-rw-  1 system audio 116,  16 2016-12-31 19:00 pcmC0D0p
+crw-rw-rw-  1 system audio 116,  25 2016-12-31 19:00 pcmC0D1c
+crw-rw-rw-  1 system audio 116,  17 2016-12-31 19:00 pcmC0D1p
+crw-rw----  1 system audio 116,  26 2016-12-31 19:00 pcmC0D2c
+crw-rw----  1 system audio 116,  18 2016-12-31 19:00 pcmC0D2p
+crw-rw-rw-  1 system audio 116,  33 2016-12-31 19:00 timer
+
+/dev/socket/:
+total 0
+drwxr-xr-x  2 root root  380 2026-12-07 03:13 .
+drwxr-xr-x 17 root root 5380 2016-12-31 19:00 ..
+
+/dev/stune/:
+total 0
+drwxr-xr-x  6 system system  120 2016-12-31 19:00 .
+drwxr-xr-x 17 root   root   5380 2016-12-31 19:00 ..
+drwxr-xr-x  2 system system   40 2016-12-31 19:00 background
+drwxr-xr-x  2 system system   60 2016-12-31 19:00 foreground
+drwxr-xr-x  2 system system   40 2016-12-31 19:00 rt
+drwxr-xr-x  2 system system   60 2016-12-31 19:00 top-app
+
+/dev/usb-ffs/:
+total 0
+drwxrwx---  3 shell shell   60 2016-12-31 19:00 .
+drwxr-xr-x 17 root  root  5380 2016-12-31 19:00 ..
+drwxrwx---  1 shell shell    0 2016-12-31 19:00 adb

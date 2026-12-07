@@ -1,0 +1,891 @@
+/vendor:
+total 108
+drwxr-xr-x  6 root shell  4096 2024-05-24 04:59 app
+drwxr-xr-x  3 root shell  4096 2024-05-24 04:59 bin
+drwxr-xr-x 13 root shell  4096 2024-05-24 04:59 etc
+drwxr-xr-x  2 root shell  4096 2024-05-24 04:59 firmware
+drwxr-xr-x  2 root shell  4096 2024-05-24 04:59 framework
+drwxr-xr-x 10 root shell  4096 2024-05-24 04:59 lib
+drwx------  2 root root  16384 2024-05-24 04:59 lost+found
+drwxr-xr-x  3 root shell  4096 2024-05-24 04:59 overlay
+drwxr-xr-x  2 root shell  4096 2024-05-24 04:59 package_config
+drwxr-xr-x  3 root shell  4096 2024-05-24 04:59 priv-app
+drwxr-xr-x  4 root shell  4096 2024-05-24 04:59 usr
+drwxr-xr-x  2 root shell  4096 2024-05-24 04:59 xbin
+
+/vendor/app:
+total 2568
+-rw-r--r-- 1 root root   929958 2024-05-24 04:59 BtRemoteSetupWizard_signed.apk
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 DroidTvSettings
+-rw-r--r-- 1 root root  1085582 2024-05-24 04:59 NBUI_Receiver_ATV_signed.apk
+-rw-r--r-- 1 root root   192771 2024-05-24 04:59 OTAUpgrade.apk
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 SDMCMicrocastService
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 SDMCMicrocastTvSettings
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 SubTitle
+-rw-r--r-- 1 root root   301447 2024-05-24 04:59 TvLauncherCustomizer_m2.apk
+-rw-r--r-- 1 root root    52899 2024-05-24 04:59 oem_provision_service.apk
+
+/vendor/app/DroidTvSettings:
+total 3464
+-rw-r--r-- 1 root root 3541268 2024-05-24 04:59 DroidTvSettings.apk
+
+/vendor/app/SDMCMicrocastService:
+total 1340
+-rw-r--r-- 1 root root  1771612 2024-05-24 04:59 SDMCMicrocastService_signed.apk
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 lib
+
+/vendor/app/SDMCMicrocastService/lib:
+total 8
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 arm
+
+/vendor/app/SDMCMicrocastService/lib/arm:
+total 20
+-rw-r--r-- 1 root root 16048 2024-05-24 04:59 libsdmc_serial_port.so
+
+/vendor/app/SDMCMicrocastTvSettings:
+total 1828
+-rw-r--r-- 1 root root 1867469 2024-05-24 04:59 SDMCMicrocastTvSettings.apk
+
+/vendor/app/SubTitle:
+total 9028
+-rw-r--r-- 1 root root 9237815 2024-05-24 04:59 SubTitle.apk
+
+/vendor/bin:
+total 864
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 acpi -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 base64 -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 basename -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 blockdev -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cal -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cat -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chcon -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chgrp -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chmod -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chown -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chroot -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 chrt -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cksum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 clear -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cmp -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 comm -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cp -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cpio -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 cut -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 date -> toybox_vendor
+lrwxr-xr-x 1 root shell      7 2024-05-24 04:59 dd -> toolbox
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 df -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 diff -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 dirname -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 dmesg -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 dos2unix -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 du -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 echo -> toybox_vendor
+lrwxr-xr-x 1 root shell      4 2024-05-24 04:59 egrep -> grep
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 env -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 expand -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 expr -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 fallocate -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 false -> toybox_vendor
+lrwxr-xr-x 1 root shell      4 2024-05-24 04:59 fgrep -> grep
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 file -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 find -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 flock -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 fmt -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 free -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 getenforce -> toybox_vendor
+lrwxr-xr-x 1 root shell      7 2024-05-24 04:59 getevent -> toolbox
+lrwxr-xr-x 1 root shell      7 2024-05-24 04:59 getprop -> toolbox
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 groups -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 gunzip -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 gzip -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 head -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 hostname -> toybox_vendor
+drwxr-xr-x 2 root shell   4096 2024-05-24 04:59 hw
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 hwclock -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 id -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ifconfig -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 inotifyd -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 insmod -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ionice -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 iorenice -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 kill -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 killall -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ln -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 load_policy -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 log -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 logname -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 losetup -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ls -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 lsmod -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 lsof -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 lspci -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 lsusb -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 md5sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 microcom -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mkdir -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mkfifo -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mknod -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mkswap -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mktemp -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 modinfo -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 modprobe -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 more -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mount -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mountpoint -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 mv -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 netstat -> toybox_vendor
+lrwxr-xr-x 1 root shell      7 2024-05-24 04:59 newfs_msdos -> toolbox
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 nice -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 nl -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 nohup -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 od -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 paste -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 patch -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 pgrep -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 pidof -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 pkill -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 pmap -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 printenv -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 printf -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ps -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 pwd -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 readlink -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 realpath -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 renice -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 restorecon -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 rm -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 rmdir -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 rmmod -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 runcon -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sed -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sendevent -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 seq -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 setenforce -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 setprop -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 setsid -> toybox_vendor
+-rwxr-xr-x 1 root shell 227180 2024-05-24 04:59 sh
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sha1sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sha224sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sha256sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sha384sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sha512sum -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sleep -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sort -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 split -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 start -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 stat -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 stop -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 strings -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 stty -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 swapoff -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 swapon -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sync -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 sysctl -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tac -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tail -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tar -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 taskset -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tee -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 time -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 timeout -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 top -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 touch -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tr -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 true -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 truncate -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 tty -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 ulimit -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 umount -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 uname -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 uniq -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 unix2dos -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 uptime -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 usleep -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 uudecode -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 uuencode -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 vmstat -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 wc -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 which -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 whoami -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 xargs -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 xxd -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 yes -> toybox_vendor
+lrwxr-xr-x 1 root shell     13 2024-05-24 04:59 zcat -> toybox_vendor
+
+/vendor/bin/hw:
+total 0
+
+/vendor/etc:
+total 3144
+-rw-r--r-- 1 root root    14612 2024-05-24 04:59 NOTICE.xml.gz
+-rw-r--r-- 1 root root      893 2024-05-24 04:59 a2dp_audio_policy_configuration.xml
+-rw-r--r-- 1 root root     5668 2024-05-24 04:59 audio_effects.conf
+-rw-r--r-- 1 root root     3241 2024-05-24 04:59 audio_effects.xml
+-rw-r--r-- 1 root root    12261 2024-05-24 04:59 audio_policy_configuration.xml
+-rw-r--r-- 1 root root    10435 2024-05-24 04:59 audio_policy_volumes.xml
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 bluetooth
+-rw-r--r-- 1 root root  1773398 2024-05-24 04:59 bootvideo
+-rw-r--r-- 1 root root   671474 2024-05-24 04:59 bootvideo.zip
+-rw-r--r-- 1 root root     5439 2024-05-24 04:59 bt_configure_pskey.ini
+-rw-r--r-- 1 root root     3118 2024-05-24 04:59 bt_configure_rf.ini
+-rw-r--r-- 1 root root     5133 2024-05-24 04:59 default_volume_tables.xml
+-rw-r--r-- 1 root root   300796 2024-05-24 04:59 default_wallpaper.png
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 drm
+-rw-r--r-- 1 root root      177 2024-05-24 04:59 factory_config
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 firmware
+-r--r--r-- 1 root root        0 2024-05-24 04:59 fs_config_dirs
+-r--r--r-- 1 root root       96 2024-05-24 04:59 fs_config_files
+-rw-r--r-- 1 root root     1866 2024-05-24 04:59 fstab.amlogic
+-rw-r--r-- 1 root root      734 2024-05-24 04:59 hearing_aid_audio_policy_configuration.xml
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 init
+-rw-r--r-- 1 root root      124 2024-05-24 04:59 lowmemorykiller.txt
+-rw-r--r-- 1 root root       96 2024-05-24 04:59 lowmemorykiller_2G.txt
+-rw-r--r-- 1 root root       93 2024-05-24 04:59 lowmemorykiller_512M.txt
+-rw-r--r-- 1 root root    13779 2024-05-24 04:59 media_codecs.xml
+-rw-r--r-- 1 root root     7278 2024-05-24 04:59 media_codecs_ext.xml
+-rw-r--r-- 1 root root     6059 2024-05-24 04:59 media_codecs_performance.xml
+-rw-r--r-- 1 root root     6949 2024-05-24 04:59 media_profiles.xml
+-rw-r--r-- 1 root root     6949 2024-05-24 04:59 media_profiles_V1_0.xml
+-rw-r--r-- 1 root root      430 2024-05-24 04:59 mesondisplay.cfg
+-rw-r--r-- 1 root root      206 2024-05-24 04:59 mixer_paths.xml
+-rw-r--r-- 1 root root      375 2024-05-24 04:59 mkshrc
+-rw-r--r-- 1 root root     3330 2024-05-24 04:59 msd_audio_policy_configuration.xml
+-rw-r--r-- 1 root root     1694 2024-05-24 04:59 oem_provision
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 permissions
+-rw-r--r-- 1 root root      228 2024-05-24 04:59 public.libraries.txt
+-rw-r--r-- 1 root root     2105 2024-05-24 04:59 r_submix_audio_policy_configuration.xml
+-rw-r--r-- 1 root root      558 2024-05-24 04:59 recovery.kl
+-rw-r--r-- 1 root root      598 2024-05-24 04:59 remote.cfg
+-rw-r--r-- 1 root root      531 2024-05-24 04:59 remote.conf
+-rw-r--r-- 1 root root      864 2024-05-24 04:59 remote.tab1
+-rw-r--r-- 1 root root      756 2024-05-24 04:59 remote.tab2
+-rw-r--r-- 1 root root     1046 2024-05-24 04:59 remote.tab3
+-rw-r--r-- 1 root root     2767 2024-05-24 04:59 sdmc_microcast_params.xml
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 sdmcm
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 seccomp_policy
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 selinux
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 tvconfig
+-rw-r--r-- 1 root root     2237 2024-05-24 04:59 usb_audio_policy_configuration.xml
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 vintf
+drwxr-xr-x 6 root shell    4096 2024-05-24 04:59 wifi
+
+/vendor/etc/bluetooth:
+total 1192
+-rw-r--r-- 1 root root 38644 2024-05-24 04:59 4343.hcd
+-rw-r--r-- 1 root root 26621 2024-05-24 04:59 BCM20702.hcd
+-rw-r--r-- 1 root root 35466 2024-05-24 04:59 BCM20703A2.hcd
+-rw-r--r-- 1 root root 32790 2024-05-24 04:59 BCM2076.hcd
+-rw-r--r-- 1 root root 54593 2024-05-24 04:59 BCM4330.hcd
+-rw-r--r-- 1 root root 39416 2024-05-24 04:59 BCM43430A1.hcd
+-rw-r--r-- 1 root root 46915 2024-05-24 04:59 BCM43430B0.hcd
+-rw-r--r-- 1 root root 77927 2024-05-24 04:59 BCM4345C0.hcd
+-rw-r--r-- 1 root root 71352 2024-05-24 04:59 BCM4345C5.hcd
+-rw-r--r-- 1 root root 66879 2024-05-24 04:59 BCM4350.hcd
+-rw-r--r-- 1 root root 71002 2024-05-24 04:59 BCM4354.hcd
+-rw-r--r-- 1 root root 66891 2024-05-24 04:59 BCM4359C0.hcd
+-rw-r--r-- 1 root root 32529 2024-05-24 04:59 BCM4362A1.hcd
+-rw-r--r-- 1 root root 75203 2024-05-24 04:59 BCM4362A2.hcd
+-rw-r--r-- 1 root root 67314 2024-05-24 04:59 BCM4371C2.hcd
+-rw-r--r-- 1 root root 67314 2024-05-24 04:59 BCM4394A2.hcd
+-rw-r--r-- 1 root root  1536 2024-05-24 04:59 auto_pairing.conf
+-rw-r--r-- 1 root root 14344 2024-05-24 04:59 bcm43241b4.hcd
+-rw-r--r-- 1 root root 12801 2024-05-24 04:59 bcm43341b0.hcd
+-rw-r--r-- 1 root root 66306 2024-05-24 04:59 bcm4335c0.hcd
+-rw-r--r-- 1 root root 33596 2024-05-24 04:59 bcm43438a1.hcd
+-rw-r--r-- 1 root root 53007 2024-05-24 04:59 bcm43569a2.hcd
+-rw-r--r-- 1 root root   401 2024-05-24 04:59 blacklist.conf
+-rw-r--r-- 1 root root   146 2024-05-24 04:59 bt_vendor.conf
+-rw-r--r-- 1 root root   799 2024-05-24 04:59 rtkbt.conf
+
+/vendor/etc/drm:
+total 8
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 playready
+
+/vendor/etc/drm/playready:
+total 12
+-rw-r--r-- 1 root root 0 2024-05-24 04:59 bgroupcert.dat
+-rw-r--r-- 1 root root 0 2024-05-24 04:59 zgpriv.dat
+-rw-r--r-- 1 root root 0 2024-05-24 04:59 zgpriv_protected.dat
+
+/vendor/etc/firmware:
+total 136
+-rw-r--r-- 1 root root 133920 2024-05-24 04:59 firmware.le
+
+/vendor/etc/init:
+total 288
+-rw-r--r-- 1 root root   753 2024-05-24 04:59 android.hardware.audio@2.0-service.rc
+-rw-r--r-- 1 root root   633 2024-05-24 04:59 android.hardware.bluetooth@1.0-service.rc
+-rw-r--r-- 1 root root   279 2024-05-24 04:59 android.hardware.camera.provider@2.4-service.rc
+-rw-r--r-- 1 root root   188 2024-05-24 04:59 android.hardware.cas@1.0-service.rc
+-rw-r--r-- 1 root root   144 2024-05-24 04:59 android.hardware.configstore@1.1-service.rc
+-rw-r--r-- 1 root root   188 2024-05-24 04:59 android.hardware.drm@1.0-service.rc
+-rw-r--r-- 1 root root   205 2024-05-24 04:59 android.hardware.drm@1.1-service.clearkey.rc
+-rw-r--r-- 1 root root   515 2024-05-24 04:59 android.hardware.drm@1.1-service.widevine.rc
+-rw-r--r-- 1 root root   134 2024-05-24 04:59 android.hardware.dumpstate@1.0-service.droidlogic.rc
+-rw-r--r-- 1 root root   132 2024-05-24 04:59 android.hardware.gatekeeper@1.0-service.rc
+-rw-r--r-- 1 root root   219 2024-05-24 04:59 android.hardware.graphics.allocator@2.0-service.rc
+-rw-r--r-- 1 root root   270 2024-05-24 04:59 android.hardware.graphics.composer@2.2-service.rc
+-rw-r--r-- 1 root root   142 2024-05-24 04:59 android.hardware.health@2.0-service.rc
+-rw-r--r-- 1 root root   143 2024-05-24 04:59 android.hardware.keymaster@3.0-service.rc
+-rw-r--r-- 1 root root   250 2024-05-24 04:59 android.hardware.light@2.0-service.rc
+-rw-r--r-- 1 root root   205 2024-05-24 04:59 android.hardware.media.omx@1.0-service.rc
+-rw-r--r-- 1 root root   132 2024-05-24 04:59 android.hardware.memtrack@1.0-service.rc
+-rw-r--r-- 1 root root   126 2024-05-24 04:59 android.hardware.power@1.0-service.rc
+-rw-r--r-- 1 root root   130 2024-05-24 04:59 android.hardware.thermal@1.0-service.rc
+-rw-r--r-- 1 root root   125 2024-05-24 04:59 android.hardware.tv.cec@1.0-service.rc
+-rw-r--r-- 1 root root   122 2024-05-24 04:59 android.hardware.usb@1.0-service.rc
+-rw-r--r-- 1 root root   173 2024-05-24 04:59 android.hardware.wifi@1.0-service.rc
+-rw-r--r-- 1 root root   185 2024-05-24 04:59 droidvold.rc
+-rw-r--r-- 1 root root   103 2024-05-24 04:59 hdmicecd.rc
+-rw-r--r-- 1 root root   599 2024-05-24 04:59 hostapd.android.rc
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 hw
+-rw-r--r-- 1 root root  1401 2024-05-24 04:59 multi.wifi.load.rc
+-rw-r--r-- 1 root root    98 2024-05-24 04:59 provision.rc
+-rw-r--r-- 1 root root   106 2024-05-24 04:59 rc_server.rc
+-rw-r--r-- 1 root root   129 2024-05-24 04:59 remotecfg.rc
+-rw-r--r-- 1 root root   136 2024-05-24 04:59 set_oemmodel.rc
+-rw-r--r-- 1 root root   221 2024-05-24 04:59 systemcontrol.rc
+-rw-r--r-- 1 root root   449 2024-05-24 04:59 tee-supplicant.rc
+-rw-r--r-- 1 root root   147 2024-05-24 04:59 tee_hdcp.rc
+-rw-r--r-- 1 root root   199 2024-05-24 04:59 vndservicemanager.rc
+-rw-r--r-- 1 root root   127 2024-05-24 04:59 wifi_detect.rc
+
+/vendor/etc/init/hw:
+total 52
+-rw-r--r-- 1 root root   935 2024-05-24 04:59 init.amlogic.board.rc
+-rw-r--r-- 1 root root  1102 2024-05-24 04:59 init.amlogic.media.rc
+-rw-r--r-- 1 root root 21479 2024-05-24 04:59 init.amlogic.rc
+-rw-r--r-- 1 root root  1748 2024-05-24 04:59 init.amlogic.usb.rc
+
+/vendor/etc/permissions:
+total 176
+-rw-r--r-- 1 root root  945 2024-05-24 04:59 android.hardware.audio.output.xml
+-rw-r--r-- 1 root root  820 2024-05-24 04:59 android.hardware.bluetooth.xml
+-rw-r--r-- 1 root root  830 2024-05-24 04:59 android.hardware.bluetooth_le.xml
+-rw-r--r-- 1 root root  933 2024-05-24 04:59 android.hardware.camera.external.xml
+-rw-r--r-- 1 root root  834 2024-05-24 04:59 android.hardware.ethernet.xml
+-rw-r--r-- 1 root root  834 2024-05-24 04:59 android.hardware.hdmi.cec.xml
+-rw-r--r-- 1 root root  949 2024-05-24 04:59 android.hardware.location.xml
+-rw-r--r-- 1 root root  835 2024-05-24 04:59 android.hardware.screen.landscape.xml
+-rw-r--r-- 1 root root  868 2024-05-24 04:59 android.hardware.usb.host.xml
+-rw-r--r-- 1 root root  843 2024-05-24 04:59 android.hardware.wifi.direct.xml
+-rw-r--r-- 1 root root  829 2024-05-24 04:59 android.hardware.wifi.xml
+-rw-r--r-- 1 root root  752 2024-05-24 04:59 android.software.app_widgets.xml
+-rw-r--r-- 1 root root  747 2024-05-24 04:59 android.software.backup.xml
+-rw-r--r-- 1 root root  840 2024-05-24 04:59 android.software.cts.xml
+-rw-r--r-- 1 root root  560 2024-05-24 04:59 android.software.google_atv.xml
+-rw-r--r-- 1 root root  759 2024-05-24 04:59 android.software.picture_in_picture.xml
+-rw-r--r-- 1 root root  753 2024-05-24 04:59 android.software.verified_boot.xml
+-rw-r--r-- 1 root root  775 2024-05-24 04:59 android.software.voice_recognizers.xml
+-rw-r--r-- 1 root root  820 2024-05-24 04:59 com.sdmc.microcast.settings.xml
+-rw-r--r-- 1 root root 1185 2024-05-24 04:59 droidlogic.software.core.xml
+-rw-r--r-- 1 root root  120 2024-05-24 04:59 droidlogic.software.netflix.xml
+-rw-r--r-- 1 root root  806 2024-05-24 04:59 droidlogic.tv.software.core.xml
+
+/vendor/etc/sdmcm:
+total 8
+-rw-r--r-- 1 root root 196 2024-05-24 04:59 sdmctms.ini
+
+/vendor/etc/seccomp_policy:
+total 16
+-rw-r--r-- 1 root root 128 2024-05-24 04:59 mediacodec.policy
+-rw-r--r-- 1 root root 104 2024-05-24 04:59 mediaextractor.policy
+
+/vendor/etc/selinux:
+total 916
+-rw-r--r-- 1 root root 628781 2024-05-24 04:59 plat_pub_versioned.cil
+-rw-r--r-- 1 root root      5 2024-05-24 04:59 plat_sepolicy_vers.txt
+-rw-r--r-- 1 root root  22911 2024-05-24 04:59 vendor_file_contexts
+-rw-r--r-- 1 root root    614 2024-05-24 04:59 vendor_hwservice_contexts
+-rw-r--r-- 1 root root    101 2024-05-24 04:59 vendor_mac_permissions.xml
+-rw-r--r-- 1 root root   2110 2024-05-24 04:59 vendor_property_contexts
+-rw-r--r-- 1 root root    200 2024-05-24 04:59 vendor_seapp_contexts
+-rw-r--r-- 1 root root 219673 2024-05-24 04:59 vendor_sepolicy.cil
+-rw-r--r-- 1 root root     65 2024-05-24 04:59 vndservice_contexts
+
+/vendor/etc/tvconfig:
+total 8
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 pq
+
+/vendor/etc/tvconfig/pq:
+total 1016
+-rw-r--r-- 1 root root 1028096 2024-05-24 04:59 pq.db
+-rw-r--r-- 1 root root    1591 2024-05-24 04:59 pq_default.ini
+
+/vendor/etc/vintf:
+total 24
+-rw-r--r-- 1 root root  453 2024-05-24 04:59 compatibility_matrix.xml
+-rw-r--r-- 1 root root 9807 2024-05-24 04:59 manifest.xml
+
+/vendor/etc/wifi:
+total 148
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 4359
+-rw-r--r-- 1 root root   413 2024-05-24 04:59 bcm_wpa.conf
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 buildin
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 mtk7668
+-rw-r--r-- 1 root root   397 2024-05-24 04:59 mtk_wpa.conf
+-rw-r--r-- 1 root root    82 2024-05-24 04:59 p2p_supplicant.conf
+-rw-r--r-- 1 root root   106 2024-05-24 04:59 p2p_supplicant_overlay.conf
+lrw-r--r-- 1 root root    12 2024-05-24 04:59 qcm_wpa.conf -> rtk_wpa.conf
+-rw-r--r-- 1 root root    82 2024-05-24 04:59 rtk_p2p_supplicant.conf
+-rw-r--r-- 1 root root    38 2024-05-24 04:59 rtk_p2p_supplicant_overlay.conf
+-rw-r--r-- 1 root root   396 2024-05-24 04:59 rtk_wpa.conf
+-rw-r--r-- 1 root root    82 2024-05-24 04:59 rtk_wpa_supplicant.conf
+-rw-r--r-- 1 root root    32 2024-05-24 04:59 rtk_wpa_supplicant_overlay.conf
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 uwe5621
+-rw-r--r-- 1 root root    23 2024-05-24 04:59 uwe_p2p_supplicant_overlay.conf
+-rw-r--r-- 1 root root   409 2024-05-24 04:59 uwe_wpa.conf
+-rw-r--r-- 1 root root    82 2024-05-24 04:59 uwe_wpa_supplicant.conf
+-rw-r--r-- 1 root root    38 2024-05-24 04:59 uwe_wpa_supplicant_overlay.conf
+-rw-r--r-- 1 root root    82 2024-05-24 04:59 wpa_supplicant.conf
+
+/vendor/etc/wifi/4359:
+total 12
+-rw-r--r-- 1 root root 6096 2024-05-24 04:59 nvram_ap6398sa.txt
+
+/vendor/etc/wifi/buildin:
+total 9012
+-rw-r--r-- 1 root root  29113 2024-05-24 04:59 clm_bcm4359c51a2_ag.blob
+-rw-r--r-- 1 root root  19164 2024-05-24 04:59 clm_bcm43751a1_ag.blob
+-rw-r--r-- 1 root root     22 2024-05-24 04:59 config_bcm4339a0_ag.txt
+-rw-r--r-- 1 root root    113 2024-05-24 04:59 config_bcm43436b0.txt
+-rw-r--r-- 1 root root     22 2024-05-24 04:59 config_bcm43438a0.txt
+-rw-r--r-- 1 root root     52 2024-05-24 04:59 config_bcm43438a1.txt
+-rw-r--r-- 1 root root    127 2024-05-24 04:59 config_bcm43455c0_ag.txt
+-rw-r--r-- 1 root root     22 2024-05-24 04:59 config_bcm43456c5_ag.txt
+-rw-r--r-- 1 root root    144 2024-05-24 04:59 config_bcm4356a2_ag.txt
+-rw-r--r-- 1 root root    151 2024-05-24 04:59 config_bcm4359c0_ag.txt
+-rw-r--r-- 1 root root    318 2024-05-24 04:59 config_bcm4359c51a2_ag.txt
+-rw-r--r-- 1 root root 405122 2024-05-24 04:59 fw_awnb197sm.bin
+-rw-r--r-- 1 root root 567196 2024-05-24 04:59 fw_bcm4339a0_ag.bin
+-rw-r--r-- 1 root root 428442 2024-05-24 04:59 fw_bcm43436b0.bin
+-rw-r--r-- 1 root root 424960 2024-05-24 04:59 fw_bcm43436b0_apsta.bin
+-rw-r--r-- 1 root root 326074 2024-05-24 04:59 fw_bcm43438a0.bin
+-rw-r--r-- 1 root root 438523 2024-05-24 04:59 fw_bcm43438a1.bin
+-rw-r--r-- 1 root root 438523 2024-05-24 04:59 fw_bcm43438a1_apsta.bin
+-rw-r--r-- 1 root root 630242 2024-05-24 04:59 fw_bcm43455c0_ag.bin
+-rw-r--r-- 1 root root 611103 2024-05-24 04:59 fw_bcm43456c5_ag.bin
+-rw-r--r-- 1 root root 605647 2024-05-24 04:59 fw_bcm43456c5_ag_apsta.bin
+-rw-r--r-- 1 root root 583136 2024-05-24 04:59 fw_bcm4356a2_ag.bin
+-rw-r--r-- 1 root root 663552 2024-05-24 04:59 fw_bcm4358u_ag.bin
+-rw-r--r-- 1 root root 660070 2024-05-24 04:59 fw_bcm4359c0_ag.bin
+-rw-r--r-- 1 root root 784088 2024-05-24 04:59 fw_bcm4359c51a2_ag.bin
+-rw-r--r-- 1 root root 778848 2024-05-24 04:59 fw_bcm4359c51a2_ag_apsta.bin
+-rw-r--r-- 1 root root 824590 2024-05-24 04:59 fw_bcm43751a1_ag.bin
+-rw-r--r-- 1 root root    956 2024-05-24 04:59 nvram_ap6212.txt
+-rw-r--r-- 1 root root   1039 2024-05-24 04:59 nvram_ap6212a.txt
+-rw-r--r-- 1 root root   1238 2024-05-24 04:59 nvram_ap6236.txt
+-rw-r--r-- 1 root root   2155 2024-05-24 04:59 nvram_ap6255.txt
+-rw-r--r-- 1 root root   2752 2024-05-24 04:59 nvram_ap6256.txt
+-rw-r--r-- 1 root root   7399 2024-05-24 04:59 nvram_ap6271s.txt
+-rw-r--r-- 1 root root   2764 2024-05-24 04:59 nvram_ap62x8.txt
+-rw-r--r-- 1 root root   2373 2024-05-24 04:59 nvram_ap6335.txt
+-rw-r--r-- 1 root root   2658 2024-05-24 04:59 nvram_ap6356.txt
+-rw-r--r-- 1 root root   5861 2024-05-24 04:59 nvram_ap6398s.txt
+-rw-r--r-- 1 root root   8354 2024-05-24 04:59 nvram_ap6398sv.txt
+-rw-r--r-- 1 root root   1017 2024-05-24 04:59 nvram_awnb197sm.txt
+
+/vendor/etc/wifi/mtk7668:
+total 176
+-rw-r--r-- 1 root root 175102 2024-05-24 04:59 mt7668_patch_e2_hdr.bin
+
+/vendor/etc/wifi/uwe5621:
+total 120
+-rw-r--r-- 1 root root 6717 2024-05-24 04:59 wifi_23550001_2ant.ini
+-rw-r--r-- 1 root root 6717 2024-05-24 04:59 wifi_23550001_3ant.ini
+-rw-r--r-- 1 root root 6750 2024-05-24 04:59 wifi_23550002_2ant.ini
+-rw-r--r-- 1 root root 6750 2024-05-24 04:59 wifi_23550002_3ant.ini
+-rw-r--r-- 1 root root 6743 2024-05-24 04:59 wifi_23550003_2ant.ini
+-rw-r--r-- 1 root root 6743 2024-05-24 04:59 wifi_23550003_3ant.ini
+-rw-r--r-- 1 root root 6848 2024-05-24 04:59 wifi_56630000_2ant.ini
+-rw-r--r-- 1 root root 6848 2024-05-24 04:59 wifi_56630000_3ant.ini
+-rw-r--r-- 1 root root 6848 2024-05-24 04:59 wifi_56630001_2ant.ini
+-rw-r--r-- 1 root root 6842 2024-05-24 04:59 wifi_56630001_3ant.ini
+
+/vendor/firmware:
+total 0
+
+/vendor/framework:
+total 252
+-rw-r--r-- 1 root root  13077 2024-05-24 04:59 com.sdmc.microcast.settings.jar
+-rw-r--r-- 1 root root 153388 2024-05-24 04:59 droidlogic-tv.jar
+-rw-r--r-- 1 root root  72098 2024-05-24 04:59 droidlogic.jar
+
+/vendor/lib:
+total 5856
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 egl
+-rw-r--r-- 1 root root    19824 2024-05-24 04:59 eventsreader_jni.so
+drwxr-xr-x 3 root shell    4096 2024-05-24 04:59 firmware
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 hw
+-rw-r--r-- 1 root root    28200 2024-05-24 04:59 libIDburn_d.so
+-rw-r--r-- 1 root root   525708 2024-05-24 04:59 libam_adp.so
+-rw-r--r-- 1 root root  1362620 2024-05-24 04:59 libam_mw.so
+-rw-r--r-- 1 root root    19688 2024-05-24 04:59 libchkdm2016_d.so
+-rw-r--r-- 1 root root    15556 2024-05-24 04:59 libchkdm2016_jni.so
+-rw-r--r-- 1 root root    22064 2024-05-24 04:59 libdm2016_d.so
+-rw-r--r-- 1 root root    83024 2024-05-24 04:59 libextra_d.so
+-rw-r--r-- 1 root root    37184 2024-05-24 04:59 libhdmicec.so
+-rw-r--r-- 1 root root    24392 2024-05-24 04:59 libhdmicec_jni.so
+-rw-r--r-- 1 root root    19740 2024-05-24 04:59 libi2c_d.so
+-rw-r--r-- 1 root root  1264124 2024-05-24 04:59 libicuuc_vendor.so
+-rw-r--r-- 1 root root    19720 2024-05-24 04:59 libidburnerjni.so
+-rw-r--r-- 1 root root    19964 2024-05-24 04:59 libjniuevent.so
+-rw-r--r-- 1 root root    20224 2024-05-24 04:59 liboptimization.so
+-rw-r--r-- 1 root root    19940 2024-05-24 04:59 libremotecontrol_jni.so
+-rw-r--r-- 1 root root    28288 2024-05-24 04:59 libremotecontrolserver.so
+-rw-r--r-- 1 root root   144664 2024-05-24 04:59 libsubjni.so
+-rw-r--r-- 1 root root    60104 2024-05-24 04:59 libsystemcontrol_jni.so
+-rw-r--r-- 1 root root    76044 2024-05-24 04:59 libsystemcontrolclient.so
+-rw-r--r-- 1 root root   114744 2024-05-24 04:59 libsystemcontrolservice.so
+-rw-r--r-- 1 root root    19776 2024-05-24 04:59 libsysup_jni.so
+-rw-r--r-- 1 root root    47044 2024-05-24 04:59 libtv_jni.so
+-rw-r--r-- 1 root root    49964 2024-05-24 04:59 libtvbinder.so
+-rw-r--r-- 1 root root    29072 2024-05-24 04:59 libtvsubtitle_tv.so
+-rw-r--r-- 1 root root   724152 2024-05-24 04:59 libzvbi.so
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 mediacas
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 mediadrm
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 modules
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 soundfx
+drwxr-xr-x 2 root shell    4096 2024-05-24 04:59 teetz
+-rw-r--r-- 1 root root   100904 2024-05-24 04:59 vendor.amlogic.hardware.droidvold@1.0.so
+-rw-r--r-- 1 root root   118072 2024-05-24 04:59 vendor.amlogic.hardware.hdmicec@1.0.so
+-rw-r--r-- 1 root root    62344 2024-05-24 04:59 vendor.amlogic.hardware.remotecontrol@1.0.so
+-rw-r--r-- 1 root root   457272 2024-05-24 04:59 vendor.amlogic.hardware.systemcontrol@1.0.so
+-rw-r--r-- 1 root root   231144 2024-05-24 04:59 vendor.amlogic.hardware.tvserver@1.0.so
+
+/vendor/lib/egl:
+total 1300
+-rw-r--r-- 1 root root 1323112 2024-05-24 04:59 libGLES_mali.so
+
+/vendor/lib/firmware:
+total 8
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 video
+
+/vendor/lib/firmware/video:
+total 0
+
+/vendor/lib/hw:
+total 124
+-rw-r--r-- 1 root root 24692 2024-05-24 04:59 android.hardware.graphics.mapper@2.0-impl-2.1.so
+-rw-r--r-- 1 root root 54372 2024-05-24 04:59 gralloc.amlogic.so
+-rw-r--r-- 1 root root 24736 2024-05-24 04:59 gralloc.default.so
+
+/vendor/lib/mediacas:
+total 0
+
+/vendor/lib/mediadrm:
+total 0
+
+/vendor/lib/modules:
+total 0
+
+/vendor/lib/soundfx:
+total 0
+
+/vendor/lib/teetz:
+total 0
+
+/vendor/overlay:
+total 24
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 BlueOverlay
+-rw-r--r-- 1 root root  8542 2024-05-24 04:59 DroidOverlay.apk
+
+/vendor/overlay/BlueOverlay:
+total 16
+-rw-r--r-- 1 root root 8542 2024-05-24 04:59 BlueOverlay.apk
+
+/vendor/package_config:
+total 0
+
+/vendor/priv-app:
+total 8
+drwxr-xr-x 3 root shell 4096 2024-05-24 04:59 droidlogic-res
+
+/vendor/priv-app/droidlogic-res:
+total 96
+-rw-r--r-- 1 root root  82432 2024-05-24 04:59 droidlogic-res.apk
+drwxr-xr-x 3 root shell  4096 2024-05-24 04:59 lib
+
+/vendor/priv-app/droidlogic-res/lib:
+total 8
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 arm
+
+/vendor/priv-app/droidlogic-res/lib/arm:
+total 8
+lrw-r--r-- 1 root root 27 2024-05-24 04:59 libjniuevent.so -> /vendor/lib/libjniuevent.so
+lrw-r--r-- 1 root root 35 2024-05-24 04:59 libremotecontrol_jni.so -> /vendor/lib/libremotecontrol_jni.so
+
+/vendor/usr:
+total 16
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 idc
+drwxr-xr-x 2 root shell 4096 2024-05-24 04:59 keylayout
+
+/vendor/usr/idc:
+total 40
+-rw-r--r-- 1 root root 1005 2024-05-24 04:59 Vendor_000d_Product_3838.idc
+-rw-r--r-- 1 root root 1005 2024-05-24 04:59 Vendor_0610_Product_1000.idc
+-rw-r--r-- 1 root root   14 2024-05-24 04:59 Vendor_1915_Product_0001.idc
+-rw-r--r-- 1 root root 1005 2024-05-24 04:59 Vendor_248a_Product_8266.idc
+-rw-r--r-- 1 root root 1005 2024-05-24 04:59 Vendor_7545_Product_0015.idc
+
+/vendor/usr/keylayout:
+total 160
+-rw-r--r-- 1 root root 9191 2024-05-24 04:59 Generic.kl
+-rw-r--r-- 1 root root 9247 2024-05-24 04:59 Generic_kk.kl
+-rw-r--r-- 1 root root 1809 2024-05-24 04:59 Vendor_0001_Product_0001.kl
+-rw-r--r-- 1 root root 1784 2024-05-24 04:59 Vendor_000d_Product_3838.kl
+-rw-r--r-- 1 root root  477 2024-05-24 04:59 Vendor_005d_Product_0001.kl
+-rw-r--r-- 1 root root 1399 2024-05-24 04:59 Vendor_005d_Product_0002.kl
+-rw-r--r-- 1 root root 9191 2024-05-24 04:59 Vendor_0484_Product_5738.kl
+-rw-r--r-- 1 root root  492 2024-05-24 04:59 Vendor_0508_Product_0110.kl
+-rw-r--r-- 1 root root 1769 2024-05-24 04:59 Vendor_0610_Product_1000.kl
+-rw-r--r-- 1 root root 1155 2024-05-24 04:59 Vendor_0c45_Product_1109.kl
+-rw-r--r-- 1 root root  474 2024-05-24 04:59 Vendor_1915_Product_0001.kl
+-rw-r--r-- 1 root root  494 2024-05-24 04:59 Vendor_1d5a_Product_c082.kl
+-rw-r--r-- 1 root root 9608 2024-05-24 04:59 Vendor_2252_Product_0120.kl
+-rw-r--r-- 1 root root 1469 2024-05-24 04:59 Vendor_248a_Product_8266.kl
+-rw-r--r-- 1 root root 1167 2024-05-24 04:59 Vendor_7045_Product_1820.kl
+-rw-r--r-- 1 root root 1450 2024-05-24 04:59 Vendor_7545_Product_0015.kl
+
+/vendor/xbin:
+total 960
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 [ -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 [[ -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 adjtimex -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 arp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ash -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 awk -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 base64 -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 basename -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 bbconfig -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 blkid -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 blockdev -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 brctl -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 bunzip2 -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 bzcat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 bzip2 -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cal -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 catv -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chattr -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chcon -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chgrp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chmod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chown -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chroot -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 chvt -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 clear -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cmp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 comm -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cpio -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 crond -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 crontab -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 cut -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 date -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dc -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 deallocvt -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 depmod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 devmem -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 df -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 diff -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dirname -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dmesg -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dnsd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 dos2unix -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 du -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 echo -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ed -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 egrep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 env -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 expand -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 expr -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 false -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fbset -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fbsplash -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fdisk -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fgconsole -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fgrep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 find -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 findfs -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 flash_lock -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 flash_unlock -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 flashcp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 flock -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fold -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 free -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 freeramdisk -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fstrim -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fsync -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ftpget -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ftpput -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 fuser -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 getenforce -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 getopt -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 getsebool -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 grep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 groups -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 gunzip -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 gzip -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 halt -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 head -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 hexdump -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 hwclock -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 id -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ifconfig -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 inetd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 insmod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 install -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ionice -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 iostat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ip -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 kill -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 killall -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 killall5 -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 less -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ln -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 losetup -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ls -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lsattr -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lsmod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lsof -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lspci -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lsusb -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lzcat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lzma -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lzop -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 lzopcat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 man -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 matchpathcon -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 md5sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mesg -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkdir -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkdosfs -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mke2fs -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkfifo -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkfs.ext2 -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkfs.vfat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mknod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mkswap -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mktemp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 modinfo -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 modprobe -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 more -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mount -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mountpoint -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mpstat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 mv -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nanddump -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nandwrite -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nbd-client -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 netstat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nice -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nmeter -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nohup -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 nslookup -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ntpd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 od -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 openvt -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 patch -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pgrep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pidof -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ping -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pipe_progress -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pkill -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pmap -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 poweroff -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 printenv -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 printf -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ps -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pstree -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pwd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 pwdx -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rdate -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rdev -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 readlink -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 realpath -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 reboot -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 renice -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 reset -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 resize -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 restorecon -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rev -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rm -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rmdir -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rmmod -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 route -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 run-parts -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 runcon -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 rx -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sed -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 selinuxenabled -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 seq -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sestatus -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setconsole -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setenforce -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setfiles -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setkeycodes -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setsebool -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setserial -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 setsid -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sh -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sha1sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sha256sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sha3sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sha512sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sleep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 smemcap -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sort -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 split -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 stat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 strings -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 stty -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sum -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 swapoff -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 swapon -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sync -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 sysctl -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tac -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tail -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tar -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 taskset -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tee -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 telnet -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 telnetd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 test -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tftp -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tftpd -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 time -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 timeout -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 top -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 touch -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tr -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 traceroute -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 true -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 ttysize -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 tune2fs -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 umount -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uname -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uncompress -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unexpand -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uniq -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unix2dos -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unlzma -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unlzop -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unxz -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 unzip -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uptime -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 usleep -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uudecode -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 uuencode -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 vi -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 watch -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 wc -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 wget -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 whoami -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 xargs -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 xz -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 xzcat -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 yes -> busybox
+lrwxr-xr-x 1 root shell 7 2024-05-24 04:59 zcat -> busybox

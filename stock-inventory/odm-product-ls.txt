@@ -1,0 +1,56 @@
+/odm:
+total 28
+drwxr-xr-x 3 root root  4096 2024-05-24 04:58 etc
+drwx------ 2 root root 16384 2024-05-24 04:58 lost+found
+
+/odm/etc:
+total 20
+-r--r--r-- 1 root root    0 2024-05-24 04:58 fs_config_dirs
+-r--r--r-- 1 root root   80 2024-05-24 04:58 fs_config_files
+drwxr-xr-x 2 root root 4096 2024-05-24 04:58 selinux
+
+/odm/etc/selinux:
+total 400
+-rw-r--r-- 1 root root 394766 2024-05-24 04:58 precompiled_sepolicy
+-rw-r--r-- 1 root root     65 2024-05-24 04:58 precompiled_sepolicy.plat_and_mapping.sha256
+
+/product:
+total 52
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 app
+-rw------- 1 root root   207 2024-05-24 04:59 build.prop
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 lib
+drwx------ 2 root root 16384 2024-05-24 04:59 lost+found
+drwxr-xr-x 3 root root  4096 2024-05-24 04:59 media
+
+/product/app:
+total 8
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 OTAUpgrade
+
+/product/app/OTAUpgrade:
+total 188
+-rw-r--r-- 1 root root 186892 2024-05-24 04:59 OTAUpgrade.apk
+
+/product/lib:
+total 9736
+drwxr-xr-x 2 root root    4096 2024-05-24 04:59 hw
+-rw-r--r-- 1 root root 3292372 2024-05-24 04:59 libbluetooth-mtk.so
+-rw-r--r-- 1 root root 3297324 2024-05-24 04:59 libbluetooth-rtk.so
+-rw-r--r-- 1 root root   31224 2024-05-24 04:59 libbluetooth-sdmc.so
+-rw-r--r-- 1 root root 3289680 2024-05-24 04:59 libbluetooth-uwe.so
+-rw-r--r-- 1 root root   20052 2024-05-24 04:59 libsurfaceoverlay_jni.so
+
+/product/lib/hw:
+total 108
+-rw-r--r-- 1 root root 105520 2024-05-24 04:59 bootctrl.amlogic.so
+
+/product/media:
+total 8
+drwxr-xr-x 3 root root 4096 2024-05-24 04:59 audio
+
+/product/media/audio:
+total 8
+drwxr-xr-x 2 root root 4096 2024-05-24 04:59 alarms
+
+/product/media/audio/alarms:
+total 20
+-rw-r--r-- 1 root root 16130 2024-05-24 04:59 Alarm_Beep_01.ogg
