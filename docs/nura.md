@@ -102,8 +102,17 @@ Hardware decoding is **not working yet**. `meson-vdec` (staging) needs
 `linux-firmware-meson` (`meson/vdec/gxl_h264.bin`, now a dependency), then
 accepts the stream (the ES parser interrupt fires hundreds of times) but the
 decoder interrupt fires three times and no frame ever comes back. mpv and
-plain `ffmpeg -c:v h264_v4l2m2m` both wait forever. Software decoding of
-720p H.264 takes about 56 % of the four cores. Open item.
+plain `ffmpeg -c:v h264_v4l2m2m` both wait forever (ffmpeg logs
+`output POLLERR` on every packet). Software decoding of 720p H.264 takes
+about 56 % of the four cores. Open item.
+
+Lead: LibreELEC plays and seeks H.264 with this same driver on GXBB (S905),
+the S905X's sibling, using ffmpeg with the Raspberry Pi v4l2_m2m patches
+(reported on LKML in July 2026, in the thread of a 19-patch meson-vdec
+stability series that, by the same report, makes seeking *worse*). So the
+kernel side can work, and stock ffmpeg's stateful-decoder wrapper is the
+suspect. Next test: GStreamer's `v4l2h264dec`, which the driver was
+developed against; if it decodes, fix or replace the ffmpeg side.
 
 ## Wi-Fi
 

@@ -164,3 +164,7 @@ after that.
   Linux that sets the reboot reason.
 - **Burning mode won't run `amlmmc read` before `mmcinfo`**, and then stops
   answering USB altogether.
+- **Two postmarketOS devices on one PC share 172.16.42.1.** With the Jelly
+  Star phone plugged in as well, `172.16.42.1` is whichever USB network came
+  up last. Check `ip -br addr` and the device on the interface (`lsusb -t`)
+  before running `tools/*.sh` or `install-emmc.sh`; they assume the Nebula.
