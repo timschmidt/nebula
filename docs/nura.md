@@ -175,9 +175,23 @@ key, IR 0x8B), which powers the SoC off, as on the stock firmware.
 The CPUs only use WFI when idle: the stock device tree's one PSCI idle state
 has entry and exit latencies of ~1000 s, so no governor ever picks it, on
 Android either. cpufreq (schedutil) spends most of its time at 100 MHz.
-System suspend isn't available: the vendor BL31's suspend is non-standard
-([prior-work.md](prior-work.md)), and nothing could wake the SoC (no RTC,
-no wake-capable key or MCU line found).
+System suspend doesn't work. Suspend-to-RAM through the vendor BL31 is
+non-standard ([prior-work.md](prior-work.md)). Suspend-to-idle needs no
+firmware (`/sys/power/mem_sleep` is `[s2idle]`; with no cpuidle driver the
+CPUs just wait in WFI), and the MCU's UART (`serial1`) is wakeup-capable,
+so it was tried on 2026-12-08: wakeup enabled on `serial1`, disks synced,
+`echo freeze > /sys/power/state`. The SoC went down (USB gadget gone,
+picture dark) and **never came back**: not on the MCU's 30 s heartbeat,
+not on a touch key (the keys lit, which the MCU does by itself), so it took
+a power cut. The line logged after resuming never appeared. Whether a
+driver hangs while suspending or the UART interrupt isn't kept armed is
+unknown: this kernel has no `CONFIG_PM_DEBUG` (no `/sys/power/pm_test`; a
+script that assumed it suspended the projector a second time) and no
+pstore console to keep the last kernel messages across the power cut.
+Next steps, if wanted: a kernel with `PM_DEBUG`, `PSTORE_CONSOLE` and
+`ramoops`, then `pm_test` at `freezer`, `devices`, `platform` to find the
+step that hangs. Until then, standby is the light engine's own (picture
+dark, SoC idle at 100 MHz), with a draw below the gauge's resolution.
 
 ## Video
 
