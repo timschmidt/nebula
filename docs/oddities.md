@@ -80,6 +80,12 @@ order they were found. Each says how it was found and whether it is certain.
   mark-start timing is intact, so the vendor U-Boot and the light engine
   decode it; Linux's NEC decoder, which times marks and spaces separately,
   doesn't.
+- **The power key is a standby indicator, not a button.** The side button
+  and the remote's power key go to the MCU, which does standby itself and
+  holds the SoC's power-key line down for as long as the picture is dark;
+  a long hold cuts the power with no warning. Treating the line as a button
+  (2 s hold → power off) shut the projector down every time standby was
+  used ([nura.md](nura.md#power)).
 - **Switching to HDMI input holds the power button down.** The light engine
   pulls the SoC's power-key line (gpio-keys reports KEY_POWER pressed, no
   release) at the moment it switches. nebula-keyd took that for the button

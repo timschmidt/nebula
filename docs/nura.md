@@ -98,8 +98,8 @@ entered with the remote's IR 0x8B, which powers the SoC off
 
 | Key | Source | Action |
 | --- | --- | --- |
-| Power, short | side button, IR remote | standby: the SoC's HDMI output off (the light engine then turns its LED off), everything else running; again to wake |
-| Power, held 2 s | side button, IR remote | power off (the MCU cuts power, see nebula-mcu) |
+| Power, short | side button, IR remote | standby, done by the light engine itself (the picture goes dark, the SoC keeps running); again to wake. The SoC only sees it as KEY_POWER held while dark: logged, disks synced |
+| Power, held 2-4 s | side button | the MCU cuts the power, with no warning to the SoC (no shutdown) |
 | Power | HDMI-CEC (light engine) | logged only |
 | Any power key at ≤ 5 % battery, not charging | any | power off |
 | Volume up/down, mute | touch keys, remote | PipeWire default sink ±5 % |
@@ -119,7 +119,7 @@ and reads about half what the percentage implies, so it is not used:
 | --- | --- | --- |
 | Picture on, couchfin idle, brightness "automatic" (the stock default) | 85 % → 60 % in 26 min, about 1 %/min: **~1 h 50 min** from full | about 20 W if the pack is 9700 mAh at 3.7 V; SoC 49-51 °C |
 | 1080p H.264 playing (hardware decode) | same rate within the gauge's resolution | CPU 72-76 % idle, SoC 70 °C |
-| HDMI output off (standby) | 58 % held for 6 min; voltage recovered 7.49 → 7.62 V | the LED goes dark, the fan keeps running |
+| HDMI output off | 58 % held for 6 min; voltage recovered 7.49 → 7.62 V | the LED goes dark, the fan keeps running |
 
 Anker rates the Capsule II at about 2.5 h of video. The light is most of
 the draw and the MCU runs it the same way for both systems, so the gap is
@@ -127,14 +127,27 @@ either Anker's figure being optimistic or something besides the SoC drawing
 more than on stock; it has not been measured on Android (Android no longer
 boots here).
 
-**Standby needs the HDMI signal off.** The MCU's 0x5026 `[0]` ("light off"
-in stock Android's sequence) changes nothing visible on its own: the picture
-stays and so does the draw. With the SoC's HDMI connector forced off
-(`/sys/class/drm/card0-HDMI-A-1/status`), the light engine darkens its LED.
-nebula-keyd's standby now does both (nebula-utils r6). The speaker plays HDMI
-audio, so in standby the SoC's Bluetooth music stops too; the long-playing
-speaker mode is the light engine's own (the remote's Bluetooth key, IR
-0x8B), which powers the SoC off, as on the stock firmware.
+**Standby belongs to the light engine.** A tap on the side button, or the
+remote's power key (IR 0x0A), goes to the MCU, which darkens the picture by
+itself and shows it on the SoC's power-button line as a *level*: pressed
+while dark, released when the picture comes back (recorded 2026-12-07: a tap
+at 22:59:13 pressed it, the next tap at 23:04:05 released it). The line
+behaves the same way while the light engine shows its own HDMI input, and
+about 13 s after the SoC's HDMI signal stops (then for ~14 s). Holding the
+side button pulses the line for a second, and 2-4 s into the hold the MCU
+cuts the power: no 0x5030 request, no time to shut down; that boot's
+unsynced logs were lost. So nebula-keyd (nebula-utils r10) never acts on
+the power key any more; it logs it and calls `sync()` on every press.
+Earlier versions treated the level as a held button and powered the
+projector off 2 s into standby.
+
+The MCU's 0x5026 `[0]` ("light off" in stock Android's sequence) changes
+nothing visible. With the SoC's HDMI output forced off
+(`/sys/class/drm/card0-HDMI-A-1/status`), the LED goes dark too, which is
+how the HDMI-off row above was measured. The speaker plays HDMI audio, so in
+the light engine's standby the SoC's Bluetooth music has nowhere to go; the
+long-playing speaker mode is the light engine's own (the remote's Bluetooth
+key, IR 0x8B), which powers the SoC off, as on the stock firmware.
 
 The CPUs only use WFI when idle: the stock device tree's one PSCI idle state
 has entry and exit latencies of ~1000 s, so no governor ever picks it, on

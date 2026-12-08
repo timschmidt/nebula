@@ -5,19 +5,17 @@
  *
  *  - KEY_VOLUMEUP / KEY_VOLUMEDOWN / KEY_MUTE (touch keys, remote):
  *    change the default sink's volume with wpctl, like the stock firmware.
- *  - KEY_POWER from the side button or the IR remote, and KEY_SLEEP from the
- *    MCU: a short press toggles standby (the light engine dark, everything
- *    else running, so the Bluetooth speaker keeps playing); holding the side
- *    button for POWER_HOLD_MS powers off through elogind.  The light engine
- *    turns its LED off only when the SoC's HDMI signal stops (the MCU's
- *    "light" command alone changes nothing visible), so standby also forces
- *    the HDMI connector off, and back to "detect" on waking.
- *  - KEY_POWER from any other device (HDMI-CEC from the light engine) is
- *    only logged: such events have powered the projector off unasked.
- *  - Switching to the HDMI input, the light engine pulls the power-button
- *    line and holds it there (gpio-keys reports a press with no release).
- *    A press during which the SoC's HDMI link to the light engine went down
- *    is the light engine's, not the user's: no power-off, no standby.
+ *  - The power key belongs to the light engine.  The side button and the
+ *    IR remote's power key go to the MCU, which darkens the picture
+ *    (standby) by itself and reports it on the SoC's power-button line as a
+ *    level: pressed while dark, released when the picture is back.  It holds
+ *    the line the same way while on its own HDMI input and while the SoC's
+ *    HDMI signal is missing.  Holding the side button makes the MCU cut the
+ *    power outright 2-4 s later, with no message to the SoC (measured
+ *    2026-12-07).  So nothing here ever powers off or toggles anything on a
+ *    power key: every press is logged and the disks are synced, so that a
+ *    hold that ends in a power cut loses nothing.
+ *  - KEY_SLEEP (the MCU's sleep request, 0x5030) is only logged.
  *  - Except on a critical battery (<= 5 %, not charging), where any power
  *    key powers off: the MCU may signal a flat battery that way.
  *  - Once a minute the battery is checked; at <= 3 % and discharging the
@@ -39,26 +37,20 @@
 #include <unistd.h>
 
 #define MAX_DEVS	32
-#define POWER_HOLD_MS	2000
-#define LIGHT_ATTR	"/sys/bus/serial/devices/serial1-0/light"
 #define BATTERY		"/sys/class/power_supply/nebula-battery/"
 #define CRITICAL_PCT	5
 #define SHUTDOWN_PCT	3
 #define BATTERY_POLL_MS	60000
-#define HDMI_STATUS	"/sys/class/drm/card0-HDMI-A-1/status"
 
 struct dev {
 	int fd;
 	char name[64];
 	char node[32];
-	int power_source;	/* side button or IR remote */
+	int power_source;	/* side button (via the MCU) or IR remote */
 };
 
 static struct dev devs[MAX_DEVS];
 static int ndevs;
-static int standby;
-static long long power_down_ms = -1;
-static int power_from_engine;	/* the current press is the light engine's */
 
 static long long now_ms(void)
 {
@@ -74,18 +66,6 @@ static void run(const char *cmd)
 
 	if (r)
 		printf("'%s' failed (%d)\n", cmd, r);
-}
-
-static void set_light(int on)
-{
-	FILE *f = fopen(LIGHT_ATTR, "w");
-
-	if (!f) {
-		printf("%s: %s\n", LIGHT_ATTR, strerror(errno));
-		return;
-	}
-	fprintf(f, "%d\n", on);
-	fclose(f);
 }
 
 static int read_attr(const char *path, char *buf, int len)
@@ -121,36 +101,6 @@ static void check_battery(void)
 		printf("battery at %d %%: powering off\n", atoi(cap));
 		run("loginctl poweroff");
 	}
-}
-
-/* The light engine is showing its own HDMI input: the SoC's link is down
- * (and not because standby switched it off). */
-static int hdmi_input_active(void)
-{
-	char s[32];
-
-	return !standby && read_attr(HDMI_STATUS, s, sizeof(s)) &&
-	       !strncmp(s, "disconnected", 12);
-}
-
-static void set_hdmi(const char *v)
-{
-	FILE *f = fopen(HDMI_STATUS, "w");
-
-	if (!f) {
-		printf("%s: %s\n", HDMI_STATUS, strerror(errno));
-		return;
-	}
-	fprintf(f, "%s\n", v);
-	fclose(f);
-}
-
-static void toggle_standby(void)
-{
-	standby = !standby;
-	printf("standby %s\n", standby ? "on" : "off");
-	set_light(!standby);
-	set_hdmi(standby ? "off" : "detect");
 }
 
 static void open_dev(const char *node)
@@ -225,28 +175,15 @@ static void key(struct dev *d, int code, int value)
 		break;
 	case KEY_SLEEP:
 		printf("sleep key %d from %s\n", value, d->name);
-		if (value)
-			toggle_standby();
 		break;
 	case KEY_POWER:
-		printf("power key %d from %s\n", value, d->name);
+		printf("power key %d from %s%s\n", value, d->name,
+		       d->power_source ? " (the light engine's standby, HDMI input or a power-off hold)" : "");
+		if (value)
+			sync();
 		if (value && battery_critical()) {
 			printf("battery critical: powering off\n");
 			run("loginctl poweroff");
-			break;
-		}
-		if (!d->power_source)
-			break;
-		if (value) {
-			power_down_ms = now_ms();
-			power_from_engine = 0;
-		} else if (power_from_engine || hdmi_input_active()) {
-			printf("power key released by the light engine (HDMI input)\n");
-			power_down_ms = -1;
-			power_from_engine = 0;
-		} else if (power_down_ms >= 0) {
-			power_down_ms = -1;
-			toggle_standby();
 		}
 		break;
 	}
@@ -276,23 +213,6 @@ int main(void)
 		for (i = 0; i < ndevs; i++)
 			pfd[i] = (struct pollfd){ .fd = devs[i].fd, .events = POLLIN };
 		pfd[ndevs] = (struct pollfd){ .fd = ino, .events = POLLIN };
-		if (power_down_ms >= 0) {
-			long long left = power_down_ms + POWER_HOLD_MS - now_ms();
-
-			if (left <= 0) {
-				power_down_ms = -1;
-				if (hdmi_input_active()) {
-					printf("power key held by the light engine (HDMI input): ignored\n");
-					power_from_engine = 1;
-					continue;
-				}
-				printf("power key held: powering off\n");
-				run("loginctl poweroff");
-				continue;
-			}
-			if (left < timeout)
-				timeout = left;
-		}
 		n = ndevs;
 		if (poll(pfd, n + 1, timeout) < 0 && errno != EINTR)
 			return 1;
