@@ -12,10 +12,17 @@ nebula-keyd > "$XDG_RUNTIME_DIR/nebula-keyd.log" 2>&1 &
 # KEY_BACK (remote, touch keys) means Escape to couchfin and most apps.
 export XKB_DEFAULT_RULES=evdev
 # Video: mpv with LibreELEC's ffmpeg (nebula-mpv), whose V4L2 request hwaccels
-# drive the SoC's decoders (amvdec, kernel 7.3); hwdec comes from
-# /etc/mpv/mpv.conf.  Without it, the system mpv decodes in software.
+# drive the SoC's decoders (amvdec, kernel 7.3).  Without it, the system mpv
+# decodes in software.  What the decoders take for sure goes zero-copy to the
+# compositor (couchfin: --vo=dmabuf-wayland --hwdec=v4l2request): the least
+# CPU, and the right colours, which mpv's own GL output (vo=gpu) doesn't get
+# from these frames on lima (chroma red: one channel of the imported CbCr
+# plane reads as 1.0).  The rest gets /etc/mpv/mpv.conf's v4l2request-copy:
+# hardware when it can, software otherwise, shown either way.
 if [ -x /usr/lib/nebula-mpv/mpv ]; then
 	export COUCHFIN_MPV="${COUCHFIN_MPV:-/usr/lib/nebula-mpv/mpv}"
+	export COUCHFIN_ZEROCOPY="${COUCHFIN_ZEROCOPY-v4l2request}"
+	export COUCHFIN_ZEROCOPY_CODECS="${COUCHFIN_ZEROCOPY_CODECS-h264:8,hevc:10,mpeg2video:8}"
 fi
 # No pointer here: cage draws its arrow in the middle of the picture even with
 # no mouse attached, so the session's cursor theme is an invisible one.

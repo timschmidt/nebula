@@ -1,7 +1,7 @@
 # Helpers for the Anker Nebula Capsule II port.
 pkgname=nebula-utils
 pkgver=1
-pkgrel=18
+pkgrel=19
 pkgdesc="Anker Nebula Capsule II session, Bluetooth speaker agent and helpers"
 url="https://github.com/timschmidt/nebula"
 arch="aarch64"
@@ -29,6 +29,7 @@ source="
 	nebula-miracast.c
 	nebula-miracast.initd
 	nebula-miracast-nm.conf
+	nebula-miracast-dbus.conf
 	nebula-wpa.initd
 	"
 builddir="$srcdir"
@@ -61,8 +62,9 @@ package() {
 	install -Dm755 nebula-splash.initd "$pkgdir"/etc/init.d/nebula-splash
 	install -Dm755 nebula-miracast "$pkgdir"/usr/bin/nebula-miracast
 	install -Dm755 nebula-miracast.initd "$pkgdir"/etc/init.d/nebula-miracast
+	install -Dm644 nebula-miracast-nm.conf "$pkgdir"/etc/NetworkManager/conf.d/60-nebula-miracast.conf
+	install -Dm644 nebula-miracast-dbus.conf "$pkgdir"/usr/share/dbus-1/system.d/nebula-miracast.conf
 	install -Dm755 nebula-wpa.initd "$pkgdir"/etc/init.d/nebula-wpa
-	install -Dm644 nebula-miracast-nm.conf "$pkgdir"/etc/NetworkManager/conf.d/50-nebula-miracast.conf
 
 	# An invisible cursor (one transparent pixel, Xcursor format) for
 	# nebula-session's XCURSOR_PATH
@@ -84,7 +86,7 @@ sha512sums="
 be2e5d164d5acb350134184ebbf6743bb7dcc2f49c33a431eaa5c81de19b189e3d91f2e1bb04399a0ffb92fa0a7e6627d79b9098ac440dd06d639e62d343dab3  logind-nebula.conf
 a110968e88e9957eeffdca281a725b4b37791f93a5271ab0185c7c1f6e37f76d8ed58862012ef0239ed019af2091557a5dd9a875b697d1b92f7d7d4e363351f5  90-nebula.rules
 bfaed9395cadfd283350d8989b7089521fffd3f010188001ac5bad84e0cd984b6a64480b5072bf62e57ec0ac09c0d8ef21345593da4ab12357a39ebb8039332e  nebula-bt-agent.initd
-b8865745b5e73542a58ac89a5b3cc4ecfa1d3c1d19115806e7573b9923f2d610e7028ebcd49a8271c48d1ab2225b8c1563b602b7b40ef6ba90e267ee76d2ee35  nebula-session
+a52c062a0ed59fe4235b4bd5f3c3532b17fa790feb8cc3972cc3e89f802583a17337ab93b2fab662878a02285af5181e5d740766cac9df8054f9f296788f446b  nebula-session
 06be80c093be56742866b8296b08a04cbe79ac69e2c8334ebf58cbcacdff4571f21e6aca8eabfbc26bc6ed14066f487040f198861ee6eacb3d75642f8a003c9f  greetd.toml
 f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2ea087fa5fa3d51988517fa5e550698fd8031824a220a4703  greetd.confd
 24a2f9851b15e7fa19e2b5583685bc8843ff533c60a8db4ab9e292260c472760232c3f1bd8ae0804d6ecbf5ce5e2b879b8081bde4872425e30ab793ce463ef33  swclock-save
@@ -92,8 +94,9 @@ f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2
 50cea9064e06e9de3d192c58478873289f8911ca1e94af45f730ad9aa2a4725e129c50fd7d1529ca09db94c4d87c2970f6775a1808af895e9abee4790083e258  nebula-splash.hook
 353d2faacf8fe8fcf33633eca1bf9dbdec9d5f89ca5b48ce59f469afd2cdd559cf3a1c48774d04d68a94b2f3bf98845da758fec249b929bc107ce1c9a048b98e  nebula-splash.files
 6e869081def9db31bf76ea7d65852c811fba637a7a7b159d9aa4edb91e75c241d58ccb43e7f8f132b83b8509d5ab1930e643a263a5a3622c8fe28db9aba9c9ae  nebula-splash.initd
-1b1aa429702579b36acc113a06aeb029d45e9bca13478e3f816884437d7a62d05c0782ce13dbb88edb2f3625066560bbb7007198d1a86f97b411cc2fa0bf36ed  nebula-miracast.c
+020f37f57c9314d450b8538d4e6e5eb5c41ee8f2020c8773f2da6b3613ff01ff049d2a1ac2c73d0d2a8163a2e6a2aba535960a89394d3036fdcf74868e7d8318  nebula-miracast.c
 ab6bebd0d01d295f1b3469a5d21c59d654ff837344b6463d760fe3d571083cf61da5a8b5db99db9408b0bd28486dac71a3dc6d251f2b4144c8c1854b5878372c  nebula-miracast.initd
-17e2e377c0161a9ec295b800b5a86b76215b2e76f45d39f561790a3c2753f7bf9f57528b5195593ce5ccab18ec12f634e8c928173a74acf69422554723cd62c9  nebula-miracast-nm.conf
+058668188a950b4834c431d0552da87f750308acea6cf924c68cd1a4d20cee4752d7cc4b3f2c8af05f2519d85947113e8f37c5dd3b0d665d53b6797afbaa362c  nebula-miracast-nm.conf
+ad295b57c32996492af5dcb9b38aa8a09be2409b78bba37a1ee420b4a1f19346d9251f1afe3a4ec401191d2ec2583df22ebcb74d3a3c45ce08b233da257996a4  nebula-miracast-dbus.conf
 87c2c30b8d4dafe6c265977f5ee119c8bb042126cb3a11792cf6315f0e3f14fab14c8164b5f64d3bb6410889422e2cfe0900b25719960049b16990e2ab57512e  nebula-wpa.initd
 "

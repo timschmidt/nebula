@@ -14,6 +14,14 @@
  *   - the addresses: from the group owner (IP in EAPOL, or DHCP with busybox
  *     udhcpc), or, when the projector does end up group owner, handed out by
  *     wpa_supplicant and busybox udhcpd;
+ *   - NetworkManager is kept off the groups: it would remove each one the
+ *     moment it starts (1.52: its GroupStarted handler wraps the new
+ *     interface, nothing keeps the wrapper, and disposing it calls
+ *     wpa_supplicant's RemoveInterface).  nebula-utils ships a D-Bus policy
+ *     denying RemoveInterface, and leaves p2p-* unmanaged.  Pairing through
+ *     NetworkManager instead works, but its Connect always asks to be group
+ *     owner, starts a second negotiation alongside the source's, and puts
+ *     the group on the projector's channel, not the source's;
  *   - the WFD session: RTSP to the source (M1 to M7), stating what the
  *     projector decodes in hardware (H.264 up to 1080p60, AAC), answering
  *     keep-alives and asking for key frames.
@@ -67,6 +75,9 @@
 #define TS_PORT		1029	/* to the player, on 127.0.0.1: MPEG-TS */
 #define RTSP_PORT	7236
 #define GO_IP		"192.168.49.1"
+/* WFD device information: primary sink, available for a session, RTSP port
+ * 7236, 50 Mb/s */
+#define WFD_DEV_INFO	"000600111c440032"
 #define DEFAULT_NAME	"Nebula Capsule"
 
 /* Formats offered (WFD 1.0 wfd_video_formats): native 1280x720p60 (CEA
@@ -77,8 +88,12 @@
 
 static void logmsg(const char *fmt, ...)
 {
+	time_t t = time(NULL);
+	char ts[16];
 	va_list ap;
 
+	strftime(ts, sizeof(ts), "%H:%M:%S ", localtime(&t));
+	fputs(ts, stderr);
 	va_start(ap, fmt);
 	vfprintf(stderr, fmt, ap);
 	va_end(ap);
@@ -355,9 +370,47 @@ static char source_ip[64];
 static int source_port = RTSP_PORT;
 static double deadline, listen_refresh, idr_at;
 
-static int rtsp_fd = -1;
+static int rtsp_fd = -1, rtsp_tries;
 static int rtp_fd = -1, ts_fd = -1;	/* the stream: in, and out to the player */
-static unsigned long rtp_packets;
+static unsigned long rtp_packets, rtp_lost, rtp_late, rtp_reordered;
+
+/* Packets back in RTP order.  brcmfmac hands up a burst of received frames
+ * out of order (twenty places apart, measured), losing none; passed on as
+ * they came, the decoder took the jumble for damage: smeared pictures until
+ * the next key frame (which some sources send only when asked), broken
+ * sound.  A packet waits here until the ones before it came, at most
+ * rb_hold; a gap still open then is a loss.  How long the driver keeps a
+ * packet varies: in a burst (a key frame: hundreds of packets at once) one
+ * can come 100-250 ms after its successors (measured).  Waiting long costs
+ * nothing unless a packet really is lost, which is rare; a damaged key frame
+ * (the first above all) costs seconds of garbled picture.  A packet given
+ * up on that still comes lengthens the wait further. */
+#define RB 1024
+#define RB_HOLD_MIN 0.3
+#define RB_HOLD_MAX 0.6
+static double rb_hold = RB_HOLD_MIN, rb_skip_at, rb_late_max;
+static unsigned char rb_data[RB][1500];
+static unsigned short rb_len[RB];
+static unsigned char rb_used[RB];
+static int rb_next = -1, rb_count;
+static double rb_since, idr_lost_at;
+
+/* Until the first H.264 SPS (a key frame starts), nothing goes to the player:
+ * then the latest PAT and PMT, the video PES the SPS is in, and from there
+ * everything.  The player starts on a decodable picture at once, instead of
+ * probing seconds of stream, which it would then play seconds late.  If the
+ * player isn't listening yet (the send is refused: it takes a moment to
+ * start), that key frame went nowhere: waiting again, and asking the source
+ * for another.  Without it, the hardware decoder would be fed pictures that
+ * refer to one it never had: a garbled (red) screen until the source's next
+ * key frame, which some send only when asked. */
+#define TS 188
+static int ts_live;
+static double ts_since, ts_idr_at;
+static unsigned char ts_pat[TS], ts_pmt[TS], ts_pend[256 * TS];
+static int ts_have_pat, ts_have_pmt, ts_pmt_pid = -1, ts_video_pid = -1;
+static size_t ts_npend;
+static unsigned ts_carry;	/* the last bytes of video payload, for start codes across packets */
 static char rbuf[16384];
 static size_t rlen;
 static int cseq = 1, setup_cseq, play_cseq;
@@ -428,6 +481,7 @@ static void end_session(const char *reason, int relisten)
 	if (st != IDLE && st != LISTEN && reason)
 		say("%s", reason);
 	rlen = 0, url[0] = session[0] = source_ip[0] = peer[0] = peer_name[0] = 0;
+	rtsp_tries = 0;
 	setup_cseq = play_cseq = 0, idr_at = 0, deadline = 0;
 	unlink(SOURCE_IP);
 	st = relisten ? LISTEN : IDLE;
@@ -435,6 +489,24 @@ static void end_session(const char *reason, int relisten)
 		wpaf("P2P_LISTEN");
 		listen_refresh = now() + 60;
 	}
+}
+
+/* A group left from an earlier session (the daemon restarted).  Through
+ * wpa_supplicant only: deleting brcmfmac's group interface directly (iw dev
+ * ... del) once hung the chip's SDIO link until the driver was reloaded. */
+static void drop_stale_groups(void)
+{
+	DIR *d = opendir("/sys/class/net");
+	struct dirent *e;
+
+	if (!d)
+		return;
+	while ((e = readdir(d)))
+		if (!strncmp(e->d_name, "p2p-", 4) && strncmp(e->d_name, "p2p-dev-", 8)) {
+			logmsg("removing the stale group %s", e->d_name);
+			wpaf("P2P_GROUP_REMOVE %s", e->d_name);
+		}
+	closedir(d);
 }
 
 static int start_listening(void)
@@ -445,6 +517,7 @@ static int start_listening(void)
 		say("error Wi-Fi Direct isn't available (no wpa_supplicant control socket)");
 		return -1;
 	}
+	drop_stale_groups();
 	snprintf(cmd, sizeof(cmd), "SET device_name %s", name);
 	if (wpa("P2P_SET disabled 0", NULL, 0) < 0 && wpa("P2P_FLUSH", NULL, 0) < 0) {
 		say("error This Wi-Fi doesn't do Wi-Fi Direct");
@@ -456,6 +529,10 @@ static int start_listening(void)
 	wpaf("SET config_methods virtual_push_button");
 	wpaf("SET persistent_reconnect 0");
 	wpaf("SET p2p_go_intent 0");
+	/* as group owner, 2.4 GHz: without a CLM blob the firmware's 5 GHz
+	 * channels are passive, and a source couldn't join (it can still be on
+	 * 5 GHz as the source's client) */
+	wpaf("SET p2p_no_go_freq 4900-5900");
 	/* if the projector is group owner anyway, it hands out addresses
 	 * itself (IP in EAPOL, for sources that do that) */
 	wpaf("SET ip_addr_go " GO_IP);
@@ -469,7 +546,7 @@ static int start_listening(void)
 	}
 	/* device information: primary sink, available for a session, RTSP
 	 * port 7236, 50 Mb/s */
-	wpaf("WFD_SUBELEM_SET 0 000600111c440032");
+	wpaf("WFD_SUBELEM_SET 0 " WFD_DEV_INFO);
 	if (wpaf("P2P_LISTEN") < 0) {
 		say("error Wi-Fi Direct couldn't start listening");
 		wpa_close();
@@ -511,7 +588,12 @@ static void stream_open(void)
 	if (rtp_fd < 0 || ts_fd < 0 || bind(rtp_fd, (void *)&in, sizeof(in)) ||
 	    connect(ts_fd, (void *)&out, sizeof(out)))
 		logmsg("stream: sockets: %s", strerror(errno));
-	rtp_packets = 0;
+	rtp_packets = rtp_lost = rtp_late = rtp_reordered = 0;
+	memset(rb_used, 0, sizeof(rb_used)), rb_next = -1, rb_count = 0, rb_since = 0;
+	rb_hold = RB_HOLD_MIN, rb_skip_at = 0, rb_late_max = 0;
+	ts_live = ts_have_pat = ts_have_pmt = 0, ts_npend = 0, ts_carry = 0;
+	ts_pmt_pid = ts_video_pid = -1;
+	ts_since = now(), ts_idr_at = 0;
 }
 
 static void stream_close(void)
@@ -522,8 +604,200 @@ static void stream_close(void)
 		close(ts_fd);
 	rtp_fd = ts_fd = -1;
 	if (rtp_packets)
-		logmsg("stream: %lu RTP packets", rtp_packets);
+		logmsg("stream: %lu RTP packets: %lu out of order, %lu lost, %lu too late "
+		       "(by up to %.0f ms); waiting at most %.0f ms", rtp_packets, rtp_reordered,
+		       rtp_lost, rtp_late, rb_late_max * 1000, rb_hold * 1000);
 	rtp_packets = 0;
+}
+
+/* Back to waiting for a key frame: the player wasn't there for this one. */
+static void ts_regate(void)
+{
+	if (ts_live)
+		logmsg("stream: the player isn't listening yet; waiting for a key frame");
+	ts_live = ts_have_pat = ts_have_pmt = 0, ts_npend = 0, ts_carry = 0;
+	ts_since = now();
+}
+
+/* -1 if the player isn't listening (an earlier datagram was refused). */
+static int ts_put(const unsigned char *b, size_t n)
+{
+	if (send(ts_fd, b, n, 0) < 0 && errno == ECONNREFUSED)
+		return -1;
+	return 0;
+}
+
+static int ts_send(const unsigned char *b, size_t n)
+{
+	while (n) {	/* seven packets to a datagram, as they came */
+		size_t k = n > 7 * TS ? 7 * TS : n;
+
+		if (ts_put(b, k))
+			return -1;
+		b += k, n -= k;
+	}
+	return 0;
+}
+
+/* A section's start in a TS packet with payload_unit_start: after the
+ * pointer field.  NULL if there's none. */
+static const unsigned char *ts_section(const unsigned char *p, size_t off)
+{
+	if (off >= TS || off + 1 + p[off] + 12 > TS)
+		return NULL;
+	return p + off + 1 + p[off];
+}
+
+/* One TS packet while waiting for the first key frame; 1 once it's live. */
+static int ts_gate(const unsigned char *p)
+{
+	int pid = (p[1] & 0x1f) << 8 | p[2], pusi = p[1] & 0x40, afc = p[3] >> 4 & 3;
+	size_t off = 4, i;
+	const unsigned char *sec;
+
+	if (p[0] != 0x47 || !(afc & 1))
+		return 0;
+	if (afc & 2)
+		off += 1 + p[4];
+	if (pid == 0 && pusi && (sec = ts_section(p, off)) && sec[0] == 0) {
+		/* PAT: the first program's PMT */
+		memcpy(ts_pat, p, TS), ts_have_pat = 1;
+		ts_pmt_pid = (sec[10] & 0x1f) << 8 | sec[11];
+	} else if (pid == ts_pmt_pid && pusi && (sec = ts_section(p, off)) && sec[0] == 2) {
+		/* PMT: the H.264 stream (type 0x1b) */
+		size_t len = (sec[1] & 0x0f) << 8 | sec[2], pil = (sec[10] & 0x0f) << 8 | sec[11];
+		const unsigned char *e = sec + 3 + len - 4, *q = sec + 12 + pil;
+
+		memcpy(ts_pmt, p, TS), ts_have_pmt = 1;
+		for (; q + 5 <= e && q + 5 <= p + TS; q += 5 + ((q[3] & 0x0f) << 8 | q[4]))
+			if (q[0] == 0x1b)
+				ts_video_pid = (q[1] & 0x1f) << 8 | q[2];
+	} else if (pid == ts_video_pid && ts_have_pat && ts_have_pmt) {
+		if (pusi)
+			ts_npend = 0, ts_carry = 0;	/* a new PES */
+		if (ts_npend < sizeof(ts_pend) / TS)
+			memcpy(ts_pend + ts_npend++ * TS, p, TS);
+		for (i = off; i < TS; i++) {	/* 00 00 01, then NAL type 7 */
+			if ((ts_carry & 0xffffff) == 0x000001 && (p[i] & 0x1f) == 7) {
+				if (ts_send(ts_pat, TS) || ts_send(ts_pmt, TS) ||
+				    ts_send(ts_pend, ts_npend * TS))
+					return 0;
+				logmsg("stream: key frame after %.1f s; playing", now() - ts_since);
+				return 1;
+			}
+			ts_carry = ts_carry << 8 | p[i];
+		}
+	}
+	return 0;
+}
+
+/* One RTP payload (MPEG-TS), in order, to the player. */
+static void ts_out(const unsigned char *b, size_t n)
+{
+	size_t k;
+
+	if (ts_live) {
+		if (ts_put(b, n))
+			ts_regate();
+		return;
+	}
+	for (k = 0; k + TS <= n && !ts_live; k += TS)
+		if (ts_gate(b + k)) {
+			ts_live = 1;
+			k += TS;
+			if (k < n && ts_put(b + k, n - k))	/* the rest of this datagram */
+				ts_regate();
+		}
+	if (!ts_live && now() - ts_since > 3 && ts_put(b, n) == 0) {
+		logmsg("stream: no key frame in 3 s; passing everything");
+		ts_live = 1;
+	}
+}
+
+/* Sends what's next in order. */
+static void rb_flush(void)
+{
+	int moved = 0;
+
+	while (rb_used[rb_next % RB]) {
+		int i = rb_next % RB;
+
+		ts_out(rb_data[i], rb_len[i]);
+		rb_used[i] = 0, rb_count--, moved = 1;
+		rb_next = (rb_next + 1) & 0xffff;
+	}
+	if (!rb_count)
+		rb_since = 0;
+	else if (moved || !rb_since)
+		rb_since = now();	/* a gap: from now, the wait for it */
+}
+
+/* Gives up on the gap in front: lost.  A key frame repairs the picture
+ * sooner than the source's next one would (at most one in two seconds:
+ * each is a burst of its own). */
+static void rb_skip(void)
+{
+	while (rb_count && !rb_used[rb_next % RB])
+		rtp_lost++, rb_next = (rb_next + 1) & 0xffff;
+	rb_since = 0, rb_skip_at = now();
+	rb_flush();
+	if (ts_live && now() - idr_lost_at > 2) {
+		idr_lost_at = now();
+		request_idr();
+	}
+}
+
+static void rtp_in(int seq, const unsigned char *b, size_t n)
+{
+	int d;
+
+	if (rb_next < 0)
+		rb_next = seq;
+	d = (seq - rb_next) & 0xffff;
+	if (d >= 0x8000) {	/* behind: already given up on, or a duplicate */
+		if (d >= 0x10000 - RB && rb_skip_at) {
+			/* given up on: it came this long after its gap was */
+			double late = now() - rb_skip_at + rb_hold;
+
+			rtp_late++;
+			if (late > rb_late_max)
+				rb_late_max = late;
+			if (rb_hold < RB_HOLD_MAX) {
+				rb_hold = late * 1.5 > RB_HOLD_MAX ? RB_HOLD_MAX :
+					  late * 1.5 > rb_hold ? late * 1.5 : rb_hold;
+				logmsg("stream: a packet %.0f ms late; waiting up to %.0f ms",
+				       late * 1000, rb_hold * 1000);
+			}
+		}
+		return;
+	}
+	if (d)
+		rtp_reordered++;
+	while (d >= RB) {	/* far ahead: the source skipped, or a long loss */
+		if (!rb_count)
+			rb_next = (seq - RB + 1) & 0xffff;
+		else
+			rb_skip();
+		d = (seq - rb_next) & 0xffff;
+	}
+	if (rb_used[seq % RB] || n > sizeof(rb_data[0]))
+		return;
+	memcpy(rb_data[seq % RB], b, n);
+	rb_len[seq % RB] = n, rb_used[seq % RB] = 1, rb_count++;
+	rb_flush();
+}
+
+/* Called often while packets wait: gaps open too long are losses. */
+static void stream_tick(void)
+{
+	if (rb_count && rb_since && now() - rb_since > rb_hold)
+		rb_skip();
+	/* waiting for a key frame the player gets: one is asked for every
+	 * second (the player's own requests may come before it listens) */
+	if (!ts_live && rtp_packets && now() - ts_idr_at > 1) {
+		ts_idr_at = now();
+		request_idr();
+	}
 }
 
 /* One RTP packet in, its MPEG-TS payload out (RFC 3550 header, with CSRCs,
@@ -551,7 +825,7 @@ static void stream_read(void)
 		if ((ssize_t)hdr >= n)
 			continue;
 		rtp_packets++;
-		(void)!send(ts_fd, b + hdr, n - hdr, 0);
+		rtp_in(b[2] << 8 | b[3], b + hdr, n - hdr);
 	}
 }
 
@@ -593,6 +867,8 @@ static void rtsp_connect(void)
 	}
 	close(rtsp_fd);
 	rtsp_fd = -1;
+	if (rtsp_tries++ % 10 == 0)
+		logmsg("rtsp: %s:%d: %s (try %d)", source_ip, source_port, strerror(err), rtsp_tries);
 	/* the source's server may not be up yet: try again shortly */
 	if (now() > deadline)
 		end_session("error The source didn't answer", 1);
@@ -829,6 +1105,15 @@ static void group_started(const char *line)
 	peer_info(peer);
 	st = ADDRESSING;
 	deadline = now() + 25;
+
+	/* brcmfmac's group interface can be left down: DHCP then fails with
+	 * "Network is down" */
+	char *up[] = { "ip", "link", "set", group_if, "up", NULL };
+	run(up);
+	/* and with power saving on (brcmfmac's default), packets wait for the
+	 * radio's next wake: a laggier, jerkier picture */
+	char *ps[] = { "iw", "dev", group_if, "set", "power_save", "off", NULL };
+	run(ps);
 
 	if (!group_go && ip[0] && go_ip[0]) {	/* IP in EAPOL */
 		struct in_addr m;
@@ -1080,7 +1365,7 @@ int main(int argc, char **argv)
 			p[n] = (struct pollfd){ .fd = rtsp_fd, .events = POLLIN }, ip_r = n++;
 		if (rtp_fd >= 0)
 			p[n] = (struct pollfd){ .fd = rtp_fd, .events = POLLIN }, ip_s = n++;
-		if (poll(p, n, 250) < 0 && errno != EINTR)
+		if (poll(p, n, rb_count ? 10 : 250) < 0 && errno != EINTR)
 			break;
 		t = now();
 
@@ -1142,6 +1427,8 @@ int main(int argc, char **argv)
 			idr_at = 0;
 			request_idr();
 		}
+		if (rtp_fd >= 0)
+			stream_tick();
 	}
 	stop_all();
 	unlink(SOCK);
