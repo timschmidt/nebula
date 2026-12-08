@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+# wpa_supplicant for NetworkManager, as D-Bus activation would start it (-u),
+# plus control sockets in /run/wpa_supplicant for the interfaces NetworkManager
+# adds: nebula-miracast drives Wi-Fi Direct through them.  Started before
+# NetworkManager, it owns the D-Bus name, so activation never runs a second one.
+name="wpa_supplicant (NetworkManager, with control sockets)"
+supervisor=supervise-daemon
+command=/sbin/wpa_supplicant
+command_args="-u -s -O /run/wpa_supplicant"
+
+depend() {
+	need dbus
+	before networkmanager
+	keyword -shutdown
+}
+
+start_pre() {
+	if pgrep -x wpa_supplicant >/dev/null; then
+		eerror "wpa_supplicant runs already (started by D-Bus): this takes effect at the next boot"
+		return 1
+	fi
+	checkpath -d -m 0750 /run/wpa_supplicant
+}

@@ -7,7 +7,7 @@ url="https://github.com/timschmidt/nebula"
 arch="aarch64"
 license="MIT"
 options="!check"
-depends="bluez cage greetd pipewire pipewire-pulse pipewire-spa-bluez wireplumber dbus"
+depends="bluez cage greetd pipewire pipewire-pulse pipewire-spa-bluez wireplumber dbus busybox-extras wpa_supplicant"
 makedepends="glib-dev linux-headers"
 # Its /etc/conf.d/greetd points greetd at the projector session.
 replaces="greetd-openrc"
@@ -29,6 +29,7 @@ source="
 	nebula-miracast.c
 	nebula-miracast.initd
 	nebula-miracast-nm.conf
+	nebula-wpa.initd
 	"
 builddir="$srcdir"
 
@@ -60,6 +61,7 @@ package() {
 	install -Dm755 nebula-splash.initd "$pkgdir"/etc/init.d/nebula-splash
 	install -Dm755 nebula-miracast "$pkgdir"/usr/bin/nebula-miracast
 	install -Dm755 nebula-miracast.initd "$pkgdir"/etc/init.d/nebula-miracast
+	install -Dm755 nebula-wpa.initd "$pkgdir"/etc/init.d/nebula-wpa
 	install -Dm644 nebula-miracast-nm.conf "$pkgdir"/etc/NetworkManager/conf.d/50-nebula-miracast.conf
 
 	# An invisible cursor (one transparent pixel, Xcursor format) for
@@ -93,4 +95,5 @@ f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2
 ece106c86e880ab71cd873100eacedba5211a4d6c0ac32104422e88b62887fb999e8079be84bbbbae584f4371c030ee8f521fdaa6dac4c353de6fbc5fb29b1ce  nebula-miracast.c
 ab6bebd0d01d295f1b3469a5d21c59d654ff837344b6463d760fe3d571083cf61da5a8b5db99db9408b0bd28486dac71a3dc6d251f2b4144c8c1854b5878372c  nebula-miracast.initd
 17e2e377c0161a9ec295b800b5a86b76215b2e76f45d39f561790a3c2753f7bf9f57528b5195593ce5ccab18ec12f634e8c928173a74acf69422554723cd62c9  nebula-miracast-nm.conf
+87c2c30b8d4dafe6c265977f5ee119c8bb042126cb3a11792cf6315f0e3f14fab14c8164b5f64d3bb6410889422e2cfe0900b25719960049b16990e2ab57512e  nebula-wpa.initd
 "

@@ -3,6 +3,8 @@
 rc-update add crond default >/dev/null 2>&1
 # ends the boot animation before greetd
 rc-update add nebula-splash default >/dev/null 2>&1
+# wpa_supplicant with control sockets (for nebula-miracast), before NetworkManager
+rc-update add nebula-wpa default >/dev/null 2>&1
 # the Miracast sink, idle until couchfin asks for it
 rc-update add nebula-miracast default >/dev/null 2>&1
 exit 0
