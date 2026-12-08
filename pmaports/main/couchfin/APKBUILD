@@ -2,8 +2,8 @@
 # Built from this port's fork: https://github.com/timschmidt/couchfin
 pkgname=couchfin
 pkgver=0.5.0
-_commit=b24d33f9cb51c886f6c600f8a944cfe208bb0ed5
-pkgrel=7
+_commit=6d87be28e415133050622e9ff2a2712c6e113381
+pkgrel=8
 pkgdesc="Fast, remote-first Jellyfin client for the TV"
 url="https://github.com/timschmidt/couchfin"
 arch="aarch64"
@@ -33,5 +33,5 @@ remote() {
 }
 
 sha512sums="
-d85e9da683b3cac718c66dec5f04ef735a415fffbe9ab0cb060e15d39d6d69a5880193c2354ffc664dba9015440cdc392db6e156787a7b33b47057239578baa5  couchfin-b24d33f9cb51c886f6c600f8a944cfe208bb0ed5.tar.gz
+cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e  -
 "
