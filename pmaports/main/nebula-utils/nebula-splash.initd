@@ -7,15 +7,27 @@ depend() {
 	before greetd
 }
 
+# The animation's processes, by executable: this script runs under the same
+# name (openrc-run), so pkill/pgrep by name would find it too.
+splash_pids() {
+	for exe in /proc/[0-9]*/exe; do
+		case "$(readlink "$exe" 2>/dev/null)" in
+		/usr/bin/nebula-splash*) p=${exe#/proc/}; echo "${p%/exe}" ;;
+		esac
+	done
+}
+
 start() {
 	ebegin "Ending the boot animation"
-	pkill -TERM -x nebula-splash 2>/dev/null
+	pids=$(splash_pids)
+	[ -n "$pids" ] && kill -TERM $pids 2>/dev/null
 	# it fades out in under half a second, then gives the display back
 	i=0
-	while pgrep -x nebula-splash >/dev/null && [ $i -lt 20 ]; do
+	while [ -n "$(splash_pids)" ] && [ $i -lt 20 ]; do
 		sleep 0.1
 		i=$((i + 1))
 	done
-	pkill -KILL -x nebula-splash 2>/dev/null
+	pids=$(splash_pids)
+	[ -n "$pids" ] && kill -KILL $pids 2>/dev/null
 	eend 0
 }
