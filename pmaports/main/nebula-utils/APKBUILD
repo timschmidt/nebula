@@ -1,7 +1,7 @@
 # Helpers for the Anker Nebula Capsule II port.
 pkgname=nebula-utils
 pkgver=1
-pkgrel=14
+pkgrel=15
 pkgdesc="Anker Nebula Capsule II session, Bluetooth speaker agent and helpers"
 url="https://github.com/timschmidt/nebula"
 arch="aarch64"
@@ -58,7 +58,7 @@ package() {
 
 sha512sums="
 39364743b64ccabab78a792d769fd3ed7ab47ca8f4ad4f8ccd96f52d454e34631128a8d86ae4851825c34fb6ce082fab1ba2ff7e8cf47fa8546ba3497696366f  nebula-bt-agent.c
-86a233527233f705ade6d00fb2b9bbc916bb19cb86dd8f1c937343bf7234cea7a019550e780e15f5edcdfa3029f5d31ef75a78bcef36a459bbbe8895b5b432ce  nebula-keyd.c
+1980d79f998037025d951c3f4a6aeb7808e981842373809b6350d7c2017fac177d8c249a0e25cad0c7a45aa7ba1cb22d2e8961f0835fb1c9c4bb169525cc5f0d  nebula-keyd.c
 be2e5d164d5acb350134184ebbf6743bb7dcc2f49c33a431eaa5c81de19b189e3d91f2e1bb04399a0ffb92fa0a7e6627d79b9098ac440dd06d639e62d343dab3  logind-nebula.conf
 a110968e88e9957eeffdca281a725b4b37791f93a5271ab0185c7c1f6e37f76d8ed58862012ef0239ed019af2091557a5dd9a875b697d1b92f7d7d4e363351f5  90-nebula.rules
 bfaed9395cadfd283350d8989b7089521fffd3f010188001ac5bad84e0cd984b6a64480b5072bf62e57ec0ac09c0d8ef21345593da4ab12357a39ebb8039332e  nebula-bt-agent.initd

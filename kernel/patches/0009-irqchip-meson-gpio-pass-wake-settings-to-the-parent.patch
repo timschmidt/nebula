@@ -1,0 +1,20 @@
+From: Nebula port
+Subject: [PATCH] irqchip/meson-gpio: pass wake settings to the parent
+
+The meson8-style irq_chip had no irq_set_wake, so enable_irq_wake() on a
+GPIO interrupt failed with -ENXIO: the interrupt was never armed as a
+wakeup source, got disabled for suspend, and the edge was only replayed
+after something else woke the system (seen on the Nebula Capsule II with
+the light engine's standby line on GPIOAO_6). Forward it to the GIC, which
+skips it (IRQCHIP_SKIP_SET_WAKE), so the wakeup is armed in the core.
+
+--- a/drivers/irqchip/irq-meson-gpio.c
++++ b/drivers/irqchip/irq-meson-gpio.c
+@@ -448,6 +448,7 @@
+ 	.irq_eoi		= irq_chip_eoi_parent,
+ 	.irq_set_type		= meson_gpio_irq_set_type,
+ 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
++	.irq_set_wake		= irq_chip_set_wake_parent,
+ #ifdef CONFIG_SMP
+ 	.irq_set_affinity	= irq_chip_set_affinity_parent,
+ #endif

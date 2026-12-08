@@ -1,0 +1,36 @@
+From: Nebula port
+Subject: [PATCH] tty: serial: meson: keep the interrupt of a wakeup-source UART
+
+The Nebula Capsule II's light-engine MCU (a serdev client) reports touch
+keys and power requests over uart_AO_B and should wake the system from
+suspend-to-idle on those, but not on its 30 s heartbeat. With the
+"wakeup-source" property, the UART's interrupt is requested with
+IRQF_NO_SUSPEND, so received bytes still reach the client while the system
+sleeps and the client decides whether to wake it (pm_wakeup_hard_event()),
+as Documentation/power/suspend-and-interrupts.rst describes.
+
+--- a/drivers/tty/serial/meson_uart.c
++++ b/drivers/tty/serial/meson_uart.c
+@@ -301,7 +301,7 @@
+ 
+ 	uart_port_unlock_irqrestore(port, flags);
+ 
+-	ret = request_irq(port->irq, meson_uart_interrupt, 0,
++	ret = request_irq(port->irq, meson_uart_interrupt, port->irqflags,
+ 			  port->name, port);
+ 
+ 	return ret;
+@@ -770,6 +770,13 @@
+ 	port->ops = &meson_uart_ops;
+ 	port->fifosize = fifosize;
+ 	port->private_data = (void *)priv_data;
++	/*
++	 * A device behind this UART that wakes the system (a serdev client
++	 * calling pm_wakeup_hard_event()) needs the receive interrupt to keep
++	 * working while the system is suspended to idle.
++	 */
++	if (of_property_read_bool(pdev->dev.of_node, "wakeup-source"))
++		port->irqflags |= IRQF_NO_SUSPEND;
+ 
+ 	meson_ports[pdev->id] = port;
+ 	platform_set_drvdata(pdev, port);

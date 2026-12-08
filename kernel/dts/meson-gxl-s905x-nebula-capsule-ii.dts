@@ -199,9 +199,19 @@
 	status = "okay";
 	pinctrl-0 = <&uart_ao_b_pins>;
 	pinctrl-names = "default";
+	/* receives through suspend: the MCU driver wakes on keys (patch 0007) */
+	wakeup-source;
 
 	mcu {
 		compatible = "anker,nebula-capsule-ii-mcu";
+		/*
+		 * The standby line (also gpio-keys-polled's KEY_POWER), low
+		 * while the light engine is dark: its rising edge, the picture
+		 * coming back, wakes the system. The GXL GPIO interrupt
+		 * controller numbers GPIOAO_0..9 as 0..9 and can't do both edges.
+		 */
+		interrupts-extended = <&gpio_intc 6 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "standby";
 	};
 };
 
@@ -229,4 +239,9 @@
  */
 &vpu {
 	amlogic,overscan-margins = <22 12 22 12>;
+};
+
+/* The remote wakes the system from suspend-to-idle (patch 0008). */
+&ir {
+	wakeup-source;
 };

@@ -26,10 +26,15 @@
 #include <linux/arm-smccc.h>
 #include <linux/delay.h>
 #include <linux/input.h>
+#include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
+#include <linux/of_irq.h>
+#include <linux/pm.h>
+#include <linux/pm_wakeirq.h>
+#include <linux/pm_wakeup.h>
 #include <linux/power_supply.h>
 #include <linux/reboot.h>
 #include <linux/serdev.h>
@@ -94,6 +99,17 @@
 static bool trace;
 module_param(trace, bool, 0644);
 MODULE_PARM_DESC(trace, "Log every frame received from the MCU");
+
+/*
+ * Waking the system: the UART's interrupt keeps running through
+ * suspend-to-idle (the "wakeup-source" property on uart_AO_B), and touch
+ * keys and power requests wake the system (if power/wakeup of this device is
+ * enabled, the default). The heartbeat, every ~30 s, doesn't, unless this
+ * is set: a way to test suspend and resume with nobody at the projector.
+ */
+static bool wake_heartbeat;
+module_param(wake_heartbeat, bool, 0644);
+MODULE_PARM_DESC(wake_heartbeat, "Wake the system on the MCU's heartbeat too (testing)");
 
 /*
  * The speaker is driven by the light engine from HDMI audio.  At the MCU's
@@ -465,8 +481,11 @@ static void nebula_event(struct nebula_mcu *mcu, u32 serial, u16 cmd,
 
 	switch (cmd) {
 	case MEV_HEARTBEAT:
+		if (wake_heartbeat)
+			pm_wakeup_hard_event(mcu->dev);
 		break;
 	case MEV_KEY:
+		pm_wakeup_hard_event(mcu->dev);
 		if (n >= 2 && p[1] >= 1 && p[1] <= ARRAY_SIZE(nebula_keymap)) {
 			input_report_key(mcu->input, nebula_keymap[p[1] - 1], p[0]);
 			input_sync(mcu->input);
@@ -495,6 +514,7 @@ static void nebula_event(struct nebula_mcu *mcu, u32 serial, u16 cmd,
 	case MEV_POWER:
 		if (n < 1)
 			break;
+		pm_wakeup_hard_event(mcu->dev);
 		dev_info(mcu->dev, "MCU requests %s\n",
 			 p[0] == 0 ? "sleep" : p[0] == 1 ? "power off" : "reboot");
 		if (p[0] == 0) {
@@ -870,6 +890,20 @@ static int nebula_power_off_prepare(struct sys_off_data *data)
 	return NOTIFY_DONE;
 }
 
+/*
+ * The MCU's standby line (GPIOAO_6, the "power" key: low while the light
+ * engine is dark) through the GPIO interrupt controller, on the edge where
+ * the picture comes back: wakes the system when the side button or the
+ * remote ends standby. Optional ("standby" in interrupt-names).
+ */
+static irqreturn_t nebula_standby_irq(int irq, void *data)
+{
+	struct nebula_mcu *mcu = data;
+
+	pm_wakeup_hard_event(mcu->dev);
+	return IRQ_HANDLED;
+}
+
 /* ---- probe ------------------------------------------------------------ */
 
 static int nebula_probe(struct serdev_device *serdev)
@@ -877,7 +911,7 @@ static int nebula_probe(struct serdev_device *serdev)
 	struct device *dev = &serdev->dev;
 	struct power_supply_config psy_cfg = {};
 	struct nebula_mcu *mcu;
-	int ret, i;
+	int ret, i, irq;
 
 	mcu = devm_kzalloc(dev, sizeof(*mcu), GFP_KERNEL);
 	if (!mcu)
@@ -948,9 +982,45 @@ static int nebula_probe(struct serdev_device *serdev)
 	if (ret)
 		return ret;
 
+	ret = devm_device_init_wakeup(dev);
+	if (ret)
+		return ret;
+
+	irq = of_irq_get_byname(dev->of_node, "standby");
+	if (irq == -EPROBE_DEFER)
+		return irq;
+	if (irq > 0) {
+		ret = devm_request_irq(dev, irq, nebula_standby_irq, 0,
+				       "nebula-standby", mcu);
+		if (ret)
+			return dev_err_probe(dev, ret, "standby interrupt\n");
+		ret = devm_pm_set_wake_irq(dev, irq);
+		if (ret)
+			return ret;
+	}
+
 	schedule_delayed_work(&mcu->poll_work, 0);
 	return 0;
 }
+
+/* No battery polling while suspended: its requests wait on timers. */
+static int nebula_suspend(struct device *dev)
+{
+	struct nebula_mcu *mcu = dev_get_drvdata(dev);
+
+	cancel_delayed_work_sync(&mcu->poll_work);
+	return 0;
+}
+
+static int nebula_resume(struct device *dev)
+{
+	struct nebula_mcu *mcu = dev_get_drvdata(dev);
+
+	schedule_delayed_work(&mcu->poll_work, 0);
+	return 0;
+}
+
+static DEFINE_SIMPLE_DEV_PM_OPS(nebula_pm_ops, nebula_suspend, nebula_resume);
 
 static void nebula_remove(struct serdev_device *serdev)
 {
@@ -973,6 +1043,7 @@ static struct serdev_device_driver nebula_driver = {
 		.name = "nebula-mcu",
 		.of_match_table = nebula_of_match,
 		.dev_groups = nebula_groups,
+		.pm = pm_sleep_ptr(&nebula_pm_ops),
 	},
 };
 module_serdev_device_driver(nebula_driver);

@@ -17,6 +17,12 @@
  *    hold that ends in a power cut loses nothing.  When the picture goes
  *    dark, a video playing in couchfin is paused (mpv's IPC socket), as
  *    stock Android paused apps on screen-off; it stays paused on waking.
+ *  - Standby suspends the SoC, as on stock Android (KEY_POWER, then
+ *    goToSleep and the vendor firmware's suspend): after STANDBY_SUSPEND_MS
+ *    of a dark light engine, `loginctl suspend` (suspend-to-idle).  The
+ *    line coming back up wakes it (nebula-mcu's "standby" interrupt), as do
+ *    the remote (meson-ir) and the touch keys; woken but still dark, it
+ *    suspends again after RESUSPEND_MS.
  *  - KEY_SLEEP is the MCU's sleep request (0x5030 [0]), on which stock
  *    Android called goToSleep(): picture off, apps paused.  Here: the video
  *    pauses and the HDMI output goes off, which darkens the light engine
@@ -61,9 +67,13 @@
 #define IMAGE_MODE	"/sys/bus/serial/devices/serial1-0/image_mode"
 #define MODE_AUTO	0
 #define MODE_BATTERY	2
+#define STANDBY_SUSPEND_MS	5000	/* dark this long: suspend */
+#define RESUSPEND_MS		15000	/* woken, still dark: suspend again */
 #define ECO_MARK	"/.local/state/nebula-keyd-eco"	/* under $HOME */
 
 static int asleep;	/* after the MCU's sleep request, until a key */
+static long long suspend_at;	/* CLOCK_MONOTONIC ms; 0: none due */
+static long long slept_ms;	/* CLOCK_BOOTTIME - CLOCK_MONOTONIC */
 
 struct dev {
 	int fd;
@@ -75,12 +85,17 @@ struct dev {
 static struct dev devs[MAX_DEVS];
 static int ndevs;
 
-static long long now_ms(void)
+static long long clock_ms(clockid_t c)
 {
 	struct timespec ts;
 
-	clock_gettime(CLOCK_MONOTONIC, &ts);
+	clock_gettime(c, &ts);
 	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
+}
+
+static long long now_ms(void)
+{
+	return clock_ms(CLOCK_MONOTONIC);
 }
 
 static void run(const char *cmd)
@@ -296,6 +311,9 @@ static void key(struct dev *d, int code, int value)
 			sync();
 		if (value && d->power_source)
 			pause_video();
+		/* Not while asleep: that press is the light engine's own. */
+		if (!strcmp(d->name, "gpio-keys-polled") && !asleep)
+			suspend_at = value ? now_ms() + STANDBY_SUSPEND_MS : 0;
 		if (value && battery_critical()) {
 			printf("battery critical: powering off\n");
 			run("loginctl poweroff");
@@ -303,6 +321,46 @@ static void key(struct dev *d, int code, int value)
 		break;
 	}
 	fflush(stdout);
+}
+
+/* Is the light engine dark now (the standby line, gpio-keys-polled)? */
+static int standby(void)
+{
+	unsigned long keys[KEY_MAX / (8 * sizeof(long)) + 1];
+	int i;
+
+	for (i = 0; i < ndevs; i++) {
+		if (strcmp(devs[i].name, "gpio-keys-polled"))
+			continue;
+		memset(keys, 0, sizeof(keys));
+		if (ioctl(devs[i].fd, EVIOCGKEY(sizeof(keys)), keys) < 0)
+			return 0;
+		return !!(keys[KEY_POWER / (8 * sizeof(long))] &
+			  (1UL << (KEY_POWER % (8 * sizeof(long)))));
+	}
+	return 0;
+}
+
+static void check_suspend(void)
+{
+	long long s = clock_ms(CLOCK_BOOTTIME) - now_ms();
+
+	/* Suspended time shows as CLOCK_BOOTTIME pulling ahead. */
+	if (s - slept_ms > 1000) {
+		printf("resumed after %lld s suspended\n", (s - slept_ms) / 1000);
+		if (!suspend_at)
+			suspend_at = now_ms() + RESUSPEND_MS;
+	}
+	slept_ms = s;
+	if (!suspend_at || now_ms() < suspend_at)
+		return;
+	suspend_at = 0;
+	if (asleep || !standby())
+		return;
+	printf("light engine dark: suspending\n");
+	fflush(stdout);
+	sync();
+	run("loginctl suspend");
 }
 
 int main(void)
@@ -315,6 +373,7 @@ int main(void)
 	ino = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
 	inotify_add_watch(ino, "/dev/input", IN_CREATE | IN_ATTRIB);
 	scan();
+	slept_ms = clock_ms(CLOCK_BOOTTIME) - now_ms();
 
 	for (;;) {
 		int timeout;
@@ -323,7 +382,13 @@ int main(void)
 			check_battery();
 			next_battery = now_ms() + BATTERY_POLL_MS;
 		}
+		check_suspend();
 		timeout = next_battery - now_ms();
+		if (suspend_at && suspend_at - now_ms() < timeout)
+			timeout = suspend_at > now_ms() ? suspend_at - now_ms() : 0;
+		/* Wake now and then to notice a resume with no key behind it. */
+		if (timeout > 5000)
+			timeout = 5000;
 
 		for (i = 0; i < ndevs; i++)
 			pfd[i] = (struct pollfd){ .fd = devs[i].fd, .events = POLLIN };

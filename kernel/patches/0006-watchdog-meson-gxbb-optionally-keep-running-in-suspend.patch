@@ -1,0 +1,32 @@
+From: Nebula port
+Subject: [PATCH] watchdog: meson_gxbb: optionally keep running in suspend
+
+A debugging aid for system suspend on a board with no serial console: with
+meson_gxbb_wdt.keep_in_suspend=1 (also writable at runtime), a watchdog that
+userspace has started stays armed while the system sleeps, so a suspend that
+never resumes ends in a watchdog reset, and the RAM-backed pstore console
+keeps the kernel's last messages. Off by default: normal behaviour unchanged.
+
+--- a/drivers/watchdog/meson_gxbb_wdt.c
++++ b/drivers/watchdog/meson_gxbb_wdt.c
+@@ -38,6 +38,11 @@
+ MODULE_PARM_DESC(timeout, "Watchdog heartbeat in seconds="
+ 		 __MODULE_STRING(DEFAULT_TIMEOUT) ")");
+ 
++static bool keep_in_suspend;
++module_param(keep_in_suspend, bool, 0644);
++MODULE_PARM_DESC(keep_in_suspend, "Keep a running watchdog running through system sleep, "
++		 "so a suspend that never resumes resets the SoC (default=0)");
++
+ struct meson_gxbb_wdt {
+ 	void __iomem *reg_base;
+ 	struct watchdog_device wdt_dev;
+@@ -133,7 +138,7 @@
+ {
+ 	struct meson_gxbb_wdt *data = dev_get_drvdata(dev);
+ 
+-	if (watchdog_active(&data->wdt_dev))
++	if (watchdog_active(&data->wdt_dev) && !keep_in_suspend)
+ 		meson_gxbb_wdt_stop(&data->wdt_dev);
+ 
+ 	return 0;

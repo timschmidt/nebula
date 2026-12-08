@@ -1,0 +1,56 @@
+From: Nebula port
+Subject: [PATCH] media: rc: meson-ir: wake the system with the "wakeup-source" property
+
+The receiver used to stop decoding in suspend. With "wakeup-source" in the
+DT, it keeps decoding and its interrupt is armed as a wakeup interrupt, so a
+remote's key press wakes the system from suspend-to-idle (the frame itself
+is usually lost to the resume). Can be turned off at runtime through the
+device's power/wakeup file.
+
+--- a/drivers/media/rc/meson-ir.c
++++ b/drivers/media/rc/meson-ir.c
+@@ -166,6 +166,7 @@
+ 	struct regmap	*reg;
+ 	struct rc_dev	*rc;
+ 	spinlock_t	lock;
++	int		irq;
+ };
+ 
+ static struct regmap_config meson_ir_regmap_config = {
+@@ -523,6 +524,13 @@
+ 		return ret;
+ 	}
+ 
++	ir->irq = irq;
++	if (of_property_read_bool(node, "wakeup-source")) {
++		ret = devm_device_init_wakeup(dev);
++		if (ret)
++			return ret;
++	}
++
+ 	dev_info(dev, "receiver initialized\n");
+ 
+ 	return 0;
+@@ -571,6 +579,11 @@
+ {
+ 	struct meson_ir *ir = dev_get_drvdata(dev);
+ 
++	if (device_may_wakeup(dev)) {
++		disable_irq_wake(ir->irq);
++		return 0;
++	}
++
+ 	if (ir->param->support_hw_decoder)
+ 		meson_ir_hw_decoder_init(ir->rc, &ir->rc->enabled_protocols);
+ 	else
+@@ -584,6 +597,10 @@
+ 	struct meson_ir *ir = dev_get_drvdata(dev);
+ 	unsigned long flags;
+ 
++	/* A wakeup receiver keeps decoding: the next frame wakes the system. */
++	if (device_may_wakeup(dev))
++		return enable_irq_wake(ir->irq);
++
+ 	spin_lock_irqsave(&ir->lock, flags);
+ 	regmap_update_bits(ir->reg, IR_DEC_REG1, IR_DEC_REG1_ENABLE, 0);
+ 	spin_unlock_irqrestore(&ir->lock, flags);
