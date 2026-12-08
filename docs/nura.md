@@ -98,7 +98,7 @@ entered with the remote's IR 0x8B, which powers the SoC off
 
 | Key | Source | Action |
 | --- | --- | --- |
-| Power, short | side button, IR remote | standby, done by the light engine itself (the picture goes dark, the SoC keeps running); again to wake. The SoC only sees it as KEY_POWER held while dark: logged, disks synced |
+| Power, short | side button, IR remote | standby, done by the light engine itself (the picture goes dark); again to wake. The SoC sees it as KEY_POWER held while dark: logged, disks synced, a playing video paused, and 5 s later the SoC suspends (suspend-to-idle) until the picture comes back, a remote key or a touch key |
 | Power, held 2-4 s | side button | the MCU cuts the power, with no warning to the SoC (no shutdown) |
 | Power | HDMI-CEC (light engine) | logged only |
 | Any power key at ≤ 5 % battery, not charging | any | power off |

@@ -105,11 +105,13 @@ MODULE_PARM_DESC(trace, "Log every frame received from the MCU");
  * suspend-to-idle (the "wakeup-source" property on uart_AO_B), and touch
  * keys and power requests wake the system (if power/wakeup of this device is
  * enabled, the default). The heartbeat, every ~30 s, doesn't, unless this
- * is set: a way to test suspend and resume with nobody at the projector.
+ * is set: a way to test suspend and resume, or measure a long suspend, with
+ * nobody at the projector. N wakes on every Nth heartbeat since suspending.
  */
-static bool wake_heartbeat;
-module_param(wake_heartbeat, bool, 0644);
-MODULE_PARM_DESC(wake_heartbeat, "Wake the system on the MCU's heartbeat too (testing)");
+static unsigned int wake_heartbeats;
+module_param(wake_heartbeats, uint, 0644);
+MODULE_PARM_DESC(wake_heartbeats, "Wake the system on every Nth MCU heartbeat in suspend (testing; 0: never)");
+static unsigned int heartbeats;
 
 /*
  * The speaker is driven by the light engine from HDMI audio.  At the MCU's
@@ -481,7 +483,7 @@ static void nebula_event(struct nebula_mcu *mcu, u32 serial, u16 cmd,
 
 	switch (cmd) {
 	case MEV_HEARTBEAT:
-		if (wake_heartbeat)
+		if (wake_heartbeats && ++heartbeats % wake_heartbeats == 0)
 			pm_wakeup_hard_event(mcu->dev);
 		break;
 	case MEV_KEY:
@@ -1009,6 +1011,7 @@ static int nebula_suspend(struct device *dev)
 	struct nebula_mcu *mcu = dev_get_drvdata(dev);
 
 	cancel_delayed_work_sync(&mcu->poll_work);
+	heartbeats = 0;
 	return 0;
 }
 

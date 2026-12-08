@@ -155,6 +155,48 @@ source (khadas/u-boot `drivers/usb/gadget/v2_burning`):
   stays off only if the SoC sends 0x501F (SET_POWER_OFF) first, which the
   `nebula-mcu` power-off handler does.
 
+## Suspend under mainline Linux
+
+Suspend-to-idle works since linux r10 (2026-12-08). Before that it went down and
+never came back, and finding out why took these steps:
+
+- **No log survives a power cut, and the board has no console.** The debug
+  kernel keeps its console in the stock ramoops region (`ramoops@7400000`,
+  `CONFIG_PSTORE_CONSOLE`). That RAM survives a reset but not a power cut.
+  So kernel/patches/0006 adds `meson_gxbb_wdt.keep_in_suspend`, which keeps
+  the SoC watchdog running through a suspend: a suspend that never resumes
+  ends in a watchdog reset 60 s later. The kernel's last words are then in
+  `/sys/fs/pstore/console-ramoops-0`, and nobody has to pull the power.
+  `tools/suspend-test.py` drives this, together with
+  `/sys/power/pm_test`.
+- **Every driver suspends and resumes fine.** `pm_test` at `freezer`,
+  `devices` and `platform` all came back. The pstore log of a real suspend
+  ended at `PM: suspend-to-idle`: the SoC was asleep and nothing woke it.
+- **The MCU's UART never armed its interrupt.** The serial core enables
+  wakeup only through the port's tty device, and a serdev-owned port has
+  none, so `power/wakeup` on the serdev controller does nothing. Waking on
+  every byte would be wrong anyway: the MCU sends a heartbeat every ~30 s.
+  kernel/patches/0007 instead keeps the UART's interrupt live through
+  suspend (`IRQF_NO_SUSPEND`, from `wakeup-source` in the DT). nebula-mcu
+  wakes the system with `pm_wakeup_hard_event()` only on keys and power
+  requests; the heartbeat goes back to sleep. Its `wake_heartbeats=N`
+  parameter wakes on every Nth heartbeat, for testing with nobody there.
+- **meson-ir switched its decoder off for suspend** (kernel/patches/0008:
+  with `wakeup-source` it stays on, as a wake interrupt).
+- **The GXL GPIO interrupt controller had no `irq_set_wake`.**
+  `enable_irq_wake()` on the standby line (GPIOAO_6, through `gpio_intc`)
+  failed with `-ENXIO`, so the line was disabled for suspend. Its edge was
+  only replayed after a key had woken the SoC. kernel/patches/0009 forwards
+  the call to the GIC. The controller can't trigger on both edges, so only
+  the rising edge (picture coming back) is a wake interrupt.
+- **If the SoC wakes late, the light engine shows "Loading...".** In the
+  first standby test the standby line couldn't wake the SoC yet. The light
+  engine came out of standby and waited on its own "Loading..." screen, and
+  didn't pick up the HDMI signal when a key woke the SoC two minutes
+  later. Writing `off` and then `detect` to the HDMI connector's `status`
+  brought the picture back. With the line waking the SoC at once, the
+  picture is back about 2 s after the tap.
+
 ## The bootloader is signed and encrypted
 
 The `bootloader` image (and its copies in `boot0`/`boot1`) has an Amlogic
