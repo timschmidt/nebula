@@ -233,7 +233,8 @@ the compositor (`vo=dmabuf-wayland`: cage imports the NV12 dmabuf whole).
 `dmabuf-wayland` shows only hardware frames (a software-decoded stream stays
 black), so couchfin uses it only for what the session announces
 (`nebula-session`: `COUCHFIN_ZEROCOPY=v4l2request`,
-`COUCHFIN_ZEROCOPY_CODECS=h264:8,hevc:10,mpeg2video:8`); everything else
+`COUCHFIN_ZEROCOPY_CODECS=h264:8,hevc:10,vp9:10,mpeg2video:8,vc1:8,wmv3:8`,
+nebula-utils r20); everything else
 gets `/etc/mpv/mpv.conf`'s `hwdec=v4l2request-copy` (hardware when it can,
 software otherwise, shown either way). Before couchfin r8 it passed
 `--hwdec=auto-safe`, which doesn't include the request decoders: Jellyfin
@@ -249,11 +250,22 @@ Measured 2026-12-08, 8 s of each clip under cage, mpv's own CPU time
 | HEVC 10-bit 1080p | | 73 % | 59 % (red) |
 | HEVC 2160p | 48 % | 173 % | 68 % (red) |
 | MPEG-2 1080p | | 75 % | 59 % (red) |
+| VP9 1080p (bars) | 37 % | 83 % | |
+| VP9 10-bit 1080p (bars) | 37 % | | |
+| VP9 2160p | 48 % | 192 % | |
+| VC-1 Advanced 720p60 | 58 % (3 drops) | 97 % (14 drops) | |
+| VC-1 Advanced 1080i (interlaced) | 62 % | | |
+| VC-1 Advanced 1440x576 | 37 % | | |
+| WMV3 (VC-1 Main) 320x200 | 39 % | | |
 
-All of them report "Using hardware decoding". VP9 1080p is hardware decoded
-too (~20 % CPU, copied back; not yet tried zero-copy, so it isn't in the
-zero-copy list). VC-1 is offered by the driver but untried. 10-bit H.264 is
-beyond the hardware (software). mpv's OSD draws over `dmabuf-wayland` (checked with OSD
+All of them report "Using hardware decoding". The VP9, VC-1 and WMV3 rows
+(added 2026-12-08 after the 7.3 packages were installed) are CPU over the
+first 5 s, with test bars or FFmpeg's public samples (`samples.ffmpeg.org`
+`V-codecs/WVC1`, `asf-wmv`); the colours of zero-copy and copied-back
+frames agree pixel for pixel on the bars. WMV3 and MPEG-1 need
+`hwdec-codecs=all` (mpv's default list leaves them out); MPEG-1 still ends
+up in software (this ffmpeg has no request hwaccel for it), which costs
+little. 10-bit H.264 is beyond the hardware (software). mpv's OSD draws over `dmabuf-wayland` (checked with OSD
 text on screen); couchfin's controls and subtitles in Jellyfin playback have
 not been looked at on it yet.
 

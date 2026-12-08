@@ -22,7 +22,7 @@ export XKB_DEFAULT_RULES=evdev
 if [ -x /usr/lib/nebula-mpv/mpv ]; then
 	export COUCHFIN_MPV="${COUCHFIN_MPV:-/usr/lib/nebula-mpv/mpv}"
 	export COUCHFIN_ZEROCOPY="${COUCHFIN_ZEROCOPY-v4l2request}"
-	export COUCHFIN_ZEROCOPY_CODECS="${COUCHFIN_ZEROCOPY_CODECS-h264:8,hevc:10,mpeg2video:8}"
+	export COUCHFIN_ZEROCOPY_CODECS="${COUCHFIN_ZEROCOPY_CODECS-h264:8,hevc:10,vp9:10,mpeg2video:8,vc1:8,wmv3:8}"
 fi
 # No pointer here: cage draws its arrow in the middle of the picture even with
 # no mouse attached, so the session's cursor theme is an invisible one.
