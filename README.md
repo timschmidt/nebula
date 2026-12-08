@@ -52,8 +52,12 @@ light engine's own Bluetooth speaker mode (IR 0x8B), Wi-Fi, the IR remote and
 touch keys, battery reporting with a clean shutdown at 3 %, and hardware
 H.264 decoding ([nura.md](docs/nura.md)). HDMI input works one way: coming
 back restarts the projector, as on the stock firmware
-([oddities](docs/oddities.md)). Still open: measured battery life against
-the stock figures. Android can be restored
+([oddities](docs/oddities.md)). Standby is the light engine's own (the power
+button or remote), and pauses a playing video; Wi-Fi can be chosen in
+couchfin's Settings. Battery: about 1 h 50 min with the picture on, against
+Anker's 2.5 h rating for video ([power](docs/nura.md#power)). Still open:
+that gap (not measurable on Android any more), and couchfin's Wi-Fi page
+tested on the projector's screen. Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git
