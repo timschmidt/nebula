@@ -56,8 +56,10 @@ back restarts the projector, as on the stock firmware
 button or remote), and pauses a playing video; Wi-Fi can be chosen in
 couchfin's Settings. Battery: about 1 h 50 min with the picture on, against
 Anker's 2.5 h rating for video ([power](docs/nura.md#power)). Still open:
-that gap (not measurable on Android any more), and couchfin's Wi-Fi page
-tested on the projector's screen. Android can be restored
+that gap (not measurable on Android any more; stock Android changed nothing
+on battery from the SoC side), and joining Wi-Fi from couchfin with a real
+password (the list and password form are checked on the projector's
+screen). Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git
