@@ -18,9 +18,12 @@
  *     projector decodes in hardware (H.264 up to 1080p60, AAC), answering
  *     keep-alives and asking for key frames.
  *
- * The picture itself is played by the session (couchfin, with mpv on
- * rtp://0.0.0.0:1028: MPEG-TS in RTP, the WFD stream format).  The session
- * talks to the daemon on a Unix socket, one line per message:
+ * The picture comes as MPEG-TS in RTP (the WFD stream format) to UDP port
+ * 1028.  The daemon takes the RTP headers off and passes the MPEG-TS on to
+ * 127.0.0.1:1029, where the session plays it (couchfin, with mpv on
+ * udp://127.0.0.1:1029: mpv can't play RTP without an SDP description, and
+ * reads RTP packets as damaged MPEG-TS).  The session talks to the daemon on
+ * a Unix socket, one line per message:
  *
  *   session → daemon:  start [NAME]    wait for a source, advertised as NAME
  *                      idr             ask the source for a key frame
@@ -60,7 +63,8 @@
 #define RUNDIR		"/run/nebula-miracast"
 #define WPA_DIR		"/run/wpa_supplicant"
 #define SOURCE_IP	RUNDIR "/source-ip"
-#define RTP_PORT	1028
+#define RTP_PORT	1028	/* from the source: MPEG-TS in RTP */
+#define TS_PORT		1029	/* to the player, on 127.0.0.1: MPEG-TS */
 #define RTSP_PORT	7236
 #define GO_IP		"192.168.49.1"
 #define DEFAULT_NAME	"Nebula Capsule"
@@ -352,10 +356,14 @@ static int source_port = RTSP_PORT;
 static double deadline, listen_refresh, idr_at;
 
 static int rtsp_fd = -1;
+static int rtp_fd = -1, ts_fd = -1;	/* the stream: in, and out to the player */
+static unsigned long rtp_packets;
 static char rbuf[16384];
 static size_t rlen;
 static int cseq = 1, setup_cseq, play_cseq;
 static char url[256], session[128];
+
+static void stream_close(void);
 
 static void say(const char *fmt, ...)
 {
@@ -411,6 +419,7 @@ static void end_session(const char *reason, int relisten)
 		close(rtsp_fd);
 		rtsp_fd = -1;
 	}
+	stream_close();
 	stop_child(&dhcp_pid);
 	if (group_if[0]) {
 		wpaf("P2P_GROUP_REMOVE %s", group_if);
@@ -485,6 +494,67 @@ static void stop_all(void)
 
 /* ---- RTSP (WFD session management) ------------------------------------ */
 
+/* The stream's sockets, before SETUP so no early packet is lost. */
+static void stream_open(void)
+{
+	struct sockaddr_in in = { .sin_family = AF_INET, .sin_port = htons(RTP_PORT) };
+	struct sockaddr_in out = { .sin_family = AF_INET, .sin_port = htons(TS_PORT),
+				   .sin_addr.s_addr = htonl(INADDR_LOOPBACK) };
+	int one = 1, rcvbuf = 2 << 20;
+
+	if (rtp_fd >= 0)
+		return;
+	rtp_fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+	ts_fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+	setsockopt(rtp_fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
+	setsockopt(rtp_fd, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
+	if (rtp_fd < 0 || ts_fd < 0 || bind(rtp_fd, (void *)&in, sizeof(in)) ||
+	    connect(ts_fd, (void *)&out, sizeof(out)))
+		logmsg("stream: sockets: %s", strerror(errno));
+	rtp_packets = 0;
+}
+
+static void stream_close(void)
+{
+	if (rtp_fd >= 0)
+		close(rtp_fd);
+	if (ts_fd >= 0)
+		close(ts_fd);
+	rtp_fd = ts_fd = -1;
+	if (rtp_packets)
+		logmsg("stream: %lu RTP packets", rtp_packets);
+	rtp_packets = 0;
+}
+
+/* One RTP packet in, its MPEG-TS payload out (RFC 3550 header, with CSRCs,
+ * extension and padding; payload type 33 is MP2T). */
+static void stream_read(void)
+{
+	unsigned char b[2048];
+
+	for (;;) {
+		ssize_t n = recv(rtp_fd, b, sizeof(b), 0);
+		size_t hdr;
+
+		if (n < 0)
+			return;
+		if (n < 12 || b[0] >> 6 != 2)
+			continue;
+		hdr = 12 + 4 * (b[0] & 0x0f);
+		if (b[0] & 0x10) {	/* extension */
+			if ((size_t)n < hdr + 4)
+				continue;
+			hdr += 4 + 4 * (b[hdr + 2] << 8 | b[hdr + 3]);
+		}
+		if (b[0] & 0x20)	/* padding */
+			n -= b[n - 1];
+		if ((ssize_t)hdr >= n)
+			continue;
+		rtp_packets++;
+		(void)!send(ts_fd, b + hdr, n - hdr, 0);
+	}
+}
+
 static void rtsp_connect(void)
 {
 	struct sockaddr_in a = { .sin_family = AF_INET, .sin_port = htons(source_port) };
@@ -515,6 +585,7 @@ static void rtsp_connect(void)
 	fcntl(rtsp_fd, F_SETFL, fl);
 	if (!err) {
 		logmsg("rtsp: connected to %s:%d", source_ip, source_port);
+		stream_open();
 		st = RTSP;
 		rlen = 0;
 		deadline = now() + 20;	/* M1 to M7 */
@@ -667,7 +738,7 @@ static void handle_response(const char *msg)
 		if (st != PLAYING) {
 			st = PLAYING;
 			deadline = 0;
-			say("play %d %s", RTP_PORT, peer_name[0] ? peer_name : "Screen");
+			say("play %d %s", TS_PORT, peer_name[0] ? peer_name : "Screen");
 			/* the player joins mid-stream: a key frame once it's up */
 			idr_at = now() + 1.5;
 		}
@@ -996,8 +1067,8 @@ int main(int argc, char **argv)
 		chmod(SOCK, 0660);
 
 	while (!quit) {
-		struct pollfd p[4];
-		int n = 0, ip_l = -1, ip_c = -1, ip_e = -1, ip_r = -1;
+		struct pollfd p[5];
+		int n = 0, ip_l = -1, ip_c = -1, ip_e = -1, ip_r = -1, ip_s = -1;
 		double t = now();
 
 		p[n] = (struct pollfd){ .fd = lfd, .events = POLLIN }, ip_l = n++;
@@ -1007,6 +1078,8 @@ int main(int argc, char **argv)
 			p[n] = (struct pollfd){ .fd = ev_fd, .events = POLLIN }, ip_e = n++;
 		if (rtsp_fd >= 0)
 			p[n] = (struct pollfd){ .fd = rtsp_fd, .events = POLLIN }, ip_r = n++;
+		if (rtp_fd >= 0)
+			p[n] = (struct pollfd){ .fd = rtp_fd, .events = POLLIN }, ip_s = n++;
 		if (poll(p, n, 250) < 0 && errno != EINTR)
 			break;
 		t = now();
@@ -1029,6 +1102,8 @@ int main(int argc, char **argv)
 			wpa_event();
 		if (ip_r >= 0 && rtsp_fd >= 0 && p[ip_r].revents)
 			rtsp_read();
+		if (ip_s >= 0 && rtp_fd >= 0 && p[ip_s].revents)
+			stream_read();
 
 		/* timers */
 		if (dhcp_pid > 0 && !group_go) {
