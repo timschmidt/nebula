@@ -1,0 +1,1074 @@
+// SPDX-License-Identifier: MIT
+/*
+ * nebula-miracast: the projector as a Miracast (Wi-Fi Display) sink.
+ *
+ * A phone or computer finds the projector by Wi-Fi Direct and pairs with a
+ * push of a button (Windows: Win+K; Android: Cast / Smart View / Screen
+ * mirroring).  This daemon does the network half, as root:
+ *
+ *   - Wi-Fi Direct through the wpa_supplicant NetworkManager runs, on its
+ *     control socket: the projector is advertised as a display (WFD sink,
+ *     RTSP port 7236) while someone is waiting for a connection, and push
+ *     button pairing is accepted, the projector preferring to be the client
+ *     (the source becomes group owner and gives out the addresses);
+ *   - the addresses: from the group owner (IP in EAPOL, or DHCP with busybox
+ *     udhcpc), or, when the projector does end up group owner, handed out by
+ *     wpa_supplicant and busybox udhcpd;
+ *   - the WFD session: RTSP to the source (M1 to M7), stating what the
+ *     projector decodes in hardware (H.264 up to 1080p60, AAC), answering
+ *     keep-alives and asking for key frames.
+ *
+ * The picture itself is played by the session (couchfin, with mpv on
+ * rtp://0.0.0.0:1028: MPEG-TS in RTP, the WFD stream format).  The session
+ * talks to the daemon on a Unix socket, one line per message:
+ *
+ *   session → daemon:  start [NAME]    wait for a source, advertised as NAME
+ *                      idr             ask the source for a key frame
+ *                      stop            end everything (closing the socket too)
+ *   daemon → session:  listening NAME  ready, advertised as NAME
+ *                      connecting PEER a source is pairing
+ *                      play PORT PEER  the stream comes to UDP PORT
+ *                      ended REASON    the source left; listening again
+ *                      error TEXT      something failed; listening again
+ *
+ * Wi-Fi Direct is only active between start and stop.  Invoked by udhcpc as
+ * its script (deconfig/bound/renew/...), it sets the address it was given.
+ */
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <ctype.h>
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <grp.h>
+#include <netinet/in.h>
+#include <netinet/tcp.h>
+#include <poll.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define SOCK		"/run/nebula-miracast.sock"
+#define RUNDIR		"/run/nebula-miracast"
+#define WPA_DIR		"/run/wpa_supplicant"
+#define SOURCE_IP	RUNDIR "/source-ip"
+#define RTP_PORT	1028
+#define RTSP_PORT	7236
+#define GO_IP		"192.168.49.1"
+#define DEFAULT_NAME	"Nebula Capsule"
+
+/* Formats offered (WFD 1.0 wfd_video_formats): native 1280x720p60 (CEA
+ * index 6), H.264 Constrained High profile at level 4.2, CEA modes 0-16
+ * (640x480 up to 1920x1080p60), no VESA or handheld modes. */
+#define VIDEO_FORMATS	"30 00 02 10 0001ffff 00000000 00000000 00 0000 0000 00 none none"
+#define AUDIO_CODECS	"AAC 00000001 00"
+
+static void logmsg(const char *fmt, ...)
+{
+	va_list ap;
+
+	va_start(ap, fmt);
+	vfprintf(stderr, fmt, ap);
+	va_end(ap);
+	fputc('\n', stderr);
+}
+
+static double now(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+/* Runs a program, waits for it; returns its exit status (or -1). */
+static int run(char *const argv[])
+{
+	pid_t pid = fork();
+	int st;
+
+	if (pid < 0)
+		return -1;
+	if (pid == 0) {
+		int null = open("/dev/null", O_RDWR);
+
+		dup2(null, 0);
+		dup2(null, 1);
+		execvp(argv[0], argv);
+		_exit(127);
+	}
+	while (waitpid(pid, &st, 0) < 0 && errno == EINTR)
+		;
+	return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+}
+
+static pid_t spawn(char *const argv[])
+{
+	pid_t pid = fork();
+
+	if (pid == 0) {
+		int null = open("/dev/null", O_RDWR);
+
+		dup2(null, 0);
+		dup2(null, 1);
+		setsid();
+		execvp(argv[0], argv);
+		_exit(127);
+	}
+	return pid;
+}
+
+static void stop_child(pid_t *pid)
+{
+	if (*pid > 0) {
+		kill(*pid, SIGTERM);
+		waitpid(*pid, NULL, 0);
+	}
+	*pid = 0;
+}
+
+/* ---- udhcpc script mode ------------------------------------------------ */
+
+static int dhcp_script(const char *event)
+{
+	const char *ifc = getenv("interface"), *ip = getenv("ip"), *mask = getenv("mask");
+	const char *server = getenv("serverid"), *router = getenv("router");
+
+	if (!ifc)
+		return 1;
+	if (!strcmp(event, "deconfig")) {
+		char *flush[] = { "ip", "-4", "addr", "flush", "dev", (char *)ifc, NULL };
+
+		run(flush);
+		return 0;
+	}
+	if (strcmp(event, "bound") && strcmp(event, "renew"))
+		return 0;
+	if (!ip)
+		return 1;
+
+	char addr[64];
+	char *add[] = { "ip", "addr", "replace", addr, "dev", (char *)ifc, NULL };
+
+	snprintf(addr, sizeof(addr), "%s/%s", ip, mask ? mask : "24");
+	if (run(add))
+		return 1;
+	/* no routes: the session's traffic stays on its own subnet, and the
+	 * projector's other network keeps the default route */
+	FILE *f = fopen(SOURCE_IP, "w");
+
+	if (!f)
+		return 1;
+	/* the group owner (the source) is the DHCP server */
+	fprintf(f, "%s\n", server && *server ? server : router ? router : "");
+	fclose(f);
+	return 0;
+}
+
+/* ---- wpa_supplicant control socket ------------------------------------ */
+
+static char wpa_if[64];
+static int cmd_fd = -1, ev_fd = -1;
+
+static int wpa_socket(const char *tag)
+{
+	struct sockaddr_un local = { .sun_family = AF_UNIX }, dest = { .sun_family = AF_UNIX };
+	int fd = socket(AF_UNIX, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+
+	if (fd < 0)
+		return -1;
+	snprintf(local.sun_path, sizeof(local.sun_path), RUNDIR "/wpa-%s", tag);
+	unlink(local.sun_path);
+	snprintf(dest.sun_path, sizeof(dest.sun_path), WPA_DIR "/%s", wpa_if);
+	if (bind(fd, (void *)&local, sizeof(local)) || connect(fd, (void *)&dest, sizeof(dest))) {
+		close(fd);
+		return -1;
+	}
+	return fd;
+}
+
+/* The control interface that has Wi-Fi Direct: the P2P device of the Wi-Fi
+ * interface if the driver has one, else the Wi-Fi interface itself. */
+static int find_wpa_if(void)
+{
+	DIR *d = opendir(WPA_DIR);
+	struct dirent *e;
+	char wl[64] = "";
+
+	wpa_if[0] = 0;
+	if (!d)
+		return -1;
+	while ((e = readdir(d))) {
+		if (!strncmp(e->d_name, "p2p-dev-", 8))
+			snprintf(wpa_if, sizeof(wpa_if), "%.63s", e->d_name);
+		else if (!strncmp(e->d_name, "wl", 2) && !wl[0])
+			snprintf(wl, sizeof(wl), "%.63s", e->d_name);
+	}
+	closedir(d);
+	if (!wpa_if[0])
+		snprintf(wpa_if, sizeof(wpa_if), "%s", wl);
+	return wpa_if[0] ? 0 : -1;
+}
+
+/* Sends a command; the reply (NUL-terminated) in reply. -1 on failure. */
+static int wpa(const char *cmd, char *reply, size_t n)
+{
+	char dummy[64];
+	struct pollfd p = { .fd = cmd_fd, .events = POLLIN };
+	ssize_t r;
+
+	if (!reply)
+		reply = dummy, n = sizeof(dummy);
+	reply[0] = 0;
+	if (cmd_fd < 0 || send(cmd_fd, cmd, strlen(cmd), 0) < 0)
+		return -1;
+	if (poll(&p, 1, 5000) <= 0)
+		return -1;
+	r = recv(cmd_fd, reply, n - 1, 0);
+	if (r < 0)
+		return -1;
+	reply[r] = 0;
+	if (!strncmp(reply, "FAIL", 4) || !strncmp(reply, "UNKNOWN", 7)) {
+		logmsg("wpa: %s -> %.*s", cmd, (int)strcspn(reply, "\n"), reply);
+		return -1;
+	}
+	return 0;
+}
+
+static int wpaf(const char *fmt, ...)
+{
+	char cmd[512];
+	va_list ap;
+
+	va_start(ap, fmt);
+	vsnprintf(cmd, sizeof(cmd), fmt, ap);
+	va_end(ap);
+	return wpa(cmd, NULL, 0);
+}
+
+static void wpa_close(void)
+{
+	if (ev_fd >= 0) {
+		send(ev_fd, "DETACH", 6, 0);
+		close(ev_fd);
+	}
+	if (cmd_fd >= 0)
+		close(cmd_fd);
+	ev_fd = cmd_fd = -1;
+	unlink(RUNDIR "/wpa-cmd");
+	unlink(RUNDIR "/wpa-ev");
+}
+
+static int wpa_open(void)
+{
+	char r[16];
+
+	wpa_close();
+	if (find_wpa_if())
+		return -1;
+	cmd_fd = wpa_socket("cmd");
+	ev_fd = wpa_socket("ev");
+	if (cmd_fd < 0 || ev_fd < 0)
+		goto fail;
+	if (send(ev_fd, "ATTACH", 6, 0) < 0)
+		goto fail;
+	struct pollfd p = { .fd = ev_fd, .events = POLLIN };
+	if (poll(&p, 1, 3000) <= 0 || recv(ev_fd, r, sizeof(r), 0) < 2 || strncmp(r, "OK", 2))
+		goto fail;
+	return 0;
+fail:
+	wpa_close();
+	return -1;
+}
+
+/* Value of key=VALUE or key='VALUE' in an event line. */
+static void field(const char *line, const char *key, char *out, size_t n)
+{
+	char pat[64];
+	const char *p;
+	size_t len;
+
+	out[0] = 0;
+	snprintf(pat, sizeof(pat), " %s=", key);
+	p = strstr(line, pat);
+	if (!p)
+		return;
+	p += strlen(pat);
+	if (*p == '\'' || *p == '"') {
+		char q = *p++;
+		len = strchr(p, q) ? (size_t)(strchr(p, q) - p) : strlen(p);
+	} else {
+		len = strcspn(p, " \n");
+	}
+	if (len >= n)
+		len = n - 1;
+	memcpy(out, p, len);
+	out[len] = 0;
+}
+
+/* nth (0-based) space-separated word */
+static void word(const char *line, int nth, char *out, size_t n)
+{
+	const char *p = line;
+	size_t len;
+
+	out[0] = 0;
+	for (int i = 0; i < nth && p; i++) {
+		p = strchr(p, ' ');
+		if (p)
+			p++;
+	}
+	if (!p)
+		return;
+	len = strcspn(p, " \n");
+	if (len >= n)
+		len = n - 1;
+	memcpy(out, p, len);
+	out[len] = 0;
+}
+
+/* ---- state ------------------------------------------------------------ */
+
+enum state { IDLE, LISTEN, PAIRING, ADDRESSING, RTSP, PLAYING };
+
+static enum state st = IDLE;
+static char self_exe[256] = "/usr/bin/nebula-miracast";	/* udhcpc's script */
+static int client = -1;			/* the session */
+static char name[64] = DEFAULT_NAME;
+static char peer[18], peer_name[64];	/* the source's P2P device address */
+static char group_if[32];
+static int group_go;
+static pid_t dhcp_pid;
+static char source_ip[64];
+static int source_port = RTSP_PORT;
+static double deadline, listen_refresh, idr_at;
+
+static int rtsp_fd = -1;
+static char rbuf[16384];
+static size_t rlen;
+static int cseq = 1, setup_cseq, play_cseq;
+static char url[256], session[128];
+
+static void say(const char *fmt, ...)
+{
+	char line[256];
+	va_list ap;
+	int n;
+
+	va_start(ap, fmt);
+	n = vsnprintf(line, sizeof(line) - 1, fmt, ap);
+	va_end(ap);
+	if (n < 0)
+		return;
+	if (n > (int)sizeof(line) - 2)
+		n = sizeof(line) - 2;
+	logmsg("-> %s", line);
+	line[n++] = '\n';
+	if (client >= 0 && write(client, line, n) < 0) {
+		close(client);
+		client = -1;
+	}
+}
+
+static void rtsp_send(const char *fmt, ...)
+{
+	char msg[2048];
+	va_list ap;
+	int n;
+
+	va_start(ap, fmt);
+	n = vsnprintf(msg, sizeof(msg), fmt, ap);
+	va_end(ap);
+	if (rtsp_fd >= 0 && n > 0 && n < (int)sizeof(msg))
+		(void)!write(rtsp_fd, msg, n);
+}
+
+static void request_idr(void)
+{
+	static const char body[] = "wfd_idr_request\r\n";
+
+	if (st != PLAYING)
+		return;
+	rtsp_send("SET_PARAMETER rtsp://localhost/wfd1.0 RTSP/1.0\r\nCSeq: %d\r\nSession: %s\r\n"
+		  "Content-Type: text/parameters\r\nContent-Length: %zu\r\n\r\n%s",
+		  ++cseq, session, sizeof(body) - 1, body);
+}
+
+/* Ends the session with the source, if any; listens again if wanted. */
+static void end_session(const char *reason, int relisten)
+{
+	if (rtsp_fd >= 0) {
+		if (st == PLAYING && url[0])
+			rtsp_send("TEARDOWN %s RTSP/1.0\r\nCSeq: %d\r\nSession: %s\r\n\r\n", url, ++cseq, session);
+		close(rtsp_fd);
+		rtsp_fd = -1;
+	}
+	stop_child(&dhcp_pid);
+	if (group_if[0]) {
+		wpaf("P2P_GROUP_REMOVE %s", group_if);
+		group_if[0] = 0;
+	}
+	if (st != IDLE && st != LISTEN && reason)
+		say("%s", reason);
+	rlen = 0, url[0] = session[0] = source_ip[0] = peer[0] = peer_name[0] = 0;
+	setup_cseq = play_cseq = 0, idr_at = 0, deadline = 0;
+	unlink(SOURCE_IP);
+	st = relisten ? LISTEN : IDLE;
+	if (relisten) {
+		wpaf("P2P_LISTEN");
+		listen_refresh = now() + 60;
+	}
+}
+
+static int start_listening(void)
+{
+	char cmd[128];
+
+	if (wpa_open()) {
+		say("error Wi-Fi Direct isn't available (no wpa_supplicant control socket)");
+		return -1;
+	}
+	snprintf(cmd, sizeof(cmd), "SET device_name %s", name);
+	if (wpa("P2P_SET disabled 0", NULL, 0) < 0 && wpa("P2P_FLUSH", NULL, 0) < 0) {
+		say("error This Wi-Fi doesn't do Wi-Fi Direct");
+		wpa_close();
+		return -1;
+	}
+	wpa(cmd, NULL, 0);
+	wpaf("SET device_type 7-0050F204-1");	/* Displays: television */
+	wpaf("SET config_methods virtual_push_button");
+	wpaf("SET persistent_reconnect 0");
+	wpaf("SET p2p_go_intent 0");
+	/* if the projector is group owner anyway, it hands out addresses
+	 * itself (IP in EAPOL, for sources that do that) */
+	wpaf("SET ip_addr_go " GO_IP);
+	wpaf("SET ip_addr_mask 255.255.255.0");
+	wpaf("SET ip_addr_start 192.168.49.100");
+	wpaf("SET ip_addr_end 192.168.49.150");
+	if (wpaf("SET wifi_display 1") < 0) {
+		say("error wpa_supplicant was built without Wi-Fi Display");
+		wpa_close();
+		return -1;
+	}
+	/* device information: primary sink, available for a session, RTSP
+	 * port 7236, 50 Mb/s */
+	wpaf("WFD_SUBELEM_SET 0 000600111c440032");
+	if (wpaf("P2P_LISTEN") < 0) {
+		say("error Wi-Fi Direct couldn't start listening");
+		wpa_close();
+		return -1;
+	}
+	st = LISTEN;
+	listen_refresh = now() + 60;
+	say("listening %s", name);
+	return 0;
+}
+
+static void stop_all(void)
+{
+	end_session(NULL, 0);
+	if (cmd_fd >= 0) {
+		wpaf("P2P_STOP_FIND");
+		wpaf("SET wifi_display 0");
+	}
+	wpa_close();
+	st = IDLE;
+}
+
+/* ---- RTSP (WFD session management) ------------------------------------ */
+
+static void rtsp_connect(void)
+{
+	struct sockaddr_in a = { .sin_family = AF_INET, .sin_port = htons(source_port) };
+	int one = 1;
+
+	if (inet_pton(AF_INET, source_ip, &a.sin_addr) != 1) {
+		end_session("error No address for the source", 1);
+		return;
+	}
+	if (rtsp_fd >= 0)
+		close(rtsp_fd);
+	rtsp_fd = socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	setsockopt(rtsp_fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
+	struct timeval tv = { 2, 0 };
+	setsockopt(rtsp_fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+	/* at most a second per try, so the loop keeps going */
+	int fl = fcntl(rtsp_fd, F_GETFL), err = 0;
+	socklen_t el = sizeof(err);
+	struct pollfd pw = { .fd = rtsp_fd, .events = POLLOUT };
+
+	fcntl(rtsp_fd, F_SETFL, fl | O_NONBLOCK);
+	if (connect(rtsp_fd, (void *)&a, sizeof(a)) && errno != EINPROGRESS)
+		err = errno;
+	else if (poll(&pw, 1, 1000) != 1)
+		err = ETIMEDOUT;
+	else
+		getsockopt(rtsp_fd, SOL_SOCKET, SO_ERROR, &err, &el);
+	fcntl(rtsp_fd, F_SETFL, fl);
+	if (!err) {
+		logmsg("rtsp: connected to %s:%d", source_ip, source_port);
+		st = RTSP;
+		rlen = 0;
+		deadline = now() + 20;	/* M1 to M7 */
+		return;
+	}
+	close(rtsp_fd);
+	rtsp_fd = -1;
+	/* the source's server may not be up yet: try again shortly */
+	if (now() > deadline)
+		end_session("error The source didn't answer", 1);
+}
+
+static const char *header(const char *msg, const char *name_, char *out, size_t n)
+{
+	size_t len = strlen(name_);
+
+	out[0] = 0;
+	for (const char *p = msg; (p = strstr(p, "\r\n")); p += 2) {
+		if (!strncasecmp(p + 2, name_, len) && p[2 + len] == ':') {
+			const char *v = p + 3 + len;
+
+			while (*v == ' ')
+				v++;
+			size_t l = strcspn(v, "\r\n");
+			if (l >= n)
+				l = n - 1;
+			memcpy(out, v, l);
+			out[l] = 0;
+			return out;
+		}
+		if (p[2] == '\r')
+			break;
+	}
+	return NULL;
+}
+
+static void reply_ok(int seq, const char *extra, const char *body)
+{
+	if (body)
+		rtsp_send("RTSP/1.0 200 OK\r\nCSeq: %d\r\n%sContent-Type: text/parameters\r\n"
+			  "Content-Length: %zu\r\n\r\n%s", seq, extra ? extra : "", strlen(body), body);
+	else
+		rtsp_send("RTSP/1.0 200 OK\r\nCSeq: %d\r\n%s\r\n", seq, extra ? extra : "");
+}
+
+/* The answer to one parameter of M3 (GET_PARAMETER). */
+static void param(const char *p, char *out, size_t n)
+{
+	const char *v = "none";
+	char ports[64];
+
+	if (!strcmp(p, "wfd_video_formats"))
+		v = VIDEO_FORMATS;
+	else if (!strcmp(p, "wfd_audio_codecs"))
+		v = AUDIO_CODECS;
+	else if (!strcmp(p, "wfd_client_rtp_ports")) {
+		snprintf(ports, sizeof(ports), "RTP/AVP/UDP;unicast %d 0 mode=play", RTP_PORT);
+		v = ports;
+	} else if (!strcmp(p, "wfd_idr_request_capability"))
+		v = "1";
+	else if (!strcmp(p, "wfd_connector_type"))
+		v = "05";	/* HDMI */
+	size_t l = strlen(out);
+	snprintf(out + l, n - l, "%s: %s\r\n", p, v);
+}
+
+static void handle_request(const char *msg, const char *body)
+{
+	char method[32], v[256];
+	int seq;
+
+	sscanf(msg, "%31s", method);
+	seq = header(msg, "CSeq", v, sizeof(v)) ? atoi(v) : 0;
+	logmsg("rtsp <- %s (%d)", method, seq);
+
+	if (!strcmp(method, "OPTIONS")) {	/* M1, then our M2 */
+		reply_ok(seq, "Public: org.wfa.wfd1.0, SET_PARAMETER, GET_PARAMETER\r\n", NULL);
+		rtsp_send("OPTIONS * RTSP/1.0\r\nCSeq: %d\r\nRequire: org.wfa.wfd1.0\r\n\r\n", ++cseq);
+	} else if (!strcmp(method, "GET_PARAMETER")) {	/* M3, or a keep-alive */
+		char out[2048] = "", p[128];
+		const char *b = body;
+
+		while (b && *b) {
+			size_t l = strcspn(b, "\r\n");
+
+			if (l && l < sizeof(p)) {
+				memcpy(p, b, l);
+				p[l] = 0;
+				param(p, out, sizeof(out));
+			}
+			b += l;
+			b += strspn(b, "\r\n");
+		}
+		reply_ok(seq, NULL, out[0] ? out : NULL);
+	} else if (!strcmp(method, "SET_PARAMETER")) {	/* M4, M5 */
+		const char *u = body ? strstr(body, "wfd_presentation_URL:") : NULL;
+		const char *trig = body ? strstr(body, "wfd_trigger_method:") : NULL;
+
+		if (u) {
+			sscanf(u + 21, " %255s", url);
+			logmsg("rtsp: presentation URL %s", url);
+		}
+		if (body && strstr(body, "wfd_video_formats:")) {
+			const char *f = strstr(body, "wfd_video_formats:");
+			logmsg("rtsp: chosen %.*s", (int)strcspn(f, "\r\n"), f);
+		}
+		reply_ok(seq, NULL, NULL);
+		if (trig) {
+			trig += 19;
+			trig += strspn(trig, " ");
+			if (!strncmp(trig, "SETUP", 5)) {
+				setup_cseq = ++cseq;
+				rtsp_send("SETUP %s RTSP/1.0\r\nCSeq: %d\r\n"
+					  "Transport: RTP/AVP/UDP;unicast;client_port=%d\r\n\r\n",
+					  url[0] ? url : "rtsp://localhost/wfd1.0/streamid=0", setup_cseq, RTP_PORT);
+			} else if (!strncmp(trig, "TEARDOWN", 8)) {
+				rtsp_send("TEARDOWN %s RTSP/1.0\r\nCSeq: %d\r\nSession: %s\r\n\r\n", url, ++cseq, session);
+				end_session("ended The source stopped mirroring", 1);
+			} else if (!strncmp(trig, "PLAY", 4) && session[0]) {
+				play_cseq = ++cseq;
+				rtsp_send("PLAY %s RTSP/1.0\r\nCSeq: %d\r\nSession: %s\r\n\r\n", url, play_cseq, session);
+			}
+		}
+	} else {
+		rtsp_send("RTSP/1.0 501 Not Implemented\r\nCSeq: %d\r\n\r\n", seq);
+	}
+}
+
+static void handle_response(const char *msg)
+{
+	char v[256];
+	int seq = header(msg, "CSeq", v, sizeof(v)) ? atoi(v) : 0;
+	int code = atoi(msg + 9);
+
+	logmsg("rtsp <- %d (%d)", code, seq);
+	if (seq == setup_cseq && seq) {
+		if (code != 200 || !header(msg, "Session", v, sizeof(v))) {
+			end_session("error The source refused the stream", 1);
+			return;
+		}
+		v[strcspn(v, ";")] = 0;
+		snprintf(session, sizeof(session), "%.127s", v);
+		play_cseq = ++cseq;
+		rtsp_send("PLAY %s RTSP/1.0\r\nCSeq: %d\r\nSession: %s\r\n\r\n", url, play_cseq, session);
+	} else if (seq == play_cseq && seq) {
+		if (code != 200) {
+			end_session("error The source didn't start the stream", 1);
+			return;
+		}
+		if (st != PLAYING) {
+			st = PLAYING;
+			deadline = 0;
+			say("play %d %s", RTP_PORT, peer_name[0] ? peer_name : "Screen");
+			/* the player joins mid-stream: a key frame once it's up */
+			idr_at = now() + 1.5;
+		}
+	}
+}
+
+static void rtsp_read(void)
+{
+	ssize_t r = read(rtsp_fd, rbuf + rlen, sizeof(rbuf) - 1 - rlen);
+
+	if (r <= 0) {
+		end_session(st == PLAYING ? "ended The source disconnected" : "error The source hung up", 1);
+		return;
+	}
+	rlen += r;
+	rbuf[rlen] = 0;
+	for (;;) {
+		char *end = strstr(rbuf, "\r\n\r\n"), v[32];
+		size_t hlen, blen = 0;
+
+		if (!end)
+			break;
+		hlen = end + 4 - rbuf;
+		end[2] = 0;	/* headers end with one \r\n, for header() */
+		if (header(rbuf, "Content-Length", v, sizeof(v)))
+			blen = atoi(v);
+		if (hlen + blen > rlen) {
+			end[2] = '\r';
+			break;
+		}
+		char body[4096] = "";
+		if (blen && blen < sizeof(body)) {
+			memcpy(body, rbuf + hlen, blen);
+			body[blen] = 0;
+		}
+		if (!strncmp(rbuf, "RTSP/", 5))
+			handle_response(rbuf);
+		else
+			handle_request(rbuf, blen ? body : NULL);
+		if (rtsp_fd < 0)
+			return;
+		memmove(rbuf, rbuf + hlen + blen, rlen - hlen - blen);
+		rlen -= hlen + blen;
+		rbuf[rlen] = 0;
+	}
+	if (rlen >= sizeof(rbuf) - 1)
+		end_session("error The source sent too much", 1);
+}
+
+/* ---- Wi-Fi Direct events ---------------------------------------------- */
+
+/* The source's RTSP port and name, from wpa_supplicant's peer table. */
+static void peer_info(const char *addr)
+{
+	char r[4096], v[128];
+	const char *p;
+
+	if (!addr[0])
+		return;
+	snprintf(v, sizeof(v), "P2P_PEER %s", addr);
+	if (wpa(v, r, sizeof(r)) < 0)
+		return;
+	if ((p = strstr(r, "\ndevice_name=")) && !peer_name[0])
+		sscanf(p + 13, "%63[^\n]", peer_name);
+	/* subelement 0 (device information): 00 0006 info port throughput */
+	if ((p = strstr(r, "wfd_subelems=")) && !strncmp(p + 13, "000006", 6)) {
+		unsigned port;
+
+		if (sscanf(p + 13 + 10, "%4x", &port) == 1 && port)
+			source_port = port;
+	}
+}
+
+static void group_started(const char *line)
+{
+	char role[8], ip[64], mask[64], go_ip[64], go_dev[18];
+
+	word(line, 1, group_if, sizeof(group_if));
+	word(line, 2, role, sizeof(role));
+	field(line, "go_dev_addr", go_dev, sizeof(go_dev));
+	field(line, "ip_addr", ip, sizeof(ip));
+	field(line, "ip_mask", mask, sizeof(mask));
+	field(line, "go_ip_addr", go_ip, sizeof(go_ip));
+	group_go = !strcmp(role, "GO");
+	logmsg("group %s as %s (go %s)", group_if, role, go_dev);
+	if (!group_go && go_dev[0])
+		snprintf(peer, sizeof(peer), "%s", go_dev);
+	peer_info(peer);
+	st = ADDRESSING;
+	deadline = now() + 25;
+
+	if (!group_go && ip[0] && go_ip[0]) {	/* IP in EAPOL */
+		struct in_addr m;
+		char addr[80];
+		int bits = 24;
+
+		if (inet_pton(AF_INET, mask, &m) == 1)
+			bits = __builtin_popcount(m.s_addr);
+		snprintf(addr, sizeof(addr), "%s/%d", ip, bits);
+		char *add[] = { "ip", "addr", "replace", addr, "dev", group_if, NULL };
+		run(add);
+		snprintf(source_ip, sizeof(source_ip), "%s", go_ip);
+	} else if (!group_go) {
+		char *argv[] = { "udhcpc", "-i", group_if, "-f", "-q", "-n", "-t", "10", "-T", "2",
+				 "-s", self_exe, NULL };
+
+		unlink(SOURCE_IP);
+		dhcp_pid = spawn(argv);
+	} else {
+		char *add[] = { "ip", "addr", "replace", GO_IP "/24", "dev", group_if, NULL };
+		FILE *f = fopen(RUNDIR "/udhcpd.conf", "w");
+
+		run(add);
+		if (f) {
+			fprintf(f, "interface %s\nstart 192.168.49.10\nend 192.168.49.50\n"
+				"max_leases 8\nlease_file " RUNDIR "/leases\nauto_time 1\n"
+				"option subnet 255.255.255.0\noption lease 3600\n", group_if);
+			fclose(f);
+			char *argv[] = { "udhcpd", "-f", RUNDIR "/udhcpd.conf", NULL };
+			dhcp_pid = spawn(argv);
+		}
+	}
+	if (source_ip[0])
+		rtsp_connect();
+}
+
+/* As group owner: the source's address, from the ARP table (it talks to
+ * us as soon as it has one) or udhcpd's leases. */
+static void find_client_ip(void)
+{
+	FILE *f = fopen("/proc/net/arp", "r");
+	char l[256], ip[64], flags[16], dev[32];
+
+	if (f) {
+		while (fgets(l, sizeof(l), f))
+			if (sscanf(l, "%63s %*s %15s %*s %*s %31s", ip, flags, dev) == 3 &&
+			    !strcmp(dev, group_if) && strcmp(flags, "0x0")) {
+				snprintf(source_ip, sizeof(source_ip), "%s", ip);
+				break;
+			}
+		fclose(f);
+	}
+	if (!source_ip[0] && (f = fopen(RUNDIR "/leases", "rb"))) {
+		unsigned char rec[36];
+
+		if (fseek(f, 8, SEEK_SET) == 0 && fread(rec, sizeof(rec), 1, f) == 1)
+			inet_ntop(AF_INET, rec + 4, source_ip, sizeof(source_ip));
+		fclose(f);
+		if (!strcmp(source_ip, "0.0.0.0"))
+			source_ip[0] = 0;
+	}
+	if (source_ip[0])
+		logmsg("source at %s", source_ip);
+}
+
+static void wpa_event(void)
+{
+	char buf[4096], *line, addr[18], v[64];
+	ssize_t r = recv(ev_fd, buf, sizeof(buf) - 1, 0);
+
+	if (r <= 0)
+		return;
+	buf[r] = 0;
+	line = buf[0] == '<' ? strchr(buf, '>') + 1 : buf;
+	if (!strncmp(line, "CTRL-EVENT-SCAN", 15) || !strncmp(line, "CTRL-EVENT-BSS", 14))
+		return;
+	logmsg("wpa <- %s", line);
+
+	if (!strncmp(line, "P2P-PROV-DISC-PBC-REQ ", 22) && (st == LISTEN || st == PAIRING)) {
+		word(line, 1, addr, sizeof(addr));
+		field(line, "name", peer_name, sizeof(peer_name));
+		snprintf(peer, sizeof(peer), "%s", addr);
+		/* the source starts the group negotiation: let it */
+		wpaf("P2P_CONNECT %s pbc auth go_intent=0", addr);
+		st = PAIRING;
+		deadline = now() + 30;
+		say("connecting %s", peer_name[0] ? peer_name : addr);
+	} else if (!strncmp(line, "P2P-GO-NEG-REQUEST ", 19) && (st == LISTEN || st == PAIRING)) {
+		word(line, 1, addr, sizeof(addr));
+		field(line, "dev_passwd_id", v, sizeof(v));
+		if (strcmp(peer, addr)) {	/* not authorized above */
+			snprintf(peer, sizeof(peer), "%s", addr);
+			peer_info(addr);
+			say("connecting %s", peer_name[0] ? peer_name : addr);
+		}
+		if (atoi(v) != 4 && v[0]) {
+			say("error %s wants a PIN; only push-button pairing is supported",
+			    peer_name[0] ? peer_name : "The source");
+			peer[0] = peer_name[0] = 0;
+			st = LISTEN;
+			return;
+		}
+		wpaf("P2P_CONNECT %s pbc go_intent=0", addr);
+		st = PAIRING;
+		deadline = now() + 30;
+	} else if (!strncmp(line, "P2P-GROUP-STARTED ", 18)) {
+		group_started(line);
+	} else if (!strncmp(line, "P2P-GROUP-REMOVED ", 18)) {
+		word(line, 1, v, sizeof(v));
+		if (!strcmp(v, group_if)) {
+			group_if[0] = 0;	/* already gone */
+			end_session(st == PLAYING ? "ended The source disconnected" : "error The connection dropped", client >= 0);
+		}
+	} else if (!strncmp(line, "P2P-GO-NEG-FAILURE", 18) ||
+		   !strncmp(line, "P2P-GROUP-FORMATION-FAILURE", 27)) {
+		if (st == PAIRING)
+			end_session("error Pairing failed", 1);
+	} else if (!strncmp(line, "AP-STA-CONNECTED ", 17) && group_go) {
+		field(line, "ip_addr", v, sizeof(v));
+		if (v[0] && !source_ip[0]) {
+			snprintf(source_ip, sizeof(source_ip), "%s", v);
+			rtsp_connect();
+		}
+	} else if (!strncmp(line, "CTRL-EVENT-TERMINATING", 22)) {
+		end_session(NULL, 0);
+		wpa_close();
+		st = IDLE;
+		say("error Wi-Fi stopped");
+	} else if (!strncmp(line, "P2P-LISTEN-ENDED", 16) || !strncmp(line, "P2P-FIND-STOPPED", 16)) {
+		if (st == LISTEN)
+			listen_refresh = now() + 1;
+	}
+}
+
+/* ---- the session's socket --------------------------------------------- */
+
+static char cbuf[512];
+static size_t clen;
+
+static void client_line(char *l)
+{
+	logmsg("<- %s", l);
+	if (!strncmp(l, "start", 5)) {
+		const char *n = l + 5;
+
+		n += strspn(n, " ");
+		if (*n)
+			snprintf(name, sizeof(name), "%.32s", n);
+		/* for tests, and for a source on the projector's own network:
+		 * NEBULA_MIRACAST_SOURCE=ADDRESS[:PORT] skips Wi-Fi Direct */
+		const char *src = getenv("NEBULA_MIRACAST_SOURCE");
+
+		if (st == IDLE && src) {
+			sscanf(src, "%63[^:]:%d", source_ip, &source_port);
+			st = ADDRESSING;
+			deadline = now() + 20;
+			say("listening %s", name);
+			rtsp_connect();
+		} else if (st == IDLE)
+			start_listening();
+		else
+			say("listening %s", name);
+	} else if (!strcmp(l, "idr")) {
+		request_idr();
+	} else if (!strcmp(l, "stop")) {
+		stop_all();
+	}
+}
+
+static void client_read(void)
+{
+	ssize_t r = read(client, cbuf + clen, sizeof(cbuf) - 1 - clen);
+	char *nl;
+
+	if (r <= 0) {
+		close(client);
+		client = -1;
+		clen = 0;
+		stop_all();
+		return;
+	}
+	clen += r;
+	cbuf[clen] = 0;
+	while ((nl = strchr(cbuf, '\n'))) {
+		*nl = 0;
+		client_line(cbuf);
+		memmove(cbuf, nl + 1, clen - (nl + 1 - cbuf));
+		clen -= nl + 1 - cbuf;
+		cbuf[clen] = 0;
+	}
+	if (clen >= sizeof(cbuf) - 1)
+		clen = 0;
+}
+
+static volatile sig_atomic_t quit;
+
+static void on_signal(int s)
+{
+	(void)s;
+	quit = 1;
+}
+
+int main(int argc, char **argv)
+{
+	struct sockaddr_un a = { .sun_family = AF_UNIX };
+	struct group *g;
+	int lfd;
+
+	if (argc == 2 && getenv("interface"))	/* run by udhcpc */
+		return dhcp_script(argv[1]);
+	if (argc > 1) {
+		fprintf(stderr, "usage: nebula-miracast (a daemon; see the source)\n");
+		return 2;
+	}
+
+	{
+		ssize_t l = readlink("/proc/self/exe", self_exe, sizeof(self_exe) - 1);
+
+		if (l > 0)
+			self_exe[l] = 0;
+	}
+	signal(SIGPIPE, SIG_IGN);
+	signal(SIGTERM, on_signal);
+	signal(SIGINT, on_signal);
+	mkdir(RUNDIR, 0755);
+	unlink(SOCK);
+	lfd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	snprintf(a.sun_path, sizeof(a.sun_path), SOCK);
+	if (lfd < 0 || bind(lfd, (void *)&a, sizeof(a)) || listen(lfd, 2)) {
+		perror("nebula-miracast: " SOCK);
+		return 1;
+	}
+	/* the session's user is in group netdev, like for NetworkManager */
+	g = getgrnam("netdev");
+	if (g && chown(SOCK, 0, g->gr_gid) == 0)
+		chmod(SOCK, 0660);
+
+	while (!quit) {
+		struct pollfd p[4];
+		int n = 0, ip_l = -1, ip_c = -1, ip_e = -1, ip_r = -1;
+		double t = now();
+
+		p[n] = (struct pollfd){ .fd = lfd, .events = POLLIN }, ip_l = n++;
+		if (client >= 0)
+			p[n] = (struct pollfd){ .fd = client, .events = POLLIN }, ip_c = n++;
+		if (ev_fd >= 0)
+			p[n] = (struct pollfd){ .fd = ev_fd, .events = POLLIN }, ip_e = n++;
+		if (rtsp_fd >= 0)
+			p[n] = (struct pollfd){ .fd = rtsp_fd, .events = POLLIN }, ip_r = n++;
+		if (poll(p, n, 250) < 0 && errno != EINTR)
+			break;
+		t = now();
+
+		if (ip_l >= 0 && p[ip_l].revents) {
+			int c = accept4(lfd, NULL, NULL, SOCK_CLOEXEC);
+
+			if (c >= 0) {
+				if (client >= 0) {	/* a new session replaces the old */
+					close(client);
+					stop_all();
+				}
+				client = c;
+				clen = 0;
+			}
+		}
+		if (ip_c >= 0 && client >= 0 && p[ip_c].revents)
+			client_read();
+		if (ip_e >= 0 && ev_fd >= 0 && p[ip_e].revents)
+			wpa_event();
+		if (ip_r >= 0 && rtsp_fd >= 0 && p[ip_r].revents)
+			rtsp_read();
+
+		/* timers */
+		if (dhcp_pid > 0 && !group_go) {
+			int ws;
+
+			if (waitpid(dhcp_pid, &ws, WNOHANG) == dhcp_pid) {
+				FILE *f = fopen(SOURCE_IP, "r");
+
+				dhcp_pid = 0;
+				if (f) {
+					if (!fgets(source_ip, sizeof(source_ip), f))
+						source_ip[0] = 0;
+					source_ip[strcspn(source_ip, "\n")] = 0;
+					fclose(f);
+				}
+				if (source_ip[0])
+					rtsp_connect();
+				else
+					end_session("error No address from the source", 1);
+			}
+		}
+		if (st == ADDRESSING && group_go && !source_ip[0]) {
+			find_client_ip();
+			if (source_ip[0])
+				rtsp_connect();
+		} else if (st == ADDRESSING && source_ip[0] && rtsp_fd < 0) {
+			rtsp_connect();	/* retry */
+		}
+		if (deadline && t > deadline && st != PLAYING && st != LISTEN && st != IDLE)
+			end_session(st == PAIRING ? "error Pairing timed out" : "error The source didn't start", 1);
+		if (st == LISTEN && listen_refresh && t > listen_refresh) {
+			wpaf("P2P_LISTEN");
+			listen_refresh = t + 60;
+		}
+		if (idr_at && t > idr_at) {
+			idr_at = 0;
+			request_idr();
+		}
+	}
+	stop_all();
+	unlink(SOCK);
+	return 0;
+}

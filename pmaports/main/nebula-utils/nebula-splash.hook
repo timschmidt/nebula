@@ -1,0 +1,7 @@
+#!/bin/sh
+# initramfs hook (nebula-utils): start the boot animation as soon as the display
+# driver is up.  It keeps running across switch_root until the nebula-splash
+# service stops it, right before greetd starts the session.
+if [ -x /usr/bin/nebula-splash ] && [ -e /dev/dri/card0 ]; then
+	setsid /usr/bin/nebula-splash </dev/null >/dev/null 2>&1 &
+fi

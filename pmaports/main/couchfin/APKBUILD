@@ -2,8 +2,8 @@
 # Built from this port's fork: https://github.com/timschmidt/couchfin
 pkgname=couchfin
 pkgver=0.5.0
-_commit=52f781bb92e17e74c78b4f755db3ba5dafd97817
-pkgrel=5
+_commit=b08c7465ecbf45395124c625386f6c47c8144962
+pkgrel=6
 pkgdesc="Fast, remote-first Jellyfin client for the TV"
 url="https://github.com/timschmidt/couchfin"
 arch="aarch64"
@@ -16,6 +16,8 @@ source="$pkgname-$_commit.tar.gz::https://github.com/timschmidt/couchfin/archive
 builddir="$srcdir/$pkgname-$_commit"
 
 build() {
+	# Tuned for the SoC: Cortex-A53 scheduling; ARMv8.0-A with CRC and crypto
+	export RUSTFLAGS="$RUSTFLAGS -C target-cpu=cortex-a53 -C target-feature=+crc,+aes,+sha2"
 	cargo build --release --locked
 }
 
@@ -31,5 +33,5 @@ remote() {
 }
 
 sha512sums="
-94360bfd7ea7f4cf7d6c7a27be534fbf0a4ee45ddb59c4f1f5970bd15fc121807fe2ef47912162f6780270d00b314edec27a06fbf02bde7fc18b09a79449e298  couchfin-52f781bb92e17e74c78b4f755db3ba5dafd97817.tar.gz
+62173d66898b48d26a94c8ac1b07023dffdcd7b94f9b42c98ceebb630222437d876bc0ddaf394b459d163d742a37165dc339eb0f0bf8b8c03cac0ad7df271e10  couchfin-b08c7465ecbf45395124c625386f6c47c8144962.tar.gz
 "

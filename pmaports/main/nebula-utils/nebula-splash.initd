@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# The boot animation (nebula-splash) started in the initramfs holds the display:
+# stop it, letting it fade out, right before greetd starts cage.
+description="End the boot animation before the session starts"
+
+depend() {
+	before greetd
+}
+
+start() {
+	ebegin "Ending the boot animation"
+	pkill -TERM -x nebula-splash 2>/dev/null
+	# it fades out in under half a second, then gives the display back
+	i=0
+	while pgrep -x nebula-splash >/dev/null && [ $i -lt 20 ]; do
+		sleep 0.1
+		i=$((i + 1))
+	done
+	pkill -KILL -x nebula-splash 2>/dev/null
+	eend 0
+}

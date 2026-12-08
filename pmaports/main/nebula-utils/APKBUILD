@@ -1,14 +1,14 @@
 # Helpers for the Anker Nebula Capsule II port.
 pkgname=nebula-utils
 pkgver=1
-pkgrel=15
+pkgrel=16
 pkgdesc="Anker Nebula Capsule II session, Bluetooth speaker agent and helpers"
 url="https://github.com/timschmidt/nebula"
 arch="aarch64"
 license="MIT"
 options="!check"
 depends="bluez cage greetd pipewire pipewire-pulse pipewire-spa-bluez wireplumber dbus"
-makedepends="glib-dev"
+makedepends="glib-dev linux-headers"
 # Its /etc/conf.d/greetd points greetd at the projector session.
 replaces="greetd-openrc"
 install="$pkgname.post-install $pkgname.post-upgrade"
@@ -22,13 +22,26 @@ source="
 	greetd.toml
 	greetd.confd
 	swclock-save
+	nebula-splash.c
+	nebula-splash.hook
+	nebula-splash.files
+	nebula-splash.initd
+	nebula-miracast.c
+	nebula-miracast.initd
+	nebula-miracast-nm.conf
 	"
 builddir="$srcdir"
 
 build() {
+	# Tuned for the SoC: Cortex-A53, ARMv8.0-A with CRC and crypto extensions
+	export CFLAGS="$CFLAGS -mcpu=cortex-a53+crc+crypto"
 	${CC:-gcc} $CFLAGS -Wall -o nebula-bt-agent nebula-bt-agent.c \
 		$(pkg-config --cflags --libs gio-2.0) $LDFLAGS
 	${CC:-gcc} $CFLAGS -Wall -o nebula-keyd nebula-keyd.c $LDFLAGS
+	# static: it runs from the initramfs
+	${CC:-gcc} $CFLAGS -O2 -Wall -static -o nebula-splash nebula-splash.c \
+		-lm -lpthread $LDFLAGS
+	${CC:-gcc} $CFLAGS -O2 -Wall -o nebula-miracast nebula-miracast.c $LDFLAGS
 }
 
 package() {
@@ -41,6 +54,13 @@ package() {
 	install -Dm644 greetd.toml "$pkgdir"/etc/nebula/greetd.toml
 	install -Dm644 greetd.confd "$pkgdir"/etc/conf.d/greetd
 	install -Dm755 swclock-save "$pkgdir"/etc/periodic/15min/swclock-save
+	install -Dm755 nebula-splash "$pkgdir"/usr/bin/nebula-splash
+	install -Dm644 nebula-splash.hook "$pkgdir"/usr/share/mkinitfs/hooks/20-nebula-splash.sh
+	install -Dm644 nebula-splash.files "$pkgdir"/usr/share/mkinitfs/files/nebula-splash.files
+	install -Dm755 nebula-splash.initd "$pkgdir"/etc/init.d/nebula-splash
+	install -Dm755 nebula-miracast "$pkgdir"/usr/bin/nebula-miracast
+	install -Dm755 nebula-miracast.initd "$pkgdir"/etc/init.d/nebula-miracast
+	install -Dm644 nebula-miracast-nm.conf "$pkgdir"/etc/NetworkManager/conf.d/50-nebula-miracast.conf
 
 	# An invisible cursor (one transparent pixel, Xcursor format) for
 	# nebula-session's XCURSOR_PATH
@@ -66,4 +86,11 @@ a2aeda67b47c2fddbf0cb082aa69388eac9620e604cdfd5d83105e976574ea3773de8a043e02251c
 06be80c093be56742866b8296b08a04cbe79ac69e2c8334ebf58cbcacdff4571f21e6aca8eabfbc26bc6ed14066f487040f198861ee6eacb3d75642f8a003c9f  greetd.toml
 f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2ea087fa5fa3d51988517fa5e550698fd8031824a220a4703  greetd.confd
 24a2f9851b15e7fa19e2b5583685bc8843ff533c60a8db4ab9e292260c472760232c3f1bd8ae0804d6ecbf5ce5e2b879b8081bde4872425e30ab793ce463ef33  swclock-save
+0cc49b7f7efa2b82f396e0fc1e1e919a4a8bb4f93a287dea32634e955b8ec835a5540d85f05d9524528cd7d2497dff0941d787524fb642d6a599a8dbdf31ebfb  nebula-splash.c
+50cea9064e06e9de3d192c58478873289f8911ca1e94af45f730ad9aa2a4725e129c50fd7d1529ca09db94c4d87c2970f6775a1808af895e9abee4790083e258  nebula-splash.hook
+353d2faacf8fe8fcf33633eca1bf9dbdec9d5f89ca5b48ce59f469afd2cdd559cf3a1c48774d04d68a94b2f3bf98845da758fec249b929bc107ce1c9a048b98e  nebula-splash.files
+75b53254e179bc12d7941da17862c0e19bf2aa260cde4d93d23dbbcd7a8e995cab3498c8279cbf1c4df09db8a3c1d935458d63a768a003b17fa1a97542e077bd  nebula-splash.initd
+ece106c86e880ab71cd873100eacedba5211a4d6c0ac32104422e88b62887fb999e8079be84bbbbae584f4371c030ee8f521fdaa6dac4c353de6fbc5fb29b1ce  nebula-miracast.c
+ab6bebd0d01d295f1b3469a5d21c59d654ff837344b6463d760fe3d571083cf61da5a8b5db99db9408b0bd28486dac71a3dc6d251f2b4144c8c1854b5878372c  nebula-miracast.initd
+17e2e377c0161a9ec295b800b5a86b76215b2e76f45d39f561790a3c2753f7bf9f57528b5195593ce5ccab18ec12f634e8c928173a74acf69422554723cd62c9  nebula-miracast-nm.conf
 "

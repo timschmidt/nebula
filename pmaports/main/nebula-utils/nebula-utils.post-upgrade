@@ -1,4 +1,8 @@
 #!/bin/sh
 # crond runs /etc/periodic/15min/swclock-save
 rc-update add crond default >/dev/null 2>&1
+# ends the boot animation before greetd
+rc-update add nebula-splash default >/dev/null 2>&1
+# the Miracast sink, idle until couchfin asks for it
+rc-update add nebula-miracast default >/dev/null 2>&1
 exit 0
