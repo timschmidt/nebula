@@ -14,7 +14,9 @@
  *    power outright 2-4 s later, with no message to the SoC (measured
  *    2026-12-07).  So nothing here ever powers off or toggles anything on a
  *    power key: every press is logged and the disks are synced, so that a
- *    hold that ends in a power cut loses nothing.
+ *    hold that ends in a power cut loses nothing.  When the picture goes
+ *    dark, a video playing in couchfin is paused (mpv's IPC socket), as
+ *    stock Android paused apps on screen-off; it stays paused on waking.
  *  - KEY_SLEEP (the MCU's sleep request, 0x5030) is only logged.
  *  - Except on a critical battery (<= 5 %, not charging), where any power
  *    key powers off: the MCU may signal a flat battery that way.
@@ -33,6 +35,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/inotify.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -101,6 +105,26 @@ static void check_battery(void)
 		printf("battery at %d %%: powering off\n", atoi(cap));
 		run("loginctl poweroff");
 	}
+}
+
+/* Pauses couchfin's video, if one is playing: mpv's JSON IPC socket. */
+static void pause_video(void)
+{
+	const char *rt = getenv("XDG_RUNTIME_DIR");
+	static const char cmd[] = "{\"command\":[\"set_property\",\"pause\",true]}\n";
+	struct sockaddr_un a = { .sun_family = AF_UNIX };
+	int fd;
+
+	if (!rt)
+		return;
+	snprintf(a.sun_path, sizeof(a.sun_path), "%s/couchfin/mpv.sock", rt);
+	fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	if (fd < 0)
+		return;
+	if (!connect(fd, (struct sockaddr *)&a, sizeof(a)) &&
+	    write(fd, cmd, sizeof(cmd) - 1) == (ssize_t)sizeof(cmd) - 1)
+		printf("video paused\n");
+	close(fd);
 }
 
 static void open_dev(const char *node)
@@ -181,6 +205,8 @@ static void key(struct dev *d, int code, int value)
 		       d->power_source ? " (the light engine's standby, HDMI input or a power-off hold)" : "");
 		if (value)
 			sync();
+		if (value && d->power_source)
+			pause_video();
 		if (value && battery_critical()) {
 			printf("battery critical: powering off\n");
 			run("loginctl poweroff");

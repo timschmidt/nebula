@@ -137,7 +137,9 @@ about 13 s after the SoC's HDMI signal stops (then for ~14 s). Holding the
 side button pulses the line for a second, and 2-4 s into the hold the MCU
 cuts the power: no 0x5030 request, no time to shut down; that boot's
 unsynced logs were lost. So nebula-keyd (nebula-utils r10) never acts on
-the power key any more; it logs it and calls `sync()` on every press.
+the power key any more; it logs it, calls `sync()` on every press, and
+pauses a playing video (couchfin's mpv IPC socket) when the picture goes
+dark, as Android paused apps on screen-off (nebula-utils r11).
 Earlier versions treated the level as a held button and powered the
 projector off 2 s into standby.
 
