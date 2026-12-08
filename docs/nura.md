@@ -200,6 +200,20 @@ standby, say), nebula-keyd suspends again 15 s later if the line still
 says standby. Checked on 2026-12-08 with the owner at the projector:
 standby, suspend, tap, normal picture within about 2 s.
 
+Re-checked on kernel 7.3.8 (2026-12-08, owner at the projector): the
+`pm_test` levels freezer, devices and platform all come back; standby by
+the side button, suspend 5 s later, one tap: woken by the standby line
+(IRQ 40), resume in 2.5 s, picture back. One trap: a suspend while the
+picture is **on** (only tests do that: nothing else suspends, and elogind
+has no idle action) can leave the light engine dark after resume, with
+the standby line still reading "on" and the SoC's HDMI side reporting
+connected and active; a fresh mode-set and the lamp-on command (0x5026 [1])
+didn't bring it back. Two out of three times the light engine then dropped
+into its own standby ~10 s later, nebula-keyd took that for the owner's
+standby and suspended, and the picture only returned after a few more taps
+on the side button. Test suspends belong in standby, or with nebula-keyd
+stopped and someone at the projector.
+
 Battery in suspend, 2026-12-08: 94 % → 93 % in 20 minutes (the gauge has
 1 % steps), so roughly 3 %/h or less; awake with the picture on is about
 40-60 %/h (above). A second suspend lasted about an hour and ended in a

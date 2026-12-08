@@ -212,6 +212,14 @@ it too). This port therefore keeps the first 4 MiB and `reserved` as they are.
 It starts mainline U-Boot from the vendor U-Boot (`go`) and owns everything
 after that.
 
+- **Suspending with the picture on can leave the light engine dark.** After
+  a `pm_test=platform` suspend with the picture on (kernel 7.3.8), the wall
+  stayed dark while the standby line said "on" and DRM said the HDMI link
+  was active; neither a mode-set nor the lamp-on command helped, and the
+  light engine later went into standby by itself (which nebula-keyd then
+  answered with a real suspend). Standby → tap brings it back. Normal use
+  never suspends with the picture on.
+
 ## Audio and keys under Linux
 
 - **The speaker is on HDMI.** The light engine plays the HDMI audio stream;
