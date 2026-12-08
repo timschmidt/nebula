@@ -218,3 +218,9 @@ after that.
   but marking them not-a-mouse in udev didn't hide it. An mpv window hides it
   until the next session, which made it look intermittent. nebula-session
   now points `XCURSOR_PATH` at an invisible cursor theme (nebula-utils r12).
+- **`rc-service greetd restart` leaves the old session's D-Bus daemon
+  running** (and its socket in `/tmp`, which is on the root filesystem, not
+  tmpfs): greetd terminates `dbus-run-session`, which then can't stop its
+  daemon. A session that ends by itself (couchfin or cage exiting) cleans
+  up, and shutdown ends them all, so only repeated restarts during
+  development pile them up; `ps | grep 'dbus-daemon.*--session'` shows them.
