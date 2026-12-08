@@ -288,6 +288,11 @@ after that.
   a hardware frame imported as an EGL image reads with Cr pegged at 1.0
   under `vo=gpu` (GLES2 "dumb mode"); copied back, or shown through the
   compositor (`vo=dmabuf-wayland`), the colours are right.
+- **Zero-copy video was BT.601 in the compositor.** wlroots' GLES renderer
+  imports YCbCr dmabufs with no matrix hint and Mesa defaults to BT.601, so
+  HD video through `dmabuf-wayland` had dark reds and greenish yellows (only
+  wlroots' Vulkan renderer reads the colour-representation state). The
+  port's wlroots0.20 r10 guesses by size, as players do.
 - **`hwdec=auto-safe` doesn't include the V4L2 request decoders,** so a
   player asking for "safe" hardware decoding gets software decoding here.
 - **musl's 128 KiB thread stacks are too small for ffmpeg's MPEG-TS probe;**

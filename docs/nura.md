@@ -13,13 +13,16 @@ the same way as the Jelly Star port.
 | `device-anker-nebula-capsule-ii` | deviceinfo, initramfs modules, IR remote keymap (from the stock `remote.conf`), ALSA mixer state, NetworkManager leaves `usb0` alone |
 | `nebula-utils` | `nebula-session` (greetd autologin → PipeWire → cage → couchfin), `nebula-bt-agent` (Bluetooth speaker mode), `nebula-keyd` (power/volume keys), elogind and udev configuration |
 | `couchfin` | The Jellyfin client from the fork <https://github.com/timschmidt/couchfin> |
+| `nebula-mpv` | mpv 0.41 linked statically against LibreELEC's ffmpeg with the V4L2 request hwaccels, in `/usr/lib/nebula-mpv` (Video) |
+| `nebula-vdec-firmware` | The amvdec decoder programs linux-firmware lacks, downloaded from LibreELEC's meson-firmware at build time |
+| `wlroots0.20` | Alpine's wlroots 0.20.2 with one patch: the YCbCr matrix for zero-copy video (Video) |
 
 Build:
 
     PMAPORTS=~/path/to/pmaports kernel/build.sh
     kernel/stage-packages.sh
     PMAPORTS=... ./build-packages.sh                          # kernel, firmware, device
-    PMAPORTS=... ./build-packages.sh nebula-utils couchfin
+    PMAPORTS=... ./build-packages.sh nebula-utils couchfin nebula-mpv nebula-vdec-firmware wlroots0.20
     PMAPORTS=... ./build-rootfs.sh ~/.ssh/id_ed25519.pub work/rootfs
 
 `build-rootfs.sh` writes `boot.ext4` (pmOS_boot) and `root.ext4`
@@ -262,7 +265,7 @@ All of them report "Using hardware decoding". The VP9, VC-1 and WMV3 rows
 (added 2026-12-08 after the 7.3 packages were installed) are CPU over the
 first 5 s, with test bars or FFmpeg's public samples (`samples.ffmpeg.org`
 `V-codecs/WVC1`, `asf-wmv`); the colours of zero-copy and copied-back
-frames agree pixel for pixel on the bars. WMV3 and MPEG-1 need
+frames agree pixel for pixel on the bars (after the wlroots fix below). WMV3 and MPEG-1 need
 `hwdec-codecs=all` (mpv's default list leaves them out); MPEG-1 still ends
 up in software (this ffmpeg has no request hwaccel for it), which costs
 little. 10-bit H.264 is beyond the hardware (software). mpv's OSD draws over `dmabuf-wayland` (checked with OSD
@@ -276,6 +279,23 @@ streams get there. A frame damaged in transit (a lost packet) does the same
 (`status=0x21`), after which the hardware decoder fails until mpv gives up on
 it, which is why the mirroring path goes to some lengths to deliver whole key
 frames (below).
+
+**Zero-copy colours: the compositor's matrix.** cage composites the video
+on the GPU (the frame never reaches a display plane: the S905X's primary
+plane takes RGB only, `/sys/kernel/debug/dri/0/state` shows XR24 during
+playback). wlroots' GLES renderer imports the NV12 dmabuf without
+`EGL_YUV_COLOR_SPACE_HINT_EXT`, so Mesa converts with BT.601, while nearly
+all HD video is BT.709: on a BT.709-tagged clip of test bars, red came out
+231 instead of 252, yellow (250, 255, 8). wlroots knows the matrix
+(color-representation protocol), but only its Vulkan renderer uses it, cage
+0.3 doesn't offer the protocol, and lima has no Vulkan. The port's
+`wlroots0.20` (Alpine's 0.20.2 r0 plus one patch, pkgrel 10) passes the hint
+with the guess video players make for untagged video: BT.709 from 1280
+wide or above 576 lines, BT.601 below. Checked 2026-12-08: HD bars now
+(252, 0, 0) and SD (720x576, BT.601) bars correct, both identical to mpv's
+own conversion; RGB windows are untouched. Wrong only for video that
+breaks the convention (4K BT.2020, which without tone mapping is off
+anyway, or mis-tagged files). Upstream MR !5067 proposes BT.709 always.
 
 ### Kernel 6.18: the stateful staging driver (history)
 
