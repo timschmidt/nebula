@@ -120,12 +120,19 @@ and reads about half what the percentage implies, so it is not used:
 | Picture on, couchfin idle, brightness "automatic" (the stock default) | 85 % → 60 % in 26 min, about 1 %/min: **~1 h 50 min** from full | about 20 W if the pack is 9700 mAh at 3.7 V; SoC 49-51 °C |
 | 1080p H.264 playing (hardware decode) | same rate within the gauge's resolution | CPU 72-76 % idle, SoC 70 °C |
 | HDMI output off | 58 % held for 6 min; voltage recovered 7.49 → 7.62 V | the LED goes dark, the fan keeps running |
+| 720p test pattern looping, image mode **battery** (2026-12-08) | 100 % → 80 % in 30 min, 0.67 %/min: **~2.5 h** from full; current reading ≈1.46 A on average | no visible difference from auto on battery (the owner watched a switch both ways) |
+| same video, image mode **auto**, straight after | 77 % → 57 % in 20 min, 1.0 %/min: ~1 h 40 min; ≈1.80 A | |
 
-Anker rates the Capsule II at about 2.5 h of video. The light is most of
-the draw and the MCU runs it the same way for both systems, so the gap is
-either Anker's figure being optimistic or something besides the SoC drawing
-more than on stock; it has not been measured on Android (Android no longer
-boots here).
+Anker rates the Capsule II at about 2.5 h of video, which is what the light
+engine's **battery** image mode (0x5018 `[2]`) gives; the stock default,
+auto, draws about a fifth more current on battery for no visible gain. Stock
+Android never switched modes by itself (its charger handler only passes
+the status on to apps), so it ran out after ~1 h 40 min unless the user
+picked Battery in the settings. nebula-keyd (nebula-utils r13) switches auto
+to battery when the charger goes out and back when it returns, within a
+minute; a mode the user chose is left alone (a marker file,
+`~/.local/state/nebula-keyd-eco`, records that the switch was keyd's).
+Couchfin's Settings → Projector shows "Battery" while it's in effect.
 
 **Standby belongs to the light engine.** A tap on the side button, or the
 remote's power key (IR 0x0A), goes to the MCU, which darkens the picture by

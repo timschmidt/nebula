@@ -22,6 +22,12 @@
  *    key powers off: the MCU may signal a flat battery that way.
  *  - Once a minute the battery is checked; at <= 3 % and discharging the
  *    projector powers off cleanly before the battery is empty.
+ *  - On battery, the light engine's "auto" image mode becomes "battery"
+ *    (eco), and back to "auto" on the charger.  Measured 2026-12-08 with the
+ *    same video: battery mode 0.67 %/min (about 2.5 h from full, Anker's
+ *    rating), auto 1.0 %/min, and no visible difference on battery.  A mode
+ *    the user chose (standard, battery) is left alone; ECO_MARK remembers that
+ *    the switch was ours, across restarts.
  *
  * elogind's own power-key handling is disabled (logind.conf.d/nebula.conf).
  * Every power-key event is logged to stdout with the device it came from.
@@ -36,6 +42,7 @@
 #include <string.h>
 #include <sys/inotify.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/un.h>
 #include <time.h>
 #include <unistd.h>
@@ -45,6 +52,10 @@
 #define CRITICAL_PCT	5
 #define SHUTDOWN_PCT	3
 #define BATTERY_POLL_MS	60000
+#define IMAGE_MODE	"/sys/bus/serial/devices/serial1-0/image_mode"
+#define MODE_AUTO	0
+#define MODE_BATTERY	2
+#define ECO_MARK	"/.local/state/nebula-keyd-eco"	/* under $HOME */
 
 struct dev {
 	int fd;
@@ -84,6 +95,57 @@ static int read_attr(const char *path, char *buf, int len)
 	return ok;
 }
 
+static int write_attr(const char *path, int v)
+{
+	FILE *f = fopen(path, "w");
+	int ok;
+
+	if (!f)
+		return 0;
+	ok = fprintf(f, "%d\n", v) > 0;
+	return fclose(f) == 0 && ok;
+}
+
+static const char *eco_mark(void)
+{
+	static char path[256];
+	const char *home = getenv("HOME");
+
+	if (!home)
+		return NULL;
+	snprintf(path, sizeof(path), "%s/.local", home);
+	mkdir(path, 0700);
+	snprintf(path, sizeof(path), "%s/.local/state", home);
+	mkdir(path, 0700);
+	snprintf(path, sizeof(path), "%s%s", home, ECO_MARK);
+	return path;
+}
+
+/* Battery image mode while unplugged, if the user's mode is auto. */
+static void battery_image_mode(int on_battery)
+{
+	const char *mark = eco_mark();
+	char buf[16];
+	int mode, ours;
+
+	if (!mark || !read_attr(IMAGE_MODE, buf, sizeof(buf)))
+		return;
+	mode = atoi(buf);
+	ours = access(mark, F_OK) == 0;
+	if (on_battery && mode == MODE_AUTO) {
+		if (write_attr(IMAGE_MODE, MODE_BATTERY)) {
+			close(open(mark, O_WRONLY | O_CREAT | O_CLOEXEC, 0600));
+			printf("on battery: image mode auto -> battery\n");
+		}
+	} else if (!on_battery && ours) {
+		if (mode == MODE_BATTERY && write_attr(IMAGE_MODE, MODE_AUTO))
+			printf("on the charger: image mode battery -> auto\n");
+		unlink(mark);	/* or the user changed it meanwhile: theirs now */
+	} else if (on_battery && ours && mode != MODE_BATTERY) {
+		unlink(mark);	/* the user picked another mode on battery */
+	}
+}
+
 static int battery_critical(void)
 {
 	char cap[16], status[32];
@@ -101,6 +163,7 @@ static void check_battery(void)
 	if (!read_attr(BATTERY "capacity", cap, sizeof(cap)) ||
 	    !read_attr(BATTERY "status", status, sizeof(status)))
 		return;
+	battery_image_mode(!strncmp(status, "Discharging", 11));
 	if (atoi(cap) <= SHUTDOWN_PCT && !strncmp(status, "Discharging", 11)) {
 		printf("battery at %d %%: powering off\n", atoi(cap));
 		run("loginctl poweroff");

@@ -54,12 +54,12 @@ H.264 decoding ([nura.md](docs/nura.md)). HDMI input works one way: coming
 back restarts the projector, as on the stock firmware
 ([oddities](docs/oddities.md)). Standby is the light engine's own (the power
 button or remote), and pauses a playing video; Wi-Fi can be chosen in
-couchfin's Settings. Battery: about 1 h 50 min with the picture on, against
-Anker's 2.5 h rating for video ([power](docs/nura.md#power)). Still open:
-that gap (not measurable on Android any more; stock Android changed nothing
-on battery from the SoC side), and joining Wi-Fi from couchfin with a real
-password (the list and password form are checked on the projector's
-screen). Android can be restored
+couchfin's Settings. Battery: about 2.5 h of video, Anker's rating: the
+projector switches the light engine to its battery image mode while
+unplugged, which stock Android left to the user (1 h 40 min in the default
+mode; [power](docs/nura.md#power)). Still open: joining Wi-Fi from couchfin
+with a real password (the list and password form are checked on the
+projector's screen). Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git
