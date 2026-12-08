@@ -150,6 +150,20 @@ dark, as Android paused apps on screen-off (nebula-utils r11).
 Earlier versions treated the level as a held button and powered the
 projector off 2 s into standby.
 
+**The MCU's sleep request** (0x5030 `[0]`) made stock Android call
+`PowerManager.goToSleep()`: picture off, apps paused (`[1]` shut down, `[2]`
+rebooted; nebula-mcu does those as `orderly_poweroff`/`orderly_reboot`).
+nebula-keyd (nebula-utils r14) gets it as KEY_SLEEP and does the same:
+pauses the video and turns the HDMI output off, which darkens the light
+engine; any key from the remote, the touch keys or CEC brings the picture
+back. The power-button line can't wake it, since the light engine presses
+it by itself ~13 s after the signal stops (seen in the test: pressed and
+released, ignored, still asleep). Tested with a simulated KEY_SLEEP from a
+uinput device on 2026-12-08: dark, stayed dark for 40 s, back on an arrow
+key. What makes the MCU send it is unknown (never seen in any trace; low
+battery or an engine timer are guesses), and the SoC itself can't be
+suspended (see below), so this is screen-off, not suspend.
+
 The MCU's 0x5026 `[0]` ("light off" in stock Android's sequence) changes
 nothing visible. With the SoC's HDMI output forced off
 (`/sys/class/drm/card0-HDMI-A-1/status`), the LED goes dark too, which is

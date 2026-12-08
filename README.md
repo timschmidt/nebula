@@ -58,10 +58,11 @@ couchfin's Settings. Battery: about 2.5 h of video, Anker's rating: the
 projector switches the light engine to its battery image mode while
 unplugged, which stock Android left to the user (1 h 40 min in the default
 mode; [power](docs/nura.md#power)). Joining Wi-Fi from couchfin is tested end to
-end. Not matched: the stock remote's Input key (no code known without the
-remote; HDMI is left by a restart, as on stock) and system suspend (nothing
-found wakes the SoC; with the picture dark the draw is below the gauge's
-resolution anyway). Android can be restored
+end. The stock remote has no Input key (its keymap,
+`/vendor/etc/remote.tab1`, has none; HDMI was picked on screen, as in
+couchfin's settings). Not matched: system suspend (nothing found wakes the
+SoC); the light engine's sleep request turns the picture off instead, and
+with the picture dark the draw is below the gauge's resolution. Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git

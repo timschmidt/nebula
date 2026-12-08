@@ -1,2 +1,5 @@
 # Projector controls (nebula-mcu) for the session user: group video.
 ACTION=="add|bind", SUBSYSTEM=="serial", DRIVER=="nebula-mcu", RUN+="/bin/sh -c 'cd /sys%p && chgrp video keystone auto_keystone autofocus focus_step light projection color_temp image_mode volume thermal_focus hdmi_input manual_focus_ui && chmod g+w keystone auto_keystone autofocus focus_step light projection color_temp image_mode volume thermal_focus hdmi_input manual_focus_ui'"
+# The MCU's sleep request (nebula-keyd): the light engine goes dark only when
+# the SoC's HDMI signal stops, so the session turns the connector off and back.
+ACTION=="add|change", SUBSYSTEM=="drm", KERNEL=="card0-HDMI-A-1", RUN+="/bin/sh -c 'chgrp video /sys%p/status && chmod g+w /sys%p/status'"

@@ -17,7 +17,12 @@
  *    hold that ends in a power cut loses nothing.  When the picture goes
  *    dark, a video playing in couchfin is paused (mpv's IPC socket), as
  *    stock Android paused apps on screen-off; it stays paused on waking.
- *  - KEY_SLEEP (the MCU's sleep request, 0x5030) is only logged.
+ *  - KEY_SLEEP is the MCU's sleep request (0x5030 [0]), on which stock
+ *    Android called goToSleep(): picture off, apps paused.  Here: the video
+ *    pauses and the HDMI output goes off, which darkens the light engine
+ *    (it draws next to nothing then).  Any key from the remote, the touch
+ *    keys or CEC brings the picture back.  The power-button line can't: the
+ *    light engine presses it by itself ~13 s after the HDMI signal stops.
  *  - Except on a critical battery (<= 5 %, not charging), where any power
  *    key powers off: the MCU may signal a flat battery that way.
  *  - Once a minute the battery is checked; at <= 3 % and discharging the
@@ -52,10 +57,13 @@
 #define CRITICAL_PCT	5
 #define SHUTDOWN_PCT	3
 #define BATTERY_POLL_MS	60000
+#define HDMI_STATUS	"/sys/class/drm/card0-HDMI-A-1/status"
 #define IMAGE_MODE	"/sys/bus/serial/devices/serial1-0/image_mode"
 #define MODE_AUTO	0
 #define MODE_BATTERY	2
 #define ECO_MARK	"/.local/state/nebula-keyd-eco"	/* under $HOME */
+
+static int asleep;	/* after the MCU's sleep request, until a key */
 
 struct dev {
 	int fd;
@@ -144,6 +152,14 @@ static void battery_image_mode(int on_battery)
 	} else if (on_battery && ours && mode != MODE_BATTERY) {
 		unlink(mark);	/* the user picked another mode on battery */
 	}
+}
+
+static void set_hdmi(const char *v)
+{
+	FILE *f = fopen(HDMI_STATUS, "w");
+
+	if (!f || fputs(v, f) < 0 || fclose(f))
+		printf("HDMI %s: %s\n", v, strerror(errno));
 }
 
 static int battery_critical(void)
@@ -247,6 +263,11 @@ static void key(struct dev *d, int code, int value)
 {
 	if (value == 2)		/* autorepeat */
 		value = 1;
+	if (asleep && value && code != KEY_SLEEP && strcmp(d->name, "gpio-keys-polled")) {
+		printf("key %d from %s: waking from sleep\n", code, d->name);
+		set_hdmi("detect");
+		asleep = 0;
+	}
 	switch (code) {
 	case KEY_VOLUMEUP:
 		if (value)
@@ -262,6 +283,11 @@ static void key(struct dev *d, int code, int value)
 		break;
 	case KEY_SLEEP:
 		printf("sleep key %d from %s\n", value, d->name);
+		if (value && !asleep) {
+			pause_video();
+			set_hdmi("off");
+			asleep = 1;
+		}
 		break;
 	case KEY_POWER:
 		printf("power key %d from %s%s\n", value, d->name,
