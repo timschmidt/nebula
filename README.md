@@ -60,10 +60,9 @@ unplugged, which stock Android left to the user (1 h 40 min in the default
 mode; [power](docs/nura.md#power)). Joining Wi-Fi from couchfin is tested end to
 end. The stock remote has no Input key (its keymap,
 `/vendor/etc/remote.tab1`, has none; HDMI was picked on screen, as in
-couchfin's settings). Not matched: system suspend (suspend-to-idle
-was tried and never resumed; see [power](docs/nura.md#power)); the light
-engine's sleep request turns the picture off instead, and with the picture
-dark the draw is below the gauge's resolution. Android can be restored
+couchfin's settings). In the light engine's standby the SoC
+suspends to idle and wakes on the side button, the remote, the touch keys
+and the MCU's power requests ([power](docs/nura.md#power)). Android can be restored
 from the [backup](docs/backup.md).
 
 Backups and large build products live under `backup/` and `work/`, which git

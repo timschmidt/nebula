@@ -161,8 +161,8 @@ it by itself ~13 s after the signal stops (seen in the test: pressed and
 released, ignored, still asleep). Tested with a simulated KEY_SLEEP from a
 uinput device on 2026-12-08: dark, stayed dark for 40 s, back on an arrow
 key. What makes the MCU send it is unknown (never seen in any trace; low
-battery or an engine timer are guesses), and the SoC itself can't be
-suspended (see below), so this is screen-off, not suspend.
+battery or an engine timer are guesses). This is screen-off; standby
+suspends the SoC (below).
 
 The MCU's 0x5026 `[0]` ("light off" in stock Android's sequence) changes
 nothing visible. With the SoC's HDMI output forced off
@@ -175,23 +175,35 @@ key, IR 0x8B), which powers the SoC off, as on the stock firmware.
 The CPUs only use WFI when idle: the stock device tree's one PSCI idle state
 has entry and exit latencies of ~1000 s, so no governor ever picks it, on
 Android either. cpufreq (schedutil) spends most of its time at 100 MHz.
-System suspend doesn't work. Suspend-to-RAM through the vendor BL31 is
-non-standard ([prior-work.md](prior-work.md)). Suspend-to-idle needs no
-firmware (`/sys/power/mem_sleep` is `[s2idle]`; with no cpuidle driver the
-CPUs just wait in WFI), and the MCU's UART (`serial1`) is wakeup-capable,
-so it was tried on 2026-12-08: wakeup enabled on `serial1`, disks synced,
-`echo freeze > /sys/power/state`. The SoC went down (USB gadget gone,
-picture dark) and **never came back**: not on the MCU's 30 s heartbeat,
-not on a touch key (the keys lit, which the MCU does by itself), so it took
-a power cut. The line logged after resuming never appeared. Whether a
-driver hangs while suspending or the UART interrupt isn't kept armed is
-unknown: this kernel has no `CONFIG_PM_DEBUG` (no `/sys/power/pm_test`; a
-script that assumed it suspended the projector a second time) and no
-pstore console to keep the last kernel messages across the power cut.
-Next steps, if wanted: a kernel with `PM_DEBUG`, `PSTORE_CONSOLE` and
-`ramoops`, then `pm_test` at `freezer`, `devices`, `platform` to find the
-step that hangs. Until then, standby is the light engine's own (picture
-dark, SoC idle at 100 MHz), with a draw below the gauge's resolution.
+
+**The SoC suspends in standby** (suspend-to-idle, linux r11 with
+kernel/patches/0006-0009, nebula-utils r15). Suspend-to-RAM through the
+vendor BL31 is non-standard ([prior-work.md](prior-work.md)), but
+suspend-to-idle needs no firmware (`/sys/power/mem_sleep` is `[s2idle]`).
+How it was made to work (it first went down and never came back) is in
+[oddities.md](oddities.md#suspend-under-mainline-linux). nebula-keyd
+calls `loginctl suspend` once the light engine has held its standby level
+on the power-button line for 5 s, after a `sync()`. Wake sources:
+
+| Source | Wakes it | How |
+| --- | --- | --- |
+| Side button tap or remote power key (picture back) | yes, ~2 s to picture | the standby line's rising edge (GPIOAO_6 through `gpio_intc`, patch 0009) |
+| Remote (any key) | yes | meson-ir as a wake interrupt (patch 0008) |
+| Touch keys, MCU power requests | yes | nebula-mcu calls `pm_wakeup_hard_event()` (the UART's interrupt stays live, patch 0007) |
+| MCU heartbeat (~30 s) | no | it reaches nebula-mcu, which lets the system go back to sleep; `wake_heartbeats=N` wakes on every Nth, for tests |
+
+After a wake that isn't the picture coming back (a remote key during
+standby, say), nebula-keyd suspends again 15 s later if the line still
+says standby. Checked on 2026-12-08 with the owner at the projector:
+standby, suspend, tap, normal picture within about 2 s.
+
+Battery in suspend, 2026-12-08: 94 % → 93 % in 20 minutes (the gauge has
+1 % steps), so roughly 3 %/h or less; awake with the picture on is about
+40-60 %/h (above). A second suspend lasted about an hour and ended in a
+power cut rather than a wake (empty pstore: no watchdog reset, no
+panic), with no reading at its end, so the planned comparison with
+"awake and dark" was not made. Whether the light engine cuts the power
+after a long standby by itself, as it does on a held button, is open.
 
 ## Video
 
