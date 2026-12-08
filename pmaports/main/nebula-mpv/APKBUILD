@@ -1,0 +1,173 @@
+# mpv linked statically against LibreELEC's Amlogic ffmpeg (chewitt's
+# armsoc branch: FFmpeg 9 with the V4L2 Request API hwaccels), for hardware
+# decoding on the S905X.  FFmpeg 9 is libavcodec 63, so it can't replace the
+# system ffmpeg (8.1, libavcodec 62); the libraries are built static into a
+# staging prefix and only the player is shipped, as /usr/lib/nebula-mpv/mpv.
+# It reads the system configuration (/etc/mpv) like the system mpv.
+pkgname=nebula-mpv
+pkgver=0.41.0
+_ffcommit=ad8c2e36ee2d5a30442f6e4ca0e82df2622f8958 # armsoc-9.0.2
+_ffver=9.0.2
+pkgrel=0
+pkgdesc="mpv with V4L2 Request API hardware decoding (Amlogic ffmpeg $_ffver, private copy)"
+url="https://mpv.io/"
+arch="aarch64"
+license="GPL-3.0-or-later"
+options="!check"
+makedepends="
+	bzip2-dev
+	coreutils
+	dav1d-dev
+	eudev-dev
+	libdrm-dev
+	libxml2-dev
+	linux-headers
+	openssl-dev
+	xz-dev
+	zlib-dev
+
+	alsa-lib-dev
+	libarchive-dev
+	libass-dev
+	libdisplay-info-dev
+	libplacebo-dev
+	lcms2-dev
+	libxkbcommon-dev
+	luajit-dev
+	mesa-dev
+	meson
+	pipewire-dev
+	pulseaudio-dev
+	uchardet-dev
+	wayland-dev
+	wayland-protocols
+	zimg-dev
+	"
+source="ffmpeg-$_ffcommit.tar.gz::https://github.com/chewitt/ffmpeg/archive/$_ffcommit.tar.gz
+	mpv-v$pkgver.tar.gz::https://github.com/mpv-player/mpv/archive/v$pkgver/mpv-v$pkgver.tar.gz
+	mpv-v4l2request-hwdec.patch
+	"
+builddir="$srcdir"
+_ffsrc="$srcdir/FFmpeg-$_ffcommit"
+_mpvsrc="$srcdir/mpv-$pkgver"
+_staging="$srcdir/ffmpeg-staging"
+# Cortex-A53 with the optional CRC and crypto extensions (NEON is baseline)
+_cpu="cortex-a53+crc+crypto"
+
+prepare() {
+	# mpv PR #14690: v4l2request hwdecs (drmprime with a V4L2 Request device)
+	patch -d "$_mpvsrc" -p1 -i "$srcdir"/mpv-v4l2request-hwdec.patch
+	echo "$pkgver" > "$_mpvsrc"/VERSION
+}
+
+build() {
+	_build_ffmpeg
+	_build_mpv
+}
+
+_build_ffmpeg() {
+	cd "$_ffsrc"
+	# --cpu becomes -mcpu=$_cpu (an --extra-cflags -mcpu would be
+	# overridden by the plain -mcpu=cortex-a53 configure appends later).
+	# Autodetection is off so nothing optional (X11, ALSA, VAAPI, Vulkan)
+	# slips into the static link; what's wanted is listed.
+	./configure \
+		--prefix="$_staging" \
+		--disable-shared \
+		--enable-static \
+		--enable-pic \
+		--disable-programs \
+		--disable-doc \
+		--disable-debug \
+		--disable-avdevice \
+		--disable-autodetect \
+		--enable-gpl \
+		--enable-version3 \
+		--cpu="$_cpu" \
+		--enable-pthreads \
+		--enable-iconv \
+		--enable-zlib \
+		--enable-bzlib \
+		--enable-lzma \
+		--enable-libdrm \
+		--enable-libudev \
+		--enable-v4l2-m2m \
+		--enable-v4l2-request \
+		--enable-hwaccels \
+		--enable-libdav1d \
+		--enable-libxml2 \
+		--enable-openssl \
+		--disable-encoders \
+		--enable-encoder=mjpeg,png
+	make
+	make install
+}
+
+_build_mpv() {
+	cd "$_mpvsrc"
+	PKG_CONFIG_PATH="$_staging/lib/pkgconfig" \
+	CFLAGS="$CFLAGS -O2 -mcpu=$_cpu" \
+	CXXFLAGS="$CXXFLAGS -O2 -mcpu=$_cpu" \
+	abuild-meson \
+		-Dbuild-date=false \
+		-Dcplayer=true \
+		-Dlibmpv=false \
+		-Dtests=false \
+		-Dmanpage-build=disabled \
+		-Dhtml-build=disabled \
+		-Dpdf-build=disabled \
+		-Dlua=luajit \
+		-Djavascript=disabled \
+		-Dlibarchive=enabled \
+		-Duchardet=enabled \
+		-Dzimg=enabled \
+		-Dzlib=enabled \
+		-Diconv=enabled \
+		-Dlcms2=enabled \
+		-Djpeg=disabled \
+		-Dlibavdevice=disabled \
+		-Dalsa=enabled \
+		-Dpipewire=enabled \
+		-Dpulse=enabled \
+		-Djack=disabled \
+		-Dsndio=disabled \
+		-Doss-audio=disabled \
+		-Dwayland=enabled \
+		-Ddmabuf-wayland=enabled \
+		-Degl=enabled \
+		-Degl-wayland=enabled \
+		-Degl-drm=enabled \
+		-Dgl=enabled \
+		-Ddrm=enabled \
+		-Dgbm=enabled \
+		-Dv4l2request=enabled \
+		-Dx11=disabled \
+		-Dx11-clipboard=disabled \
+		-Degl-x11=disabled \
+		-Dxv=disabled \
+		-Dvulkan=disabled \
+		-Dshaderc=disabled \
+		-Dspirv-cross=disabled \
+		-Dvaapi=disabled \
+		-Dvdpau=disabled \
+		-Dcaca=disabled \
+		-Dsixel=disabled \
+		-Dcdda=disabled \
+		-Ddvdnav=disabled \
+		-Ddvbin=disabled \
+		-Dlibbluray=disabled \
+		-Drubberband=disabled \
+		-Dvapoursynth=disabled \
+		. output
+	meson compile -C output
+}
+
+package() {
+	install -Dm755 "$_mpvsrc"/output/mpv "$pkgdir"/usr/lib/nebula-mpv/mpv
+}
+
+sha512sums="
+aeae7add5ab174c6508b36f8de8472c10204f79956c309500e9a8d7e1cc9952b6627cdb1bdc59c3781233d53e90e18cefaad4c3970b8a301b7c3c59089d467dd  ffmpeg-ad8c2e36ee2d5a30442f6e4ca0e82df2622f8958.tar.gz
+d8806ef04455aeb65d45c5956b4589d7a9728f869b74b9bcd8c9ab08475c28538334399ddc7fc2aee6a31fd178fe4b87ec755cd99ffa6e29ab4b6b61757b9320  mpv-v0.41.0.tar.gz
+0ef05fc89ab5671325c9e576cd1c3119baba21534155dd7dac59ea5bb73560eb1d682824a659c2b6b8155251d13dacb1f8264ff1de8a2eda4c565af94f9e2e2a  mpv-v4l2request-hwdec.patch
+"

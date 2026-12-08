@@ -11,7 +11,12 @@ fi
 nebula-keyd > "$XDG_RUNTIME_DIR/nebula-keyd.log" 2>&1 &
 # KEY_BACK (remote, touch keys) means Escape to couchfin and most apps.
 export XKB_DEFAULT_RULES=evdev
-export COUCHFIN_MPV_ARGS="${COUCHFIN_MPV_ARGS:---hwdec=v4l2m2m-copy}"
+# Video: mpv with LibreELEC's ffmpeg (nebula-mpv), whose V4L2 request hwaccels
+# drive the SoC's decoders (amvdec, kernel 7.3); hwdec comes from
+# /etc/mpv/mpv.conf.  Without it, the system mpv decodes in software.
+if [ -x /usr/lib/nebula-mpv/mpv ]; then
+	export COUCHFIN_MPV="${COUCHFIN_MPV:-/usr/lib/nebula-mpv/mpv}"
+fi
 # No pointer here: cage draws its arrow in the middle of the picture even with
 # no mouse attached, so the session's cursor theme is an invisible one.
 export XCURSOR_PATH=/usr/share/nebula-utils/icons

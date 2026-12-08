@@ -37,6 +37,8 @@ v4l-utils
 linux-firmware-meson
 # H.264, MPEG-1/2 and VC-1 firmware for amvdec (kernel 7.3), not in linux-firmware
 nebula-vdec-firmware
+# mpv with the V4L2 request hwaccels (couchfin's player)
+nebula-mpv
 # Debugging
 evtest
 htop
