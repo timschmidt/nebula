@@ -8,7 +8,7 @@ pkgname=nebula-mpv
 pkgver=0.41.0
 _ffcommit=ad8c2e36ee2d5a30442f6e4ca0e82df2622f8958 # armsoc-9.0.2
 _ffver=9.0.2
-pkgrel=0
+pkgrel=1
 pkgdesc="mpv with V4L2 Request API hardware decoding (Amlogic ffmpeg $_ffver, private copy)"
 url="https://mpv.io/"
 arch="aarch64"
@@ -103,11 +103,16 @@ _build_ffmpeg() {
 	make install
 }
 
+# -z stack-size: musl gives new threads 128 KiB of stack unless the binary's
+# PT_GNU_STACK asks for more, and FFmpeg 9's MPEG-TS probing (mpv's demuxer
+# thread, in avformat_open_input) has a ~70 KiB frame on top of the rest: any
+# .ts file or Miracast stream crashed with SIGSEGV.  2 MiB, like glibc's default.
 _build_mpv() {
 	cd "$_mpvsrc"
 	PKG_CONFIG_PATH="$_staging/lib/pkgconfig" \
 	CFLAGS="$CFLAGS -O2 -mcpu=$_cpu" \
 	CXXFLAGS="$CXXFLAGS -O2 -mcpu=$_cpu" \
+	LDFLAGS="$LDFLAGS -Wl,-z,stack-size=2097152" \
 	abuild-meson \
 		-Dbuild-date=false \
 		-Dcplayer=true \
