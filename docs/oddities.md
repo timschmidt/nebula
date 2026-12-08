@@ -267,3 +267,38 @@ after that.
   daemon. A session that ends by itself (couchfin or cage exiting) cleans
   up, and shutdown ends them all, so only repeated restarts during
   development pile them up; `ps | grep 'dbus-daemon.*--session'` shows them.
+
+## Video and screen mirroring under Linux
+
+- **NetworkManager deletes Wi-Fi Direct groups it didn't make.** NM 1.52
+  reacts to wpa_supplicant's `GroupStarted` by wrapping the new interface;
+  nothing holds on to the wrapper, and disposing it calls
+  `RemoveInterface`, so any group formed outside NM is gone about a second
+  later. Marking `p2p-*` unmanaged isn't enough on its own. nebula-utils r19
+  denies that one D-Bus method with a mandatory policy. Also: a plain
+  `unmanaged-devices=` in a later NM snippet replaces earlier ones (the
+  device package's usb0); `+=` adds.
+- **brcmfmac reorders received packets.** The AP6256 delivers bursts up to
+  20 places out of order and 100-250 ms late, especially a key frame's
+  ~200 packets, while losing none. TCP doesn't care, but RTP video turns
+  into smears. The Miracast daemon carries a reorder buffer.
+- **`iw dev p2p-… del` can hang the Wi-Fi chip's SDIO link** (Wi-Fi gone
+  until a reboot); removing a group through wpa_supplicant is safe.
+- **Zero-copy video in mpv's GL output is red on lima.** The CbCr plane of
+  a hardware frame imported as an EGL image reads with Cr pegged at 1.0
+  under `vo=gpu` (GLES2 "dumb mode"); copied back, or shown through the
+  compositor (`vo=dmabuf-wayland`), the colours are right.
+- **`hwdec=auto-safe` doesn't include the V4L2 request decoders,** so a
+  player asking for "safe" hardware decoding gets software decoding here.
+- **musl's 128 KiB thread stacks are too small for ffmpeg's MPEG-TS probe;**
+  nebula-mpv links with a 2 MiB default.
+- **mpv hangs on SIGTERM while reading an idle UDP stream** (ffmpeg's UDP
+  receive thread blocks until the next packet); couchfin kills it with
+  SIGKILL.
+- **GNOME Network Displays' sound track starts deselected in mpv** (it is
+  announced before audio arrives), and without sound mpv times video by a
+  clock that starts after its probe: half a second of extra delay.
+  couchfin selects the track explicitly.
+- **Testing mirroring from a Fedora PC:** firewalld's `nm-shared` zone
+  (the Wi-Fi Direct group, when the PC is the client) rejects the source's
+  RTSP port 7236; GNOME Network Displays opens it itself, scripts don't.

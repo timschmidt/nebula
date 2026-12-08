@@ -210,6 +210,64 @@ after a long standby by itself, as it does on a held button, is open.
 Couchfin and cage render on the Mali-450 through lima (`/dev/dri/renderD128`);
 the UI idles at ~3 % CPU, 51 °C.
 
+### Kernel 7.3: the stateless decoder (current)
+
+Since kernel 7.3.8 the decoder is LibreELEC's `meson-amvdec` (vendored in
+`kernel/patches-libreelec`), a stateless V4L2 request API driver for H.264,
+HEVC (8 and 10-bit), VP9, MPEG-2 and VC-1. `nebula-vdec-firmware` packages
+the decoder programs linux-firmware lacks; the CMA pool is 384 MB.
+
+Only nebula-mpv drives it: mpv linked statically against chewitt's ffmpeg
+(9.0.2) with the V4L2 request hwaccels, installed as
+`/usr/lib/nebula-mpv/mpv` (the system mpv decodes in software). Its threads
+get a 2 MiB stack (`-Wl,-z,stack-size`): musl's default 128 KiB overflowed in
+ffmpeg's MPEG-TS probe (a ~70 KiB frame) and every `.ts` file or stream
+crashed (nebula-mpv r1; found with qemu-user's gdb stub).
+
+**Colours: zero-copy needs the compositor.** mpv's own GL output (`vo=gpu`,
+"dumb mode" on lima) shows zero-copy frames (`hwdec=v4l2request`) with a red
+cast: test bars come out with the red channel pegged, blue right, i.e. the
+Cr half of the imported CbCr plane reads as 1.0. Copied back
+(`v4l2request-copy`) the colours are right, and so they are zero-copy through
+the compositor (`vo=dmabuf-wayland`: cage imports the NV12 dmabuf whole).
+`dmabuf-wayland` shows only hardware frames (a software-decoded stream stays
+black), so couchfin uses it only for what the session announces
+(`nebula-session`: `COUCHFIN_ZEROCOPY=v4l2request`,
+`COUCHFIN_ZEROCOPY_CODECS=h264:8,hevc:10,mpeg2video:8`); everything else
+gets `/etc/mpv/mpv.conf`'s `hwdec=v4l2request-copy` (hardware when it can,
+software otherwise, shown either way). Before couchfin r8 it passed
+`--hwdec=auto-safe`, which doesn't include the request decoders: Jellyfin
+playback was software.
+
+Measured 2026-12-08, 8 s of each clip under cage, mpv's own CPU time
+(the compositor's is on the GPU):
+
+| Clip | `dmabuf-wayland` + `v4l2request` | `gpu` + `v4l2request-copy` | `gpu` + `v4l2request` |
+| --- | --- | --- | --- |
+| H.264 1080p | 38 % of a core | 80 % | 55 % (red) |
+| HEVC 1080p | | 76 % | 58 % (red) |
+| HEVC 10-bit 1080p | | 73 % | 59 % (red) |
+| HEVC 2160p | 48 % | 173 % | 68 % (red) |
+| MPEG-2 1080p | | 75 % | 59 % (red) |
+
+All of them report "Using hardware decoding". VP9 1080p is hardware decoded
+too (~20 % CPU, copied back; not yet tried zero-copy, so it isn't in the
+zero-copy list). VC-1 is offered by the driver but untried. 10-bit H.264 is
+beyond the hardware (software). mpv's OSD draws over `dmabuf-wayland` (checked with OSD
+text on screen); couchfin's controls and subtitles in Jellyfin playback have
+not been looked at on it yet.
+
+The decoder's input buffer is what ffmpeg asks for (width × height × 1.5,
+3 MB at 1080p); a frame larger than that is cut short and the hardware stops
+with `unexpected status=0x12` ("decoding session aborted"). Only synthetic
+streams get there. A frame damaged in transit (a lost packet) does the same
+(`status=0x21`), after which the hardware decoder fails until mpv gives up on
+it, which is why the mirroring path goes to some lengths to deliver whole key
+frames (below).
+
+### Kernel 6.18: the stateful staging driver (history)
+
+
 H.264 is decoded in hardware (`meson-vdec`, staging, with
 `linux-firmware-meson` for `meson/vdec/gxl_h264.bin`). Three driver bugs kept
 it from working; kernel patches 0003-0005 fix them (2026-12-07):
@@ -279,3 +337,114 @@ virtual keyboard, Connect: connected within seconds, NetworkManager
 connectivity "full", the network saved; couchfin went back to sign-in,
 searched the new network for servers, and Settings → Wi-Fi then showed it
 ticked as connected. The test network was deleted afterwards.
+
+## Screen mirroring (Miracast)
+
+Couchfin's Home → Apps → Screen mirroring (also on the sign-in screen, next
+to Wi-Fi) asks `nebula-miracast` (nebula-utils, OpenRC service, socket
+`/run/nebula-miracast.sock`) to wait for a source. The daemon makes the
+projector a Wi-Fi Direct display through wpa_supplicant's control socket
+(device info `000600111c440032`: primary sink, session available, RTSP port
+7236), answers the WFD RTSP exchange (offering H.264 Constrained High at
+level 4.2 in the CEA modes up to 1920x1080p60, native 1280x720p60, and AAC
+48 kHz stereo), unwraps RTP and hands MPEG-TS to couchfin's mpv on
+`udp://127.0.0.1`. From Windows: Win+K; Android: Cast or Smart View; GNOME:
+GNOME Network Displays (the host firewall must allow the source's RTSP port;
+GND opens it itself).
+
+Checked 2026-12-08 with GNOME Network Displays 0.97 on a Fedora 43 desktop
+(Intel Wireless-AC 3168, an ultrawide desktop squeezed into 1080p): listed within seconds,
+paired in about 2 s, correct colours, no smearing; arrival to screen 0.29 s
+median, 0.37 s at most over 40 s of desktop use, no dropped frames. What
+remains of the delay the viewer sees is on the source's side (capturing,
+scaling and encoding the desktop) and in the air. Still noticeable for
+mouse movement, but usable. Wi-Fi Direct occasionally fails to pair
+("Pairing failed": brcmfmac's action frames time out,
+`GROUP-FORMATION-FAILURE`); selecting the projector again works.
+
+What it took, in the order found:
+
+| Problem | Seen as | Fix |
+| --- | --- | --- |
+| NetworkManager 1.52 removes Wi-Fi Direct groups it didn't create: on `GroupStarted` it wraps the group interface, nothing keeps the wrapper, and disposing it calls wpa_supplicant's `RemoveInterface` | The group vanishes ~1 s after forming; the source says "Connection error" | A mandatory D-Bus policy denies `fi.w1.wpa_supplicant1.RemoveInterface` (`/usr/share/dbus-1/system.d/nebula-miracast.conf`; Alpine has no `/etc/dbus-1/system.d`), and `p2p-*` is unmanaged (`60-nebula-miracast.conf`, with `+=` so the device package's `50-` usb0 rule stays) |
+| brcmfmac hands up received packets out of order: 20 places, in key-frame bursts 100-250 ms late, but none lost (the source counts no failed sends) | Smeared, blocky pictures that clear up only at the next key frame; garbled sound | The daemon puts RTP back in order (1024 slots); a hole waits 300 ms, more (up to 600 ms) if late packets have been seen; a hole that never fills is a loss, and asks for a key frame (at most every 2 s) |
+| A player joining mid-stream decodes from a P-frame, and mpv's hardware decoder fails on the damage | Grey or broken picture for seconds, then software decoding | The daemon sends nothing until a key frame with its SPS (then PAT, PMT and that frame), and starts over if mpv isn't listening yet (the send is refused) while asking for a key frame every second |
+| Power saving on the group interface (brcmfmac's default): packets wait for the radio's next wake | A laggier, jerkier picture | `iw dev <group> set power_save off` |
+| `iw dev <group> del` on a stale group | The chip's SDIO link hung (Wi-Fi gone until reboot) | Stale groups are removed through wpa_supplicant (`P2P_GROUP_REMOVE`) only |
+| Without a CLM (regulatory) blob the firmware's 5 GHz channels are passive | A source couldn't join a group the projector owned on 5 GHz | `p2p_no_go_freq 4900-5900`: as group owner, 2.4 GHz (as a client it can still be on 5 GHz) |
+| mpv's GL output shows zero-copy frames with a red cast (see Video) | Red picture until mpv fell back to software | `--vo=dmabuf-wayland`, zero-copy through the compositor |
+| mpv left GNOME Network Displays' sound track off (`aid` false: the track is announced before any audio arrives) and then timed the picture by the system clock from the start of a long probe | No sound; 0.4-0.5 s behind, up to 1.8 s after a stall | couchfin r8: `--aid=1`, `analyzeduration=0.05`, `probesize=32768`, and catch-up |
+| A Wi-Fi stall starves the sound; mpv's clock waits for it and never makes the delay up | Lag that only grows | couchfin watches the backlog over mpv's IPC socket and plays at 1.15x (1.25x past 0.8 s, pitch kept) until it is under 0.2 s |
+
+Latency, arrival on the loopback port to the frame shown (mpv's
+`time-pos` against the packet's arrival, over USB with
+`tools/miracast-fake-source.py --clock`, 1080p30 with interleaved AAC like
+GNOME's):
+
+| mpv options | Median |
+| --- | --- |
+| `analyzeduration=0.5`, `probesize=1M` (couchfin r7) | 0.25 s |
+| `analyzeduration=0.05`, `probesize=32768`, `aid=1` (r8) | 0.19 s |
+| same, `audio-buffer=0.05` | 0.21 s (no gain) |
+| `audio-buffer=0` | 2.7 s (underruns stretch the clock) |
+| no audio | 0.10 s |
+
+A steady stream keeps 0.10-0.14 s of backlog (decoding and the sound
+buffer). GNOME Network Displays on the test laptop sent silence (it couldn't
+query the laptop's sound output); the track still drives the clock.
+
+`tools/miracast-fake-source.py` plays the source's side for tests: over USB
+(`NEBULA_MIRACAST_SOURCE=172.16.42.2:17236` makes the daemon connect there
+instead of waiting for Wi-Fi Direct), or as a real peer (`--dest peer`), with
+a test pattern, a replayed capture (`--file`), or a timestamp burned into the
+picture (`--clock`).
+
+## VPN (WireGuard)
+
+Couchfin's Settings → VPN lists NetworkManager's WireGuard connections; OK
+turns one on or off, and "Connect before Jellyfin" brings it up when
+couchfin starts, before the server is contacted. "Add a configuration"
+serves a one-page form on the local network (random token in the address,
+shown with a QR code) to paste a `.conf` into from a phone or computer; it is
+imported with `nmcli connection import` and not started by itself. WireGuard
+is a kernel module (`CONFIG_WIREGUARD=m`).
+
+Checked on the projector (2026-12-08, kernel 7.3.8): a test `.conf`
+imported and activated as the session user `nura` (polkit, `netdev`), then
+deactivated and deleted. The couchfin screens themselves have been checked
+on a PC only.
+
+## Boot animation
+
+Instead of kernel messages the projector shows a liquid light show through
+a kaleidoscope (`nebula-splash`, nebula-utils): oil and coloured water
+between glass plates, folded into six mirrored wedges. An initramfs hook
+starts it as soon as `/dev/dri/card0` exists; it is one static binary that
+talks to DRM directly (dumb buffers, page flips), computed at half resolution
+by two low-priority threads and scaled up. It survives `switch_root` and
+keeps the display until the `nebula-splash` service (before greetd) sends
+SIGTERM: it fades to black and lets go of the display. The kernel command
+line has `quiet loglevel=3 vt.global_cursor_default=0` and no
+`console=tty0` (device r8); for a console on the picture again, add
+`console=tty0` and drop `quiet`. The serial console (`ttyAML0`) is unchanged.
+
+The service finds the animation by executable, not by name: OpenRC runs the
+service script as `nebula-splash` too, and `pkill -x` killed the script,
+left the animation holding the display, and cage then failed (r16; fixed in
+r17).
+
+## Built for the Cortex-A53
+
+The S905X is four Cortex-A53 cores (ARMv8.0-A with the CRC and crypto
+extensions; no ARMv8.1 atomics, no dot product, no SVE). Everything built
+here is tuned for it:
+
+| What | Flags |
+| --- | --- |
+| nebula-utils (C) | `-mcpu=cortex-a53+crc+crypto` |
+| nebula-mpv (static ffmpeg and mpv) | `-mcpu=cortex-a53+crc+crypto` (through ffmpeg's `--cpu`: an `--extra-cflags -mcpu` is overridden by the one configure appends); ffmpeg's NEON code is on (NEON is baseline on ARMv8) |
+| couchfin (Rust) | `-C target-cpu=cortex-a53 -C target-feature=+crc,+aes,+sha2` |
+| kernel | The Cortex-A53 errata workarounds (819472, 824069, 826319, 827319, 843419, 845719), kernel-mode NEON, AES and GHASH on the crypto extensions |
+
+Alpine's own packages are built for generic ARMv8-A (`aarch64`), which the
+A53 runs as is; rebuilding them would gain little but scheduling.

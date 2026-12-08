@@ -23,7 +23,7 @@ Everything runs from RAM, and a power cycle returns to stock Android.
 | Piece | Source | Build |
 | --- | --- | --- |
 | Mainline U-Boot | v2026.10, `p212_defconfig` + [`uboot/nebula-capsule-ii.config`](../uboot/nebula-capsule-ii.config), this port's DT | `uboot/build.sh` (rootless podman, Alpine `gcc-aarch64-none-elf`) |
-| Kernel | pmaports `linux-postmarketos-amlogic` 6.18.28 (patches and config) + [`kernel/nebula.config`](../kernel/nebula.config) | `PMAPORTS=... kernel/build.sh` (host clang/lld) |
+| Kernel | Mainline 7.3.8 (6.18.28 at bring-up) with pmaports `linux-postmarketos-amlogic`'s patches and config, LibreELEC's amvdec decoder ([`kernel/patches-libreelec`](../kernel/patches-libreelec)) + [`kernel/nebula.config`](../kernel/nebula.config) | `PMAPORTS=... kernel/build.sh` (host clang/lld) |
 | Device tree | [`kernel/dts/meson-gxl-s905x-nebula-capsule-ii.dts`](../kernel/dts/meson-gxl-s905x-nebula-capsule-ii.dts) | built by both of the above |
 | Bring-up initramfs | [`tools/bringup/`](../tools/bringup/) | `tools/bringup/build-initramfs.sh BUSYBOX KERNEL_TREE OUT` |
 

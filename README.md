@@ -42,15 +42,18 @@ Nebula Capsule II pocket projector, model D2421.
 
 ## Status
 
-Nura (postmarketOS, mainline Linux 6.18) is installed on the full eMMC and
+Nura (postmarketOS, mainline Linux 7.3) is installed on the full eMMC and
 boots unattended through the signed vendor bootloader, SSH about 13 s after
 reset ([install](docs/install.md)). Working: display through the light
 engine, couchfin with a Projector settings page (focus, keystone,
 orientation, picture, HDMI input), automatic keystone and autofocus, sound
 (speaker over HDMI, the headphone jack), Bluetooth speaker (aptX HD), the
 light engine's own Bluetooth speaker mode (IR 0x8B), Wi-Fi, the IR remote and
-touch keys, battery reporting with a clean shutdown at 3 %, and hardware
-H.264 decoding ([nura.md](docs/nura.md)). HDMI input works one way: coming
+touch keys, battery reporting with a clean shutdown at 3 %, hardware video
+decoding (H.264, HEVC up to 10-bit and 4K, VP9, MPEG-2; zero-copy to the
+compositor), screen mirroring over Miracast (Windows, Android, GNOME), a
+WireGuard VPN that can come up before Jellyfin, and a kaleidoscopic boot
+animation in place of the console ([nura.md](docs/nura.md)). HDMI input works one way: coming
 back restarts the projector, as on the stock firmware
 ([oddities](docs/oddities.md)). Standby is the light engine's own (the power
 button or remote), and pauses a playing video; Wi-Fi can be chosen in
