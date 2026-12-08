@@ -212,3 +212,9 @@ after that.
   Star phone plugged in as well, `172.16.42.1` is whichever USB network came
   up last. Check `ip -br addr` and the device on the interface (`lsusb -t`)
   before running `tools/*.sh` or `install-emmc.sh`; they assume the Nebula.
+- **A mouse pointer in the middle of the picture.** cage 0.3 draws its
+  default arrow when the session starts, even with no pointer device: the IR
+  receiver and HDMI-CEC advertise mouse axes (rc-core's IR-mouse emulation),
+  but marking them not-a-mouse in udev didn't hide it. An mpv window hides it
+  until the next session, which made it look intermittent. nebula-session
+  now points `XCURSOR_PATH` at an invisible cursor theme (nebula-utils r12).

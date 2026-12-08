@@ -1,7 +1,7 @@
 # Helpers for the Anker Nebula Capsule II port.
 pkgname=nebula-utils
 pkgver=1
-pkgrel=11
+pkgrel=12
 pkgdesc="Anker Nebula Capsule II session, Bluetooth speaker agent and helpers"
 url="https://github.com/timschmidt/nebula"
 arch="aarch64"
@@ -41,6 +41,19 @@ package() {
 	install -Dm644 greetd.toml "$pkgdir"/etc/nebula/greetd.toml
 	install -Dm644 greetd.confd "$pkgdir"/etc/conf.d/greetd
 	install -Dm755 swclock-save "$pkgdir"/etc/periodic/15min/swclock-save
+
+	# An invisible cursor (one transparent pixel, Xcursor format) for
+	# nebula-session's XCURSOR_PATH
+	local cur="$pkgdir"/usr/share/nebula-utils/icons/default/cursors
+	mkdir -p "$cur"
+	printf 'Xcur\020\0\0\0\0\0\1\0\1\0\0\0' > "$cur"/left_ptr
+	printf '\2\0\375\377\30\0\0\0\34\0\0\0' >> "$cur"/left_ptr
+	printf '$\0\0\0\2\0\375\377\30\0\0\0\1\0\0\0\1\0\0\0\1\0\0\0' >> "$cur"/left_ptr
+	printf '\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0' >> "$cur"/left_ptr
+	chmod 644 "$cur"/left_ptr
+	for n in default arrow pointer text; do
+		ln -s left_ptr "$cur"/$n
+	done
 }
 
 sha512sums="
@@ -49,7 +62,7 @@ bf191dddb448965e1fb4fdccc32e9bb39fd02e196658b156fd968d2883be0ab240556cd5f4b99c8f
 be2e5d164d5acb350134184ebbf6743bb7dcc2f49c33a431eaa5c81de19b189e3d91f2e1bb04399a0ffb92fa0a7e6627d79b9098ac440dd06d639e62d343dab3  logind-nebula.conf
 e62b301d604b66cfc35be0a9f6b4edf92dfa7b0ea22ed2f1d28a51547caeff1f93f1a3c3a085d0a1c35d6ddec6b6c99c68d0fcef9df48d4ba53d13349e0ad546  90-nebula.rules
 bfaed9395cadfd283350d8989b7089521fffd3f010188001ac5bad84e0cd984b6a64480b5072bf62e57ec0ac09c0d8ef21345593da4ab12357a39ebb8039332e  nebula-bt-agent.initd
-cb007dad4d0523a3c46ab1a713b35df320bbebc193b16028b3ab20cf34872de08655f8981dccfa54e27014d93454bdc3c675127a183ba18c978232ca9984fc88  nebula-session
+a2aeda67b47c2fddbf0cb082aa69388eac9620e604cdfd5d83105e976574ea3773de8a043e02251cb7a00b62f0f27ce500b3dba5dd77dd0d2ed92e0d90df3b18  nebula-session
 06be80c093be56742866b8296b08a04cbe79ac69e2c8334ebf58cbcacdff4571f21e6aca8eabfbc26bc6ed14066f487040f198861ee6eacb3d75642f8a003c9f  greetd.toml
 f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2ea087fa5fa3d51988517fa5e550698fd8031824a220a4703  greetd.confd
 24a2f9851b15e7fa19e2b5583685bc8843ff533c60a8db4ab9e292260c472760232c3f1bd8ae0804d6ecbf5ce5e2b879b8081bde4872425e30ab793ce463ef33  swclock-save

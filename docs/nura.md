@@ -217,3 +217,13 @@ install kept coming back at the same minute and was half a year behind by
 the evening. nebula-utils (r7) therefore saves it every 15 minutes
 (`/etc/periodic/15min/swclock-save`, busy-box crond, enabled by the
 package's install script).
+
+Joining a network from the projector: couchfin's Settings → Wi-Fi, or its
+Wi-Fi button on the sign-in screen, through `nmcli`. The session user is in
+`netdev`, which the device package's polkit rule lets manage
+NetworkManager. Checked on the projector's screen (2026-12-08, screenshots
+with `grim` and keys from a uinput keyboard): with no network the first
+start offers Wi-Fi rather than a server address (couchfin r4); the list
+shows the networks in range strongest first, a secured one asks for its
+password, Back cancels without saving anything. Joining with a real
+password is left to the owner.
