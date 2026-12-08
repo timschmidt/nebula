@@ -19,5 +19,5 @@ package() {
 }
 
 sha512sums="
-c644d81d478dff09d866f2c532e2c779b6b75edd971a5c5a1915ce0ffb9cd011b671a3190feac71fdfde7ad570b1005c5be4b159da42eb0c9e9859116d01cee8  nebula-firmware.tar.zst
+45694687bb33d2b98fdfd653b85d9281bf56f3d63a14f301ecc6f41bdf2b6d86c039dc523497b3ba7d5eaff739d4dce4122a39400027caab32b298f0c784958c  nebula-firmware.tar.zst
 "

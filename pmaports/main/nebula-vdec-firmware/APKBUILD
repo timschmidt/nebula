@@ -1,0 +1,28 @@
+# Video decoder firmware that the stateless amvdec driver (kernel 7.3 with
+# LibreELEC's patches) loads on GXL and that linux-firmware lacks: the
+# multi-instance H.264 and MPEG-1/2 programs and the VC-1 program.  From
+# LibreELEC's meson-firmware (the commit their kernel uses); downloaded at
+# build time, never kept in this repository.  gxl_hevc.bin and gxl_vp9.bin
+# come from linux-firmware-meson as before.
+pkgname=nebula-vdec-firmware
+pkgver=0_git20261208
+_commit=d77a42f064e57b9f7a0460f3dc1ae4e1c859568f
+pkgrel=0
+pkgdesc="Amlogic GXL video decoder firmware for the amvdec driver (H.264, MPEG-1/2, VC-1)"
+url="https://github.com/LibreELEC/meson-firmware"
+arch="noarch"
+license="custom:Amlogic"
+options="!strip !check !tracedeps"
+source="meson-firmware-$_commit.tar.gz::https://github.com/LibreELEC/meson-firmware/archive/$_commit.tar.gz"
+builddir="$srcdir/meson-firmware-$_commit"
+
+package() {
+	install -Dm644 meson/vdec/gxl_h264_multi.bin "$pkgdir"/usr/lib/firmware/meson/vdec/gxl_h264_multi.bin
+	install -Dm644 meson/vdec/gxl_mpeg12_multi.bin "$pkgdir"/usr/lib/firmware/meson/vdec/gxl_mpeg12_multi.bin
+	install -Dm644 amrisc/amrisc_vc1.bin "$pkgdir"/usr/lib/firmware/amrisc/amrisc_vc1.bin
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+1021f71a08d68e5772a25bf065f9761c1ef05e66a7b4359e81d30b6f454d5f532d61e06316f3d9fdcd5e763ebc424f0dd7e1e5decd94884a6b6ea149af016649  meson-firmware-d77a42f064e57b9f7a0460f3dc1ae4e1c859568f.tar.gz
+"

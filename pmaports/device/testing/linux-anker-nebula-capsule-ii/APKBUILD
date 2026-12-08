@@ -3,8 +3,8 @@
 # Built on the host by kernel/build.sh and staged by kernel/stage-packages.sh,
 # which also fills in pkgver and the checksum.
 pkgname=linux-anker-nebula-capsule-ii
-pkgver=6.18.28
-pkgrel=11
+pkgver=7.3.8
+pkgrel=0
 pkgdesc="Linux kernel for the Anker Nebula Capsule II"
 arch="aarch64"
 url="https://github.com/timschmidt/nebula"
@@ -22,5 +22,5 @@ package() {
 }
 
 sha512sums="
-d7d5d8c7e305f674e58941d6854761028e6e22cfcbd11ba98e5e9432926bdb9b41b25dda860b6e5d8f0f5b08165175fe3ea9d8161ec065dadb3b1990818207ef  nebula-kernel.tar.zst
+ef21ca3c213a0d6316dbde17bb10f065f331c7b9b71d9b9daa789c2766c339cea7be8a2f0e71dc1a58b2338f5a4c7cae941891f591a99cc48e66bdc1623ff6ea  nebula-kernel.tar.zst
 "

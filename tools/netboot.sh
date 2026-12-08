@@ -9,7 +9,11 @@
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(realpath "$1")
-k=$here/../work/linux/linux-6.18.28/arch/arm64/boot
+# KTREE: the kernel tree to boot (default: the newest built one in work/linux);
+# its modules must be the ones in ROOT.EXT4.
+newest=$(ls -d "$here"/../work/linux/linux-*/arch/arm64/boot/Image | sort -V | tail -1)
+k=${KTREE:+$KTREE/arch/arm64/boot}
+k=${k:-${newest%/Image}}
 initrd=${INITRD:-$here/../work/bringup-initramfs.cpio.gz}
 "$here/tether-boot.sh" "$k/Image" "$k/dts/amlogic/meson-gxl-s905x-nebula-capsule-ii.dtb" "$initrd" \
     "console=ttyAML0,115200 console=tty0 nbdroot=172.16.42.2:9999 ${2:-}"

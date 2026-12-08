@@ -7,7 +7,9 @@
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$here/..
-tree=$(realpath "${1:-$(ls -d "$root"/work/linux/linux-* | tail -1)}")
+# Default: the newest built tree under work/linux.
+newest=$(ls -d "$root"/work/linux/linux-*/arch/arm64/boot/Image | sort -V | tail -1)
+tree=$(realpath "${1:-${newest%/arch/arm64/boot/Image}}")
 fw=$(realpath "${2:-$root/work/firmware}")
 pk=$root/pmaports/device/testing
 ver=$(make -s -C "$tree" ARCH=arm64 LLVM=1 kernelrelease)
