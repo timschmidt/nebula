@@ -232,5 +232,10 @@ NetworkManager. Checked on the projector's screen (2026-12-08, screenshots
 with `grim` and keys from a uinput keyboard): with no network the first
 start offers Wi-Fi rather than a server address (couchfin r4); the list
 shows the networks in range strongest first, a secured one asks for its
-password, Back cancels without saving anything. Joining with a real
-password is left to the owner.
+password, Back cancels without saving anything. Joined end to end on
+2026-12-08: a WPA2 test network on the development dongle (NetworkManager
+shared mode on the PC), picked from the list, its password typed on a
+virtual keyboard, Connect: connected within seconds, NetworkManager
+connectivity "full", the network saved; couchfin went back to sign-in,
+searched the new network for servers, and Settings → Wi-Fi then showed it
+ticked as connected. The test network was deleted afterwards.
