@@ -369,6 +369,9 @@ static pid_t dhcp_pid;
 static char source_ip[64];
 static int source_port = RTSP_PORT;
 static double deadline, listen_refresh, idr_at;
+/* pairing: when to switch between waiting for the source and calling it */
+static double pair_switch;
+static int pair_calling;
 
 static int rtsp_fd = -1, rtsp_tries;
 static int rtp_fd = -1, ts_fd = -1;	/* the stream: in, and out to the player */
@@ -483,6 +486,7 @@ static void end_session(const char *reason, int relisten)
 	rlen = 0, url[0] = session[0] = source_ip[0] = peer[0] = peer_name[0] = 0;
 	rtsp_tries = 0;
 	setup_cseq = play_cseq = 0, idr_at = 0, deadline = 0;
+	pair_switch = 0, pair_calling = 0;
 	unlink(SOURCE_IP);
 	st = relisten ? LISTEN : IDLE;
 	if (relisten) {
@@ -1199,7 +1203,7 @@ static void wpa_event(void)
 		/* the source starts the group negotiation: let it */
 		wpaf("P2P_CONNECT %s pbc auth go_intent=0", addr);
 		st = PAIRING;
-		deadline = now() + 30;
+		deadline = now() + 45;
 		say("connecting %s", peer_name[0] ? peer_name : addr);
 	} else if (!strncmp(line, "P2P-GO-NEG-REQUEST ", 19) && (st == LISTEN || st == PAIRING)) {
 		word(line, 1, addr, sizeof(addr));
@@ -1216,9 +1220,19 @@ static void wpa_event(void)
 			st = LISTEN;
 			return;
 		}
-		wpaf("P2P_CONNECT %s pbc go_intent=0", addr);
+		/* Authorize the source and stay as we are (listening): it asks
+		 * again within a second or two and then gets a yes.  Nothing
+		 * more: a P2P_LISTEN here restarts the listen, and brcmfmac then
+		 * missed the source's final confirmation about 4 times in 10 (the
+		 * source had its group, we never heard; it gave up after 15 s).
+		 * A source that doesn't ask again gets a call after 8 s
+		 * (P2P_CONNECT without auth).  Calling at once, as before, took
+		 * ~31 s against a PC on its home network channel (2026-12-08). */
+		wpaf("P2P_CONNECT %s pbc auth go_intent=0", addr);
 		st = PAIRING;
-		deadline = now() + 30;
+		pair_calling = 0;
+		pair_switch = now() + 8;
+		deadline = now() + 45;
 	} else if (!strncmp(line, "P2P-GROUP-STARTED ", 18)) {
 		group_started(line);
 	} else if (!strncmp(line, "P2P-GROUP-REMOVED ", 18)) {
@@ -1419,6 +1433,12 @@ int main(int argc, char **argv)
 		}
 		if (deadline && t > deadline && st != PLAYING && st != LISTEN && st != IDLE)
 			end_session(st == PAIRING ? "error Pairing timed out" : "error The source didn't start", 1);
+		if (st == PAIRING && pair_switch && t > pair_switch && peer[0]) {
+			wpaf("P2P_CONNECT %s pbc go_intent=0", peer);
+			pair_calling = 1;
+			pair_switch = 0;
+			logmsg("pairing: the source didn't ask again; calling it");
+		}
 		if (st == LISTEN && listen_refresh && t > listen_refresh) {
 			wpaf("P2P_LISTEN");
 			listen_refresh = t + 60;
