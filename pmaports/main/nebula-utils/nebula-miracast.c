@@ -129,6 +129,56 @@ static int run(char *const argv[])
 	return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
 }
 
+/* Whether the system suspended since the last call: the kernel counts
+ * suspends (test suspends too, which leave the clocks running). */
+static int resumed(void)
+{
+	static long last = -1;
+	long n = -1;
+	FILE *f = fopen("/sys/power/suspend_stats/success", "r");
+	int r;
+
+	if (f) {
+		if (fscanf(f, "%ld", &n) != 1)
+			n = -1;
+		fclose(f);
+	}
+	r = last >= 0 && n > last;
+	last = n;
+	return r;
+}
+
+/* Restarts the P2P device after a suspend.  The Wi-Fi chip can't wake
+ * the SoC (no WoWLAN), so cfg80211 stops every interface on suspend,
+ * the P2P device too; wlan0 comes back, but nothing restarts the P2P
+ * device: wpa_supplicant's listens then fail with "Network is down"
+ * and the projector can't be found until wpa_supplicant restarts. */
+static void restart_p2p_device(void)
+{
+	FILE *f = popen("iw dev 2>/dev/null", "r");
+	char line[160], wdev[24] = "";
+
+	if (!f)
+		return;
+	while (fgets(line, sizeof(line), f)) {
+		char w[24];
+
+		if (sscanf(line, " wdev %23s", w) == 1)
+			snprintf(wdev, sizeof(wdev), "%s", w);
+		else if (strstr(line, "type P2P-device") && wdev[0])
+			break;
+		else if (strstr(line, "type "))
+			wdev[0] = 0;
+	}
+	pclose(f);
+	if (wdev[0]) {
+		char *argv[] = { "iw", "wdev", wdev, "p2p", "start", NULL };
+
+		logmsg("resumed: starting the P2P device (wdev %s): %s", wdev,
+		       run(argv) == 0 ? "ok" : "already running or failed");
+	}
+}
+
 static pid_t spawn(char *const argv[])
 {
 	pid_t pid = fork();
@@ -370,7 +420,7 @@ static char source_ip[64];
 static int source_port = RTSP_PORT;
 static double deadline, listen_refresh, idr_at;
 /* pairing: when to switch between waiting for the source and calling it */
-static double pair_switch;
+static double pair_switch, resume_check;
 static int pair_calling;
 
 static int rtsp_fd = -1, rtsp_tries;
@@ -1438,6 +1488,14 @@ int main(int argc, char **argv)
 			pair_calling = 1;
 			pair_switch = 0;
 			logmsg("pairing: the source didn't ask again; calling it");
+		}
+		if (t > resume_check) {
+			resume_check = t + 1;
+			if (resumed()) {
+				restart_p2p_device();
+				if (st == LISTEN)
+					listen_refresh = t;	/* listen again now */
+			}
 		}
 		if (st == LISTEN && listen_refresh && t > listen_refresh) {
 			wpaf("P2P_LISTEN");

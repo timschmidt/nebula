@@ -312,6 +312,18 @@ after that.
   announced before audio arrives), and without sound mpv times video by a
   clock that starts after its probe: half a second of extra delay.
   couchfin selects the track explicitly.
+- **After a suspend the Wi-Fi Direct device stays stopped.** Without
+  WoWLAN cfg80211 stops every wireless interface on suspend; wlan0 is
+  brought up again, the netdev-less P2P device isn't, and wpa_supplicant
+  doesn't notice (its listens fail with `Network is down`; `P2P_LISTEN`,
+  toggling P2P, and cycling wlan0 don't help). `iw wdev <id> p2p start`
+  does; nebula-miracast r22 runs it after each resume. The id changes every
+  time wpa_supplicant starts (0x2, then 0x61, ...).
+- **Wi-Fi Direct pairing: answer, don't call back.** Answering a source's
+  negotiation request with a negotiation of one's own took ~31 s against a
+  PC (each side calling on the other's listen channel), and an extra
+  `P2P_LISTEN` after authorizing made the projector miss the source's last
+  frame 4 times in 10. Authorize and stay put: 18 of 20 in a median 2 s.
 - **Testing mirroring from a Fedora PC:** firewalld's `nm-shared` zone
   (the Wi-Fi Direct group, when the PC is the client) rejects the source's
   RTSP port 7236; GNOME Network Displays opens it itself, scripts don't.

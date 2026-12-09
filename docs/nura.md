@@ -405,8 +405,37 @@ median, 0.37 s at most over 40 s of desktop use, no dropped frames. What
 remains of the delay the viewer sees is on the source's side (capturing,
 scaling and encoding the desktop) and in the air. Still noticeable for
 mouse movement, but usable. Wi-Fi Direct occasionally fails to pair
-("Pairing failed": brcmfmac's action frames time out,
-`GROUP-FORMATION-FAILURE`); selecting the projector again works.
+("Pairing failed" or "Pairing timed out"); selecting the projector again
+works.
+
+Pairing, 20 scripted pairings per variant (NetworkManager on the same PC,
+which stays on its home network's channel; `p2p-loop`: find the projector,
+connect, wait for the group, disconnect; failure = no group within NM's
+45 s):
+
+| On the source's negotiation request the daemon... | Paired | Median |
+| --- | --- | --- |
+| calls the source back at once (`P2P_CONNECT pbc`, r20; 7 tries) | 6 of 7 | 31 s |
+| authorizes it (`P2P_CONNECT pbc auth`), then `P2P_LISTEN` | 14 of 20 | 2 s |
+| authorizes, listens; alternates 5 s waiting / 6 s calling | 12 of 20 | 4 s |
+| as above, but calling ends with a plain listen | 12 of 20 | 2 s |
+| **authorizes only; calls once after 8 s if the source doesn't ask again (r21)** | **18 of 20** | **2 s** |
+
+Calling back put both sides on the other's listen channel at once (the PC
+listens on its home channel, the projector on 11) until one of them
+gave up and listened. The extra `P2P_LISTEN` restarted the listen just as
+the source sent its final confirmation: the PC formed its group as owner
+and waited 15 s for a client that never heard (`GROUP-FORMATION-FAILURE`
+on the PC, nothing on the projector).
+
+After a suspend the projector couldn't be found at all until
+wpa_supplicant restarted: the Wi-Fi chip can't wake the SoC (no WoWLAN), so
+cfg80211 stops every interface on suspend, the P2P device included, and
+nothing starts it again (wpa_supplicant's listens fail with
+`Network is down`). r22's daemon watches the kernel's suspend count
+(`/sys/power/suspend_stats/success`) and runs `iw wdev <id> p2p start`
+after each resume: found 5 of 5 times within 7 s after a test suspend,
+0 of 5 before.
 
 What it took, in the order found:
 

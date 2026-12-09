@@ -1,13 +1,13 @@
 # Helpers for the Anker Nebula Capsule II port.
 pkgname=nebula-utils
 pkgver=1
-pkgrel=21
+pkgrel=22
 pkgdesc="Anker Nebula Capsule II session, Bluetooth speaker agent and helpers"
 url="https://github.com/timschmidt/nebula"
 arch="aarch64"
 license="MIT"
 options="!check"
-depends="bluez cage greetd pipewire pipewire-pulse pipewire-spa-bluez wireplumber dbus busybox-extras wpa_supplicant"
+depends="bluez cage greetd pipewire pipewire-pulse pipewire-spa-bluez wireplumber dbus busybox-extras wpa_supplicant iw"
 makedepends="glib-dev linux-headers"
 # Its /etc/conf.d/greetd points greetd at the projector session.
 replaces="greetd-openrc"
@@ -94,7 +94,7 @@ f644406893110cb5a522b5ec9918902af4db6ea2a8df51594091cb476e878b706884a5ba3b9edea2
 50cea9064e06e9de3d192c58478873289f8911ca1e94af45f730ad9aa2a4725e129c50fd7d1529ca09db94c4d87c2970f6775a1808af895e9abee4790083e258  nebula-splash.hook
 353d2faacf8fe8fcf33633eca1bf9dbdec9d5f89ca5b48ce59f469afd2cdd559cf3a1c48774d04d68a94b2f3bf98845da758fec249b929bc107ce1c9a048b98e  nebula-splash.files
 6e869081def9db31bf76ea7d65852c811fba637a7a7b159d9aa4edb91e75c241d58ccb43e7f8f132b83b8509d5ab1930e643a263a5a3622c8fe28db9aba9c9ae  nebula-splash.initd
-60463cf69c487221f956b047e5285ccc742d54ea8ccf55468f588d4d67546d20ca8a8923aaf76e3d7e30d459f0b26390e9700fdd2572a0c04048b53837c9fad6  nebula-miracast.c
+dc70ea83ffe3c6f7752aec3b5efc13b9cf0f8eb952ac21c3bc3cabf9f6959954093bb6ee28d2193d985fb012c44932c36d1b30e9a475fbc2ab203bfaf84ea482  nebula-miracast.c
 ab6bebd0d01d295f1b3469a5d21c59d654ff837344b6463d760fe3d571083cf61da5a8b5db99db9408b0bd28486dac71a3dc6d251f2b4144c8c1854b5878372c  nebula-miracast.initd
 058668188a950b4834c431d0552da87f750308acea6cf924c68cd1a4d20cee4752d7cc4b3f2c8af05f2519d85947113e8f37c5dd3b0d665d53b6797afbaa362c  nebula-miracast-nm.conf
 ad295b57c32996492af5dcb9b38aa8a09be2409b78bba37a1ee420b4a1f19346d9251f1afe3a4ec401191d2ec2583df22ebcb74d3a3c45ce08b233da257996a4  nebula-miracast-dbus.conf
