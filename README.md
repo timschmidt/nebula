@@ -51,7 +51,8 @@ orientation, picture, HDMI input), automatic keystone and autofocus, sound
 light engine's own Bluetooth speaker mode (IR 0x8B), Wi-Fi, the IR remote and
 touch keys, battery reporting with a clean shutdown at 3 %, hardware video
 decoding (H.264, HEVC and VP9 up to 10-bit and 4K, MPEG-2, VC-1/WMV3;
-zero-copy to the compositor), screen mirroring over Miracast (Windows, Android, GNOME), a
+zero-copy to the compositor), screen mirroring over Miracast (tested from GNOME; Windows and Android
+speak the same protocol but are untested), a
 WireGuard VPN that can come up before Jellyfin, and a kaleidoscopic boot
 animation in place of the console ([nura.md](docs/nura.md)). HDMI input works one way: coming
 back restarts the projector, as on the stock firmware

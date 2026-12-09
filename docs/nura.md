@@ -396,7 +396,8 @@ level 4.2 in the CEA modes up to 1920x1080p60, native 1280x720p60, and AAC
 48 kHz stereo), unwraps RTP and hands MPEG-TS to couchfin's mpv on
 `udp://127.0.0.1`. From Windows: Win+K; Android: Cast or Smart View; GNOME:
 GNOME Network Displays (the host firewall must allow the source's RTSP port;
-GND opens it itself).
+GND opens it itself). Only GNOME has been tried; Windows and Android
+sources speak the same Wi-Fi Display protocol but are untested.
 
 Checked 2026-12-08 with GNOME Network Displays 0.97 on a Fedora 43 desktop
 (Intel Wireless-AC 3168, an ultrawide desktop squeezed into 1080p): listed within seconds,
