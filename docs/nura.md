@@ -435,7 +435,8 @@ nothing starts it again (wpa_supplicant's listens fail with
 `Network is down`). r22's daemon watches the kernel's suspend count
 (`/sys/power/suspend_stats/success`) and runs `iw wdev <id> p2p start`
 after each resume: found 5 of 5 times within 7 s after a test suspend,
-0 of 5 before.
+0 of 5 before. Checked in the real flow too (side-button standby, 16 s
+suspended, tap to wake): found in 9 s, then 3 of 3 pairings within 2.2 s.
 
 What it took, in the order found:
 
